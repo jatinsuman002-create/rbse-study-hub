@@ -4,48 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RBSE Study Hub & Notes Studio</title>
-  <!-- Google Fonts: Kalam (Handwritten Hindi+English) & Plus Jakarta Sans (Clean UI) -->
+  <!-- Handwritten font supporting Hindi (Devanagari) & English + Clean UI font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- html2pdf.js for Real Direct PDF Download to Device Downloads Folder -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     /* =====================================================
-       1. DESIGN TOKENS — EYE-FRIENDLY PASTEL & VIBRANT ACCENTS
-       Optimized for Android tablet/laptop browsers (no backdrop-filter)
+       1. DESIGN TOKENS — SOFT PASTEL, COLORFUL & EYE-FRIENDLY
     ===================================================== */
     :root {
       --bg-canvas: #faf8f5;
       --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
       --text-main: #1e293b;
       --text-muted: #64748b;
       --border: #e2e8f0;
 
-      /* Distinct Module Colors */
-      --notes: #4f46e5;       --notes-soft: #eef2ff;
-      --cards: #0d9488;       --cards-soft: #f0fdfa;
-      --quiz: #059669;        --quiz-soft: #ecfdf5;
-      --test: #ea580c;        --test-soft: #fff7ed;
-      --pyq: #be185d;         --pyq-soft: #fdf2f8;
-      --study: #0284c7;       --study-soft: #f0f9ff;
+      /* Distinct Vibrant Accents per Module */
+      --notes: #4f46e5;       /* Electric Indigo */
+      --notes-soft: #eef2ff;
+      --cards: #0d9488;       /* Teal / Mint */
+      --cards-soft: #f0fdfa;
+      --quiz: #059669;        /* Emerald */
+      --quiz-soft: #ecfdf5;
+      --test: #ea580c;        /* Warm Amber / Coral */
+      --test-soft: #fff7ed;
+      --pyq: #be185d;         /* Soft Rose / Violet */
+      --pyq-soft: #fdf2f8;
+      --study: #7c3aed;       /* Royal Violet */
+      --study-soft: #f5f3ff;
 
-      --success: #16a34a;
       --danger: #e11d48;
+      --success: #16a34a;
       --warning: #d97706;
 
-      --radius: 18px;
-      --shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.10);
+      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
       --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-hand: 'Kalam', 'Segoe Print', cursive;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       font-family: var(--font-ui);
-      background: var(--bg-canvas);
+      background-color: var(--bg-canvas);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -54,13 +63,12 @@
       overflow-x: hidden;
     }
 
-    .hidden { display: none !important; }
-
-    /* Handwritten Notebook Paper Mode */
+    /* Handwritten Notebook Paper Aesthetic */
     body.handwritten-mode .hand-target {
       font-family: var(--font-hand) !important;
-      letter-spacing: 0.25px;
+      letter-spacing: 0.2px;
     }
+
     .notebook-paper {
       background-color: #fffef7;
       background-image:
@@ -70,6 +78,7 @@
       line-height: 30px;
       padding-left: 48px !important;
     }
+
     body:not(.handwritten-mode) .notebook-paper {
       background-color: #ffffff;
       background-image: none;
@@ -79,14 +88,14 @@
 
     .highlighter {
       background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 6px;
       font-weight: 700;
       color: #1e293b;
     }
 
     /* =====================================================
-       2. BUTTONS, RIPPLE, BOUNCE & ANIMATIONS
+       2. SMOOTH MICRO-INTERACTIONS & RIPPLE / BOUNCE
     ===================================================== */
     .btn {
       position: relative;
@@ -101,92 +110,60 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .btn:active { transform: scale(0.95); }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
 
     .ripple-dot {
       position: absolute;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.5);
       transform: scale(0);
       animation: rippleAnim 0.55s ease-out;
       pointer-events: none;
     }
-    @keyframes rippleAnim { to { transform: scale(3.5); opacity: 0; } }
-    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes modalPop { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
-    @keyframes shakeWrong { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
 
-    .animate-view { animation: fadeSlideIn 0.32s ease; }
-    .shake { animation: shakeWrong 0.32s ease; }
+    @keyframes rippleAnim {
+      to { transform: scale(3.5); opacity: 0; }
+    }
 
-    /* =====================================================
-       3. FIRST-SCREEN LOGIN / GUEST GATE
-    ===================================================== */
-    .login-gate {
-      min-height: 100vh;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 45%, #fff7ed 100%);
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .login-card {
-      width: 100%;
-      max-width: 480px;
-      background: #ffffff;
-      border-radius: 26px;
-      padding: 30px 26px;
-      border: 2px solid #e0e7ff;
-      box-shadow: 0 20px 50px rgba(79, 70, 229, 0.14);
-      animation: modalPop 0.35s ease;
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.9) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .login-logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #4f46e5, #0d9488);
-      color: #fff;
-      font-size: 1.8rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 14px auto;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
     }
-    .login-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #f1f5f9;
-      padding: 5px;
-      border-radius: 14px;
-      margin: 18px 0;
-    }
-    .login-tab-btn {
-      border: none;
-      background: transparent;
-      padding: 9px;
-      border-radius: 10px;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .login-tab-btn.active { background: #fff; color: var(--notes); box-shadow: var(--shadow-sm); }
+
+    .animate-view { animation: fadeSlideIn 0.35s ease; }
+    .shake { animation: shakeWrong 0.35s ease; }
 
     /* =====================================================
-       4. TOP HEADER & PROFILE AVATAR BADGE
+       3. TOP HEADER & STUDENT ID BAR
     ===================================================== */
     .app-header {
       background: #ffffff;
       border-bottom: 2px solid var(--border);
-      padding: 10px 18px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -197,68 +174,94 @@
       z-index: 30;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
+
     .brand { display: flex; align-items: center; gap: 10px; }
+
     .brand-icon {
-      width: 40px; height: 40px; border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #4f46e5, #06b6d4);
-      color: #fff; font-weight: 800; font-size: 1.15rem;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .brand-title { font-size: 1.05rem; font-weight: 800; line-height: 1.15; }
-    .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
-
-    .header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-    .hand-toggle { background: #fef3c7; color: #92400e; border: 1.5px solid #fcd34d; }
-    .hand-toggle.active { background: #f59e0b; color: #fff; border-color: #d97706; }
-
-    /* Circular Profile Avatar Badge */
-    .profile-badge-btn {
-      background: #f8fafc;
-      border: 2px solid #c7d2fe;
-      border-radius: 16px;
-      padding: 5px 12px 5px 6px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.2s ease;
-    }
-    .profile-badge-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-    .avatar-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #4f46e5, #ec4899);
-      color: #fff;
+      color: #ffffff;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 1.15rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
     }
-    .profile-meta { text-align: left; line-height: 1.15; }
-    .profile-name { font-size: 0.85rem; font-weight: 800; color: var(--text-main); }
-    .profile-id { font-size: 0.68rem; font-weight: 700; color: var(--notes); }
+
+    .brand-title { font-size: 1.08rem; font-weight: 800; color: var(--text-main); line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+
+    .header-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+    .hand-toggle {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+    }
+
+    .hand-toggle.active {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+
+    .student-pill {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.16s ease;
+    }
+
+    .student-pill:hover { transform: translateY(-1px); }
+
+    .id-badge {
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
 
     /* =====================================================
-       5. NAVIGATION PILLS
+       4. COLOR-CODED MODE NAVIGATION PILLS
     ===================================================== */
     .mode-nav {
-      max-width: 1140px; width: 100%;
-      margin: 14px auto 0 auto; padding: 0 14px;
-      display: flex; flex-wrap: wrap; gap: 8px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 14px auto 0 auto;
+      padding: 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
+
     .nav-pill {
-      background: #ffffff; color: var(--text-muted);
-      border: 2px solid var(--border); border-radius: 999px;
-      padding: 9px 16px; font-size: 0.87rem; font-weight: 700;
-      cursor: pointer; transition: all 0.18s ease; box-shadow: var(--shadow-sm);
+      background: #ffffff;
+      color: var(--text-muted);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
     }
+
     .nav-pill:hover { transform: translateY(-2px); }
-    .nav-pill[data-tab="folders"].active { background: var(--notes); color: #fff; border-color: var(--notes); }
+
+    .nav-pill[data-tab="notes"].active { background: var(--notes); color: #fff; border-color: var(--notes); }
     .nav-pill[data-tab="flashcards"].active { background: var(--cards); color: #fff; border-color: var(--cards); }
     .nav-pill[data-tab="quiz"].active { background: var(--quiz); color: #fff; border-color: var(--quiz); }
     .nav-pill[data-tab="tests"].active { background: var(--test); color: #fff; border-color: var(--test); }
@@ -266,12 +269,18 @@
     .nav-pill[data-tab="study"].active { background: var(--study); color: #fff; border-color: var(--study); }
 
     /* =====================================================
-       6. CONTAINERS, FORMS & GRIDS
+       5. MAIN CONTAINER & CARDS
     ===================================================== */
     .main-container {
-      max-width: 1140px; width: 100%;
-      margin: 16px auto 36px auto; padding: 0 14px; flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 16px auto 32px auto;
+      padding: 0 14px;
+      flex: 1;
     }
+
+    .hidden { display: none !important; }
+
     .panel {
       background: var(--bg-surface);
       border: 1.5px solid var(--border);
@@ -279,435 +288,423 @@
       padding: 20px;
       box-shadow: var(--shadow-sm);
     }
+
     .section-top {
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
     }
+
     .section-heading { font-size: 1.25rem; font-weight: 800; }
 
-    .input-ui, .select-ui, .textarea-ui {
-      width: 100%;
-      background: #f8fafc; border: 1.5px solid var(--border);
-      border-radius: 11px; padding: 10px 12px;
-      font-family: var(--font-ui); font-size: 0.93rem;
-      color: var(--text-main); outline: none;
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
     }
+
+    .input-ui, .select-ui, .textarea-ui {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
     .input-ui:focus, .select-ui:focus, .textarea-ui:focus {
-      border-color: var(--notes); background: #fff;
+      border-color: var(--notes);
+      background: #ffffff;
     }
 
     /* =====================================================
-       7. CHAPTER FOLDER VIEW
+       6. CHAPTER PDF BOOKS & NOTES LIBRARY GRID
     ===================================================== */
-    .folders-grid {
+    .books-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
     }
-    .folder-card {
-      border-radius: 20px;
-      padding: 20px 18px;
-      border: 2px solid transparent;
-      cursor: pointer;
+
+    .book-card {
+      background: linear-gradient(145deg, #eef2ff 0%, #ffffff 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .folder-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-    .folder-icon-big { font-size: 2.3rem; line-height: 1; }
-    .folder-title { font-size: 1.04rem; font-weight: 800; color: var(--text-main); }
-    .folder-meta { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
-
-    .folder-subtabs {
-      display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px 0;
-    }
-    .subtab-btn {
-      background: #f1f5f9; color: var(--text-main);
-      border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 8px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
-    }
-    .subtab-btn.active { background: var(--notes); color: #fff; border-color: var(--notes); }
 
     .notes-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
     }
+
     .note-card {
-      border-radius: 16px; border: 2px solid #c7d2fe;
-      padding: 16px 16px 14px 48px;
-      display: flex; flex-direction: column; justify-content: space-between;
+      border-radius: var(--radius);
+      border: 2px solid #c7d2fe;
+      padding: 18px 18px 16px 48px;
       box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
     }
-    .note-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 6px; }
-    .note-body { font-size: 0.96rem; white-space: pre-line; margin-bottom: 12px; color: #334155; }
+
+    .note-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .note-chip {
+      display: inline-block;
+      background: var(--notes-soft);
+      color: var(--notes);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .note-title { font-size: 1.15rem; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+    .note-body { font-size: 0.98rem; color: #334155; white-space: pre-line; margin-bottom: 12px; }
+
     .note-footer {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      border-top: 1px dashed #cbd5e1; padding-top: 8px; font-family: var(--font-ui);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      font-family: var(--font-ui);
     }
-    .diagram-card {
-      background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 16px;
-      padding: 16px; text-align: center;
-    }
-    .diagram-card svg { max-width: 100%; height: auto; margin: 8px auto; display: block; }
 
     /* =====================================================
-       8. FLASHCARDS, QUIZ, TESTS, PYQS, POMODORO
+       7. SMART FLASHCARDS (3D FLIP + NON-REPEATING DECK)
     ===================================================== */
+    .fc-wrapper { max-width: 680px; margin: 0 auto; }
+
     .fc-scene {
-      width: 100%; max-width: 720px; height: 420px;
-      perspective: 1100px; cursor: pointer; margin: 14px auto 18px auto;
+      width: 100%;
+      height: 310px;
+      perspective: 1100px;
+      cursor: pointer;
+      margin: 14px 0 18px 0;
     }
+
     .fc-card {
-      width: 100%; height: 100%; position: relative;
-      transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     .fc-card.is-flipped { transform: rotateY(180deg); }
+
     .fc-face {
-      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      border-radius: 20px; border: 2.5px solid #99f6e4; padding: 22px;
-      display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-md);
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      border: 2.5px solid #99f6e4;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      overflow-y: auto;
     }
-    .fc-front { background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 100%); }
-    .fc-back {
-      background: #fffef7; border-color: var(--cards); transform: rotateY(180deg);
-      overflow-y: auto; justify-content: flex-start; gap: 10px;
-    }
-    .fc-formula-box {
-      background: #ecfeff; border: 2px dashed var(--cards); border-radius: 12px;
-      padding: 10px 12px; font-size: 1.35rem; font-weight: 800; color: #0f766e; text-align: center;
-    }
-    .fc-detail-block {
-      background: rgba(255, 255, 255, 0.88);
-      border-left: 4px solid var(--cards);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.94rem;
-      line-height: 1.5;
-      color: #1e293b;
-      margin-top: 6px;
-    }
-    .fc-detail-block strong { color: #0f766e; }
-    .fc-tip-box {
-      background: #fef9c3;
-      border: 1.5px solid #facc15;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
-      color: #713f12;
-      margin-top: 6px;
-    }
-    .fc-actions {
-      max-width: 720px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-    }
-    @media (max-width: 600px) {
-      .fc-scene { height: 460px; }
-      .fc-actions { grid-template-columns: repeat(2, 1fr); }
-    }
-    .fc-card {
-      width: 100%; height: 100%; position: relative;
-      transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .fc-card.is-flipped { transform: rotateY(180deg); }
-    .fc-face {
-      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      border-radius: 20px; border: 2.5px solid #99f6e4; padding: 22px;
-      display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-md);
-    }
+
     .fc-front { background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 100%); }
     .fc-back { background: #fffef7; border-color: var(--cards); transform: rotateY(180deg); }
+
     .fc-formula-box {
-      background: #ecfeff; border: 2px dashed var(--cards); border-radius: 12px;
-      padding: 12px; font-size: 1.35rem; font-weight: 800; color: #0f766e; text-align: center;
+      background: #ecfeff;
+      border: 2px dashed var(--cards);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f766e;
+      text-align: center;
+      margin: 8px 0;
     }
-    .fc-actions {
-      max-width: 660px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
-    }
+
+    .fc-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     @media (max-width: 600px) { .fc-actions { grid-template-columns: repeat(2, 1fr); } }
 
-    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    @media (max-width: 600px) { .opt-grid { grid-template-columns: 1fr; } }
-    .opt-btn {
-      background: #f8fafc; border: 2px solid var(--border); border-radius: 12px;
-      padding: 12px 14px; text-align: left; font-size: 0.94rem; font-weight: 600;
-      cursor: pointer; color: var(--text-main); transition: all 0.15s ease;
+    /* =====================================================
+       8. TIMED QUIZ & PRACTICE TESTS
+    ===================================================== */
+    .hud-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+
+    .hud-badge {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      background: #f1f5f9;
+      color: var(--text-main);
     }
-    .opt-btn:hover:not(:disabled) { border-color: var(--quiz); background: var(--quiz-soft); }
+
+    .opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    @media (max-width: 600px) { .opt-grid { grid-template-columns: 1fr; } }
+
+    .opt-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) { border-color: var(--quiz); background: var(--quiz-soft); transform: translateY(-2px); }
     .opt-btn.selected { border-color: var(--test); background: var(--test-soft); color: #9a3412; }
     .opt-btn.correct { border-color: var(--success); background: #dcfce7; color: #14532d; }
     .opt-btn.wrong { border-color: var(--danger); background: #ffe4e6; color: #881337; }
 
-    .palette-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .q-dot {
-      width: 36px; height: 36px; border-radius: 10px;
-      border: 2px solid var(--border); background: #fff; font-weight: 700; cursor: pointer;
-    }
-    .q-dot.current { border-color: var(--test); background: var(--test-soft); }
-    .q-dot.answered { background: var(--test); color: #fff; border-color: var(--test); }
+    .palette-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 
-    .pyq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
-    .pyq-card {
-      background: linear-gradient(155deg, #fff 0%, #fdf2f8 100%);
-      border: 2px solid #fbcfe8; border-radius: 16px; padding: 16px;
-      display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm);
+    .q-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
     }
+
+    .q-dot.current { border-color: var(--test); background: var(--test-soft); }
+    .q-dot.answered { background: var(--test); color: #ffffff; border-color: var(--test); }
+
+    /* =====================================================
+       9. OLD PAPERS (PYQs) & POMODORO STUDY MODE
+    ===================================================== */
+    .pyq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+
+    .pyq-card {
+      background: linear-gradient(155deg, #ffffff 0%, #fdf2f8 100%);
+      border: 2px solid #fbcfe8;
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pomo-box { max-width: 520px; margin: 0 auto; text-align: center; }
 
     .pomo-ring {
-      width: 210px; height: 210px; border-radius: 50%; margin: 14px auto;
-      background: conic-gradient(var(--study) 0deg, #e0f2fe 0deg);
-      display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md);
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      margin: 14px auto;
+      background: conic-gradient(var(--study) 0deg, #ede9fe 0deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
     }
+
     .pomo-inner {
-      width: 174px; height: 174px; border-radius: 50%; background: #fff;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 174px;
+      height: 174px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
+
     .pomo-time { font-size: 2.5rem; font-weight: 800; color: var(--study); }
 
     /* =====================================================
-       9. MODALS & TOAST
+       10. MODALS & TOAST
     ===================================================== */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-      display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 60;
-    }
-    .modal-card {
-      background: #fff; border-radius: 22px; width: 100%; max-width: 480px;
-      padding: 22px; max-height: 90vh; overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); animation: modalPop 0.25s ease;
-    }
-    .toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
-      background: #1e293b; color: #fff; padding: 10px 20px; border-radius: 999px;
-      font-size: 0.88rem; font-weight: 700; z-index: 80; box-shadow: var(--shadow-md);
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 60;
     }
 
-    /* =====================================================
-       10. PRINT-READY PDF STYLESHEET (@media print)
-    ===================================================== */
-    #printSheet { display: none; }
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #1e293b !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      #loginGate, #mainApp, .modal-overlay, #toast { display: none !important; }
-      #printSheet {
-        display: block !important;
-        width: 100%;
-        padding: 18px;
-        font-family: var(--font-hand);
-      }
-      .ps-header {
-        background: #eef2ff;
-        border: 2px solid #4f46e5;
-        border-radius: 14px;
-        padding: 14px 18px;
-        margin-bottom: 16px;
-      }
-      .ps-card {
-        background-color: #fffef7;
-        background-image:
-          linear-gradient(90deg, transparent 34px, #fda4af 34px, #fda4af 35.5px, transparent 35.5px),
-          linear-gradient(#e2e8f0 1px, transparent 1px);
-        background-size: 100% 100%, 100% 30px;
-        border: 1.5px solid #cbd5e1;
-        border-radius: 12px;
-        padding: 16px 18px 16px 48px;
-        line-height: 30px;
-        margin-bottom: 14px;
-        page-break-inside: avoid;
-      }
-      .ps-footer {
-        margin-top: 18px;
-        text-align: center;
-        font-family: var(--font-ui);
-        font-size: 0.78rem;
-        color: #64748b;
-        border-top: 1px dashed #cbd5e1;
-        padding-top: 8px;
-      }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      animation: modalPop 0.28s ease;
+    }
+
+    .uploaded-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 80;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideIn 0.25s ease;
     }
   </style>
 </head>
 <body class="handwritten-mode">
 
-  <!-- =====================================================
-       FIRST-SCREEN LOGIN / SIGN UP & GUEST GATE
-  ===================================================== -->
-  <section id="loginGate" class="login-gate">
-    <div class="login-card">
-      <div class="login-logo">R</div>
-      <h1 style="text-align:center; font-size:1.45rem; font-weight:800;">RBSE Study Hub &amp; Notes Studio</h1>
-      <p style="text-align:center; font-size:0.86rem; color:var(--text-muted); margin-top:4px;">Class 12 Physics • Handwritten Notes, Folders, Practice &amp; Real Papers</p>
-
-      <div class="login-tabs">
-        <button type="button" class="login-tab-btn active" id="tabBtnNewStudent">New Student / ID</button>
-        <button type="button" class="login-tab-btn" id="tabBtnExistingId">Login with ID</button>
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">R</div>
+      <div>
+        <div class="brand-title">RBSE Study Hub &amp; Notes Studio</div>
+        <div class="brand-sub">Class 12 Physics &amp; Science • Hindi / Hinglish / English</div>
       </div>
+    </div>
 
-      <!-- Create Account / New Student -->
-      <form id="formNewStudent" style="display:flex; flex-direction:column; gap:10px;">
-        <input type="text" id="gateName" class="input-ui" placeholder="आपका पूरा नाम (कम से कम 3 अक्षर)" minlength="3" required />
-        <input type="email" id="gateEmail" class="input-ui" placeholder="आपका Gmail (e.g. student@gmail.com)" required />
-        <div id="gateNewError" class="hidden" style="color:var(--danger); font-size:0.82rem; font-weight:700;"></div>
-        <button type="submit" class="btn" style="background:var(--notes); color:#fff; padding:12px; font-size:0.96rem;">Create Student ID &amp; Enter 🚀</button>
-      </form>
-
-      <!-- Login with Existing Student ID -->
-      <form id="formExistingId" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
-        <input type="text" id="gateExistingId" class="input-ui" placeholder="Enter Valid ID (e.g. RBSE-2026-4821)" required />
-        <div id="gateLoginError" class="hidden" style="color:var(--danger); font-size:0.82rem; font-weight:700;"></div>
-        <button type="submit" class="btn" style="background:var(--cards); color:#fff; padding:12px; font-size:0.96rem;">Login to My Account →</button>
-      </form>
-
-      <div style="text-align:center; margin:14px 0 10px 0; font-size:0.78rem; color:var(--text-muted); font-weight:700;">— OR —</div>
-      <button type="button" id="btnContinueGuest" class="btn" style="width:100%; background:#f1f5f9; color:var(--text-main); padding:12px;">
-        👤 Continue as Guest Student
+    <div class="header-controls">
+      <button type="button" class="btn hand-toggle active" id="btnToggleHand">
+        ✍️ हैंडराइटिंग मोड: ON
+      </button>
+      <button type="button" class="student-pill" id="btnOpenProfile">
+        <span id="headerStudentName">Guest Student</span>
+        <span class="id-badge" id="headerStudentId">Login / ID</span>
       </button>
     </div>
-  </section>
+  </header>
 
-  <!-- =====================================================
-       MAIN APPLICATION SHELL (Hidden until Gate passed)
-  ===================================================== -->
-  <div id="mainApp" class="hidden">
+  <!-- COLOR-CODED MODE NAVIGATION -->
+  <nav class="mode-nav" id="modeNav">
+    <button type="button" class="nav-pill active" data-tab="notes">📓 Notes Library</button>
+    <button type="button" class="nav-pill" data-tab="flashcards">🗂️ Flashcards</button>
+    <button type="button" class="nav-pill" data-tab="quiz">⚡ 60s Quiz</button>
+    <button type="button" class="nav-pill" data-tab="tests">📝 Practice Tests</button>
+    <button type="button" class="nav-pill" data-tab="pyq">📄 Old Papers (PYQs)</button>
+    <button type="button" class="nav-pill" data-tab="study">⏱️ Study Mode</button>
+  </nav>
 
-    <!-- TOP HEADER WITH CIRCULAR PROFILE AVATAR BADGE -->
-    <header class="app-header">
-      <div class="brand">
-        <div class="brand-icon">R</div>
-        <div>
-          <div class="brand-title">RBSE Study Hub &amp; Notes Studio</div>
-          <div class="brand-sub">Class 12 Physics • Offline Ready</div>
+  <!-- MAIN WORKSPACE -->
+  <main class="main-container">
+
+    <!-- 1. NOTES LIBRARY -->
+    <section id="tab-notes" class="animate-view">
+      <div class="panel">
+        <div class="section-top">
+          <div>
+            <h2 class="section-heading" style="color: var(--notes);">📓 नोट्स लाइब्रेरी (Handwritten Notes &amp; PDFs)</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted);">नीचे आपकी स्थायी GitHub PDF किताबें व आपके खुद के अपलोड किए गए नोट्स हैं।</p>
+          </div>
+          <button type="button" class="btn" style="background:var(--notes); color:#fff;" id="btnOpenAddNote">+ Upload / Add Note</button>
         </div>
-      </div>
 
-      <div class="header-controls">
-        <button type="button" class="btn hand-toggle active" id="btnToggleHand">✍️ हैंडराइटिंग: ON</button>
-        <button type="button" class="profile-badge-btn" id="btnOpenProfile">
-          <div class="avatar-circle" id="headerAvatarCircle">G</div>
-          <div class="profile-meta">
-            <div class="profile-name" id="headerStudentName">Guest Student</div>
-            <div class="profile-id" id="headerStudentId">RBSE-2026-GUEST</div>
-          </div>
-        </button>
-      </div>
-    </header>
+        <!-- Permanent GitHub PDFs Section -->
+        <div style="margin-bottom:10px; font-size:0.9rem; font-weight:800; color:var(--notes);">📚 Official Chapter Notes PDF (Permanent)</div>
+        <div class="books-grid" id="chapterBooksGrid"></div>
 
-    <!-- COLORFUL MODE NAVIGATION -->
-    <nav class="mode-nav" id="modeNav">
-      <button type="button" class="nav-pill active" data-tab="folders">📁 Chapters &amp; Notes</button>
-      <button type="button" class="nav-pill" data-tab="flashcards">🗂️ Flashcards</button>
-      <button type="button" class="nav-pill" data-tab="quiz">⚡ 60s Quiz</button>
-      <button type="button" class="nav-pill" data-tab="tests">📝 Practice Tests</button>
-      <button type="button" class="nav-pill" data-tab="pyq">📄 Real RBSE Papers</button>
-      <button type="button" class="nav-pill" data-tab="study">⏱️ Study Mode</button>
-    </nav>
-
-    <main class="main-container">
-
-      <!-- 1. CHAPTER FOLDER VIEW (CORE WORKSPACE) -->
-      <section id="tab-folders" class="animate-view">
-        <div class="panel">
-          <!-- Folder Grid View -->
-          <div id="foldersGridView">
-            <div class="section-top">
-              <div>
-                <h2 class="section-heading" style="color:var(--notes);">📁 Chapters &amp; Notes Folders</h2>
-                <p style="font-size:0.86rem; color:var(--text-muted);">किसी भी चैप्टर फ़ोल्डर पर क्लिक करें — अंदर Notes, Book PDF, Questions, Diagrams और Formulas मिलेंगे।</p>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn" style="background:#fef3c7; color:#92400e; border:1.5px solid #fcd34d;" id="btnShowSavedNotes">★ Saved Notes</button>
-                <button type="button" class="btn" style="background:var(--notes); color:#fff;" id="btnOpenAddNoteTop">+ Add Note / PDF</button>
-              </div>
-            </div>
-            <div class="folders-grid" id="foldersGrid"></div>
-            <div id="savedNotesArea" class="hidden" style="margin-top:18px; border-top:2px dashed #cbd5e1; padding-top:16px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <h3 style="color:#b45309;">★ आपके Saved (Bookmarked) नोट्स</h3>
-                <button type="button" class="btn" style="background:#f1f5f9; color:var(--text-main); padding:6px 12px;" id="btnCloseSavedNotes">✕ Close</button>
-              </div>
-              <div class="notes-grid" id="savedNotesGrid"></div>
-            </div>
-          </div>
-
-          <!-- Inside Single Chapter View -->
-          <div id="foldersListView" class="hidden">
-            <div class="section-top">
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <button type="button" class="btn" style="background:#f1f5f9; color:var(--text-main);" id="btnBackToFolders">← Back to Folders</button>
-                <h2 class="section-heading" style="color:var(--notes);" id="openedFolderTitle">Chapter 1</h2>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn" style="background:#ecfdf5; color:#065f46; border:1.5px solid #6ee7b7;" id="btnPrintFolder">🖨 Print / PDF</button>
-                <button type="button" class="btn" style="background:#4f46e5; color:#fff;" id="btnDownloadFolderPdf">⬇ Download PDF</button>
-                <button type="button" class="btn" style="background:var(--notes); color:#fff;" id="btnOpenAddNoteInFolder">+ Add Note Here</button>
-              </div>
-            </div>
-            <div class="folder-subtabs" id="folderSubtabs">
-              <button type="button" class="subtab-btn active" data-sub="notes">📓 Notes Pages</button>
-              <button type="button" class="subtab-btn" data-sub="bookpdf">📖 Book PDF</button>
-              <button type="button" class="subtab-btn" data-sub="questions">❓ Question Set</button>
-              <button type="button" class="subtab-btn" data-sub="practice">⚡ Practice Set</button>
-              <button type="button" class="subtab-btn" data-sub="diagrams">📐 Diagrams</button>
-              <button type="button" class="subtab-btn" data-sub="formulas">∑ Formulas</button>
-            </div>
-            <div id="folderSubContent"></div>
-          </div>
+        <!-- Search & Filter Notes -->
+        <div class="toolbar-row">
+          <input type="text" id="noteSearch" class="input-ui" style="flex:1; min-width:190px;" placeholder="Search notes, chapter or topic..." />
+          <select id="noteChapterFilter" class="select-ui">
+            <option value="All">All Chapters</option>
+            <option value="Electrostatics">Electrostatics</option>
+            <option value="Current Electricity">Current Electricity</option>
+            <option value="Optics">Optics</option>
+            <option value="Modern Physics">Modern Physics</option>
+          </select>
+          <button type="button" class="btn" id="btnFilterBookmarked" style="background:var(--notes-soft); color:var(--notes);">★ Bookmarked</button>
         </div>
-      </section>
 
-      <!-- 2. SMART FLASHCARDS -->
-      <section id="tab-flashcards" class="hidden animate-view">
-        <div class="panel">
-          <div class="section-top" style="max-width:720px; margin:0 auto 12px auto;">
+        <div class="notes-grid" id="notesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. SMART FLASHCARDS (NO BACK-TO-BACK REPEAT) -->
+    <section id="tab-flashcards" class="hidden animate-view">
+      <div class="panel">
+        <div class="fc-wrapper">
+          <div class="section-top">
             <div>
-              <h2 class="section-heading" style="color:var(--cards);">🗂️ Smart Flashcards</h2>
-              <p style="font-size:0.86rem; color:var(--text-muted);">Tap card to flip for Formula, SI Unit, Dimensions &amp; Detailed Explanation.</p>
+              <h2 class="section-heading" style="color: var(--cards);">🗂️ Smart Flashcards (Shuffle Deck)</h2>
+              <p style="font-size:0.86rem; color:var(--text-muted);">बिना दोहराए (No Repeat) कार्ड्स अभ्यास — टैप करके फ़ॉर्मूला और SI मात्रक देखें।</p>
             </div>
-            <span class="btn" style="background:var(--cards-soft); color:var(--cards); cursor:default;" id="fcProgressBadge">Card 1 / 6</span>
+            <span class="hud-badge" style="background:var(--cards-soft); color:var(--cards);" id="fcProgressBadge">Card 1 / 10</span>
           </div>
+
           <div class="fc-scene" id="fcScene">
             <div class="fc-card" id="fcCard">
               <div class="fc-face fc-front">
-                <div style="display:flex; justify-content:space-between;">
-                  <span style="background:var(--cards-soft); color:var(--cards); font-size:0.74rem; font-weight:700; padding:3px 9px; border-radius:999px;" id="fcChapterFront">Ch 1</span>
-                  <span id="fcStatusTag" style="font-size:0.76rem; font-weight:700; color:var(--text-muted);">New</span>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="note-chip" style="background:var(--cards-soft); color:var(--cards);" id="fcChapterFront">Electrostatics</span>
+                  <span id="fcStatusTag" style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">New</span>
                 </div>
-                <div class="hand-target" style="font-size:1.7rem; font-weight:700; text-align:center;" id="fcQuestionFront">Question</div>
-                <div style="text-align:center; font-size:0.84rem; color:var(--text-muted);">👆 Tap card to see detailed explanation, derivation &amp; exam tip</div>
+                <div class="hand-target" style="font-size:1.55rem; font-weight:700; text-align:center; margin:auto 0;" id="fcQuestionFront">
+                  Gauss's Law (गॉस का नियम)
+                </div>
+                <div style="text-align:center; font-size:0.82rem; color:var(--text-muted);">👆 टैप करें: उत्तर और डेरिवेशन नोट देखने के लिए</div>
               </div>
               <div class="fc-face fc-back notebook-paper">
-                <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
-                  <span style="font-size:0.76rem; font-weight:700; color:var(--cards);" id="fcChapterBack">Ch 1</span>
-                  <span style="font-size:0.74rem; color:var(--text-muted); font-family:var(--font-ui);">Scroll inside if needed • Tap to flip</span>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="note-chip" style="background:var(--cards-soft); color:var(--cards);" id="fcChapterBack">Electrostatics</span>
+                  <span style="font-size:0.78rem; color:var(--text-muted);">Formula &amp; Unit</span>
                 </div>
-                <div class="hand-target" style="width:100%;">
-                  <div class="fc-formula-box" id="fcFormulaBack">Φ = q / ε₀</div>
-                  <div class="fc-detail-block">
-                    <div><strong>SI Unit:</strong> <span class="highlighter" id="fcUnitBack">Unit</span></div>
-                    <div style="margin-top:4px;"><strong>Dimensions (विमीय सूत्र):</strong> <span id="fcDimBack">[M¹L³T⁻³A⁻¹]</span></div>
-                  </div>
-                  <div class="fc-detail-block">
-                    <strong>विस्तृत व्याख्या (Explanation):</strong>
-                    <div id="fcNoteBack">Explanation</div>
-                  </div>
-                  <div class="fc-detail-block">
-                    <strong>मुख्य बिंदु / व्युत्पत्ति (Key Points):</strong>
-                    <div id="fcPointsBack" style="white-space:pre-line;">Points</div>
-                  </div>
-                  <div class="fc-tip-box">
-                    <strong>💡 उदाहरण / RBSE परीक्षा टिप:</strong>
-                    <div id="fcTipBack">Tip</div>
-                  </div>
+                <div class="hand-target">
+                  <div class="fc-formula-box" id="fcFormulaBack">Φ = q_in / ε₀</div>
+                  <div style="font-size:0.95rem; margin-bottom:6px;"><strong>SI Unit:</strong> <span class="highlighter" id="fcUnitBack">N·m²/C</span></div>
+                  <div style="font-size:0.95rem; color:#334155;" id="fcNoteBack">Note</div>
                 </div>
+                <div style="text-align:center; font-size:0.8rem; color:var(--text-muted); font-family:var(--font-ui);">वापस सवाल देखने के लिए फिर टैप करें</div>
               </div>
             </div>
           </div>
+
           <div class="fc-actions">
             <button type="button" class="btn" style="background:#fef3c7; color:#92400e;" id="btnFcRevision">Needs Revision</button>
             <button type="button" class="btn" style="background:#dcfce7; color:#166534;" id="btnFcGotIt">Got It ✓</button>
@@ -715,1251 +712,892 @@
             <button type="button" class="btn" style="background:var(--cards); color:#fff;" id="btnFcNext">Next →</button>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 3. 60s QUIZ -->
-      <section id="tab-quiz" class="hidden animate-view">
-        <div class="panel" style="max-width:720px; margin:0 auto;">
-          <h2 class="section-heading" style="color:var(--quiz); margin-bottom:6px;">⚡ 60-Second Rapid Quiz</h2>
-          <div id="quizStartBox" style="text-align:center; padding:26px; background:var(--quiz-soft); border-radius:16px; margin-top:12px;">
-            <p style="font-weight:700; color:#065f46; margin-bottom:14px;">All-Time Best Score: <span id="quizBestDisplay">0</span></p>
-            <button type="button" class="btn" style="background:var(--quiz); color:#fff; padding:14px 28px; font-size:1rem;" id="btnStartQuiz">Start 60s Quiz 🚀</button>
-          </div>
-          <div id="quizLiveBox" class="hidden" style="margin-top:12px;">
-            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-              <span class="btn" style="background:#fef3c7; color:#92400e; cursor:default;">⏱ <span id="quizTimer">00:60</span></span>
-              <span class="btn" style="background:var(--quiz-soft); color:var(--quiz); cursor:default;">Score: <span id="quizScore">0</span></span>
-              <span class="btn" style="background:#ede9fe; color:#5b21b6; cursor:default;">🔥 Streak: <span id="quizStreak">0</span></span>
-            </div>
-            <div class="hand-target" style="font-size:1.25rem; font-weight:700;" id="quizPrompt">Question?</div>
-            <div class="opt-grid" id="quizOptions"></div>
-            <div id="quizFeedback" class="hidden" style="margin-top:12px; padding:12px; border-radius:12px; font-weight:700;"></div>
-          </div>
-          <div id="quizResultBox" class="hidden" style="text-align:center; padding:26px; background:var(--quiz-soft); border-radius:16px; margin-top:12px;">
-            <h3 style="color:#065f46; margin-bottom:8px;">Time Up! 🎉</h3>
-            <p id="quizResultText" style="font-weight:700; margin-bottom:14px;">Score: 0</p>
-            <button type="button" class="btn" style="background:var(--quiz); color:#fff; padding:12px 24px;" id="btnRetryQuiz">Play Again</button>
-          </div>
+    <!-- 3. TIMED 60s QUIZ -->
+    <section id="tab-quiz" class="hidden animate-view">
+      <div class="panel" style="max-width:740px; margin:0 auto;">
+        <h2 class="section-heading" style="color:var(--quiz); margin-bottom:6px;">⚡ 60-Second Rapid Quiz</h2>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">हर सही जवाब पर तुरंत स्कोर और स्ट्रीक बढ़ेगी — बेस्ट स्कोर आपके Student ID में सेव होगा।</p>
+
+        <div id="quizStartBox" style="text-align:center; padding:26px 10px; background:var(--quiz-soft); border-radius:16px;">
+          <p style="font-weight:700; color:#065f46; margin-bottom:14px;">All-Time Best Score: <span id="quizBestDisplay">0</span></p>
+          <button type="button" class="btn" style="background:var(--quiz); color:#fff; padding:14px 28px; font-size:1.05rem;" id="btnStartQuiz">Start 60s Quiz 🚀</button>
         </div>
-      </section>
 
-      <!-- 4. PRACTICE TESTS -->
-      <section id="tab-tests" class="hidden animate-view">
-        <div class="panel">
-          <div class="section-top">
+        <div id="quizLiveBox" class="hidden">
+          <div class="hud-row">
+            <div class="hud-badge" style="background:#fef3c7; color:#92400e;">⏱ <span id="quizTimer">00:60</span></div>
+            <div class="hud-badge" style="background:var(--quiz-soft); color:var(--quiz);">Score: <span id="quizScore">0</span></div>
+            <div class="hud-badge" style="background:#ede9fe; color:#5b21b6;">🔥 Streak: <span id="quizStreak">0</span></div>
+          </div>
+          <div class="hand-target" style="font-size:1.25rem; font-weight:700; margin-bottom:8px;" id="quizPrompt">Question?</div>
+          <div class="opt-grid" id="quizOptions"></div>
+          <div id="quizFeedback" class="hidden" style="margin-top:14px; padding:12px; border-radius:12px; font-weight:600;"></div>
+        </div>
+
+        <div id="quizResultBox" class="hidden" style="text-align:center; padding:26px 10px; background:var(--quiz-soft); border-radius:16px;">
+          <h3 style="font-size:1.4rem; color:#065f46;">Time Up! शानदार अभ्यास 🎉</h3>
+          <p style="margin:10px 0 18px 0; font-weight:600;" id="quizResultText">Score: 0</p>
+          <button type="button" class="btn" style="background:var(--quiz); color:#fff; padding:12px 24px;" id="btnRetryQuiz">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRACTICE TESTS -->
+    <section id="tab-tests" class="hidden animate-view">
+      <div class="panel">
+        <div class="section-top">
+          <div>
             <h2 class="section-heading" style="color:var(--test);">📝 Practice Tests (Mock Test)</h2>
-            <button type="button" class="btn" style="background:var(--test); color:#fff;" id="btnSubmitTest">Submit Test</button>
+            <p style="font-size:0.86rem; color:var(--text-muted);">किसी भी प्रश्न पर सीधे जाएं, टेस्ट सबमिट करें और पूरा उत्तर विश्लेषण देखें।</p>
           </div>
-          <div id="testActiveArea">
-            <div class="palette-grid" id="testPalette"></div>
-            <div style="background:var(--test-soft); border:1.5px solid #fed7aa; border-radius:16px; padding:18px;">
-              <div style="font-size:0.82rem; font-weight:700; color:var(--test); margin-bottom:4px;" id="testQMeta">Question 1</div>
-              <div class="hand-target" style="font-size:1.2rem; font-weight:700;" id="testQText">Question</div>
-              <div class="opt-grid" id="testOptions"></div>
-              <div style="display:flex; justify-content:space-between; margin-top:16px;">
-                <button type="button" class="btn" style="background:#fff; color:var(--text-main);" id="btnTestPrev">← Prev</button>
-                <button type="button" class="btn" style="background:var(--test); color:#fff;" id="btnTestNext">Next →</button>
-              </div>
-            </div>
-          </div>
-          <div id="testReportArea" class="hidden"></div>
+          <button type="button" class="btn" style="background:var(--test); color:#fff;" id="btnSubmitTest">Submit Test</button>
         </div>
-      </section>
 
-      <!-- 5. REAL RBSE PAPERS SECTION -->
-      <section id="tab-pyq" class="hidden animate-view">
-        <div class="panel">
-          <div class="section-top">
-            <div>
-              <h2 class="section-heading" style="color:var(--pyq);">📄 Real RBSE Papers (PDF Archive)</h2>
-              <p style="font-size:0.86rem; color:var(--text-muted);">पेपर को सीधे इसी वेबसाइट में खोलें, अपनी PDF अपलोड करें या RBSE की आधिकारिक वेबसाइट पर जाएं।</p>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <label class="btn" style="background:#059669; color:#fff; cursor:pointer;">
-                ⬆ Upload My Paper PDF
-                <input type="file" id="inputUploadPaperPdf" accept="application/pdf" class="hidden" />
-              </label>
-              <a href="https://rajeduboard.rajasthan.gov.in" target="_blank" rel="noopener" class="btn" style="background:var(--pyq); color:#fff; text-decoration:none;">
-                🌐 Official RBSE Website ↗
-              </a>
+        <div id="testActiveArea">
+          <div class="palette-grid" id="testPalette"></div>
+          <div style="background:var(--test-soft); border:1.5px solid #fed7aa; border-radius:16px; padding:18px;">
+            <div style="font-size:0.82rem; font-weight:700; color:var(--test); margin-bottom:4px;" id="testQMeta">Question 1 of 10</div>
+            <div class="hand-target" style="font-size:1.25rem; font-weight:700;" id="testQText">Question text</div>
+            <div class="opt-grid" id="testOptions"></div>
+            <div style="display:flex; justify-content:space-between; margin-top:16px;">
+              <button type="button" class="btn" style="background:#fff; color:var(--text-main);" id="btnTestPrev">← Previous</button>
+              <button type="button" class="btn" style="background:var(--test); color:#fff;" id="btnTestNext">Next Question →</button>
             </div>
           </div>
-          <div style="background:#fdf2f8; border:1.5px dashed var(--pyq); border-radius:14px; padding:12px 14px; font-size:0.85rem; margin-bottom:16px;">
-            <strong>दोनों विकल्प तैयार:</strong> <em>Open Inside Website</em> दबाने पर PDF इसी ऐप में खुलेगी, और <em>Upload My Paper PDF</em> से आप अपने डिवाइस की कोई भी असली PDF तुरंत यहाँ जोड़कर देख सकते हैं।
-          </div>
-          <div class="pyq-grid" id="pyqGrid"></div>
         </div>
-      </section>
 
-      <!-- 6. POMODORO STUDY MODE -->
-      <section id="tab-study" class="hidden animate-view">
-        <div class="panel" style="max-width:500px; margin:0 auto; text-align:center;">
-          <h2 class="section-heading" style="color:var(--study);">⏱️ Pomodoro Study Mode</h2>
-          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">Completed Sessions: <strong id="pomoSessionCount">0</strong></p>
-          <div style="display:flex; justify-content:center; gap:8px;">
-            <button type="button" class="btn" style="background:var(--study); color:#fff;" id="btnPomo25">25:00 Focus</button>
-            <button type="button" class="btn" style="background:var(--study-soft); color:var(--study);" id="btnPomo5">05:00 Break</button>
+        <div id="testReportArea" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- 5. OLD PAPERS (PYQs) -->
+    <section id="tab-pyq" class="hidden animate-view">
+      <div class="panel">
+        <div class="section-top">
+          <div>
+            <h2 class="section-heading" style="color:var(--pyq);">📄 Old Papers Archive (PYQs 2023–2026)</h2>
+            <p style="font-size:0.86rem; color:var(--text-muted);">RBSE Class 12 पुराने बोर्ड व मॉडल पेपर देखें और प्रिंट/डाउनलोड करें।</p>
           </div>
+          <select id="pyqYearFilter" class="select-ui">
+            <option value="All">All Years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+          </select>
+        </div>
+        <div class="pyq-grid" id="pyqGrid"></div>
+      </div>
+    </section>
+
+    <!-- 6. FOCUS / STUDY MODE (POMODORO + CHECKLIST) -->
+    <section id="tab-study" class="hidden animate-view">
+      <div class="panel">
+        <div class="pomo-box">
+          <h2 class="section-heading" style="color:var(--study);">⏱️ Focus / Study Mode (Pomodoro)</h2>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">25 मिनट गहराई से पढ़ाई, 5 मिनट आराम — बिना ध्यान भटकाए।</p>
+
+          <div style="display:flex; justify-content:center; gap:8px; margin-bottom:10px;">
+            <button type="button" class="btn" style="background:var(--study); color:#fff;" id="btnPomo25">25m Study</button>
+            <button type="button" class="btn" style="background:var(--study-soft); color:var(--study);" id="btnPomo5">5m Break</button>
+          </div>
+
           <div class="pomo-ring" id="pomoRing">
             <div class="pomo-inner">
               <div class="pomo-time" id="pomoTimeDisplay">25:00</div>
-              <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);" id="pomoPhase">FOCUS</div>
+              <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted);" id="pomoPhase">FOCUS TIME</div>
             </div>
           </div>
-          <div style="display:flex; justify-content:center; gap:10px;">
-            <button type="button" class="btn" style="background:var(--study); color:#fff; padding:12px 26px;" id="btnPomoToggle">Start</button>
+
+          <div style="display:flex; justify-content:center; gap:10px; margin:16px 0 24px 0;">
+            <button type="button" class="btn" style="background:var(--study); color:#fff; padding:12px 24px;" id="btnPomoToggle">Start</button>
             <button type="button" class="btn" style="background:#f1f5f9; color:var(--text-main);" id="btnPomoReset">Reset</button>
           </div>
-        </div>
-      </section>
 
-    </main>
-  </div>
-
-  <!-- PROFILE & BACKUP MODAL -->
-  <div class="modal-overlay hidden" id="profileModal">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="color:var(--notes);">👤 Student Profile &amp; Backup</h3>
-        <button type="button" class="btn" style="padding:5px 10px; background:#f1f5f9;" data-close="profileModal">✕</button>
-      </div>
-      <div style="text-align:center; background:var(--notes-soft); border-radius:16px; padding:18px; margin-bottom:14px;">
-        <div class="avatar-circle" id="modalAvatarCircle" style="width:62px; height:62px; font-size:1.6rem; margin:0 auto 8px auto;">G</div>
-        <div style="font-size:1.15rem; font-weight:800;" id="modalStudentName">Guest Student</div>
-        <div style="font-size:0.86rem; font-weight:700; color:var(--notes);" id="modalStudentId">RBSE-2026-GUEST</div>
-        <div style="display:flex; justify-content:center; gap:14px; margin-top:10px; font-size:0.82rem; font-weight:700;">
-          <span>📓 Notes: <span id="statNotesCount">0</span></span>
-          <span>⚡ Quiz Best: <span id="statQuizBest">0</span></span>
+          <div style="text-align:left; background:var(--study-soft); border-radius:14px; padding:16px;">
+            <h3 style="font-size:1rem; color:var(--study); margin-bottom:10px;">✅ Today's Revision Checklist</h3>
+            <div style="display:flex; gap:8px; margin-bottom:10px;">
+              <input type="text" id="taskInput" class="input-ui" style="flex:1;" placeholder="Add a target (e.g. Revise Optics)..." />
+              <button type="button" class="btn" style="background:var(--study); color:#fff;" id="btnAddTask">Add</button>
+            </div>
+            <div id="taskList" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
         </div>
       </div>
-      <!-- My Uploaded PDFs Section -->
-      <div style="background:#f8fafc; border:1.5px solid var(--border); border-radius:14px; padding:12px; margin-bottom:14px;">
-        <div style="font-size:0.86rem; font-weight:800; color:var(--text-main); margin-bottom:8px;">📂 My Uploaded PDFs (मेरी अपलोड की गई फ़ाइलें)</div>
-        <div id="profileUploadsList" style="display:flex; flex-direction:column; gap:8px; max-height:180px; overflow-y:auto;"></div>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <button type="button" class="btn" style="background:var(--cards-soft); color:var(--cards);" id="btnExportJson">⬇ Export Backup (JSON)</button>
-        <label class="btn" style="background:#f1f5f9; color:var(--text-main);">
-          ⬆ Import Backup (JSON)
-          <input type="file" id="inputImportJson" accept=".json" class="hidden" />
-        </label>
-        <button type="button" class="btn" style="background:#ffe4e6; color:var(--danger); margin-top:6px;" id="btnSwitchAccount">⇄ Switch Account / Logout</button>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- ADD NOTE MODAL -->
+  </main>
+
+  <!-- ADD NOTE / UPLOAD PDF MODAL -->
   <div class="modal-overlay hidden" id="addNoteModal">
     <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="color:var(--notes);">📓 Add New Note / Upload PDF</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="color:var(--notes);">📓 Upload PDF / Add New Note</h3>
         <button type="button" class="btn" style="padding:5px 10px; background:#f1f5f9;" data-close="addNoteModal">✕</button>
       </div>
       <form id="addNoteForm" style="display:flex; flex-direction:column; gap:10px;">
-        <select id="newNoteChapter" class="select-ui"></select>
-        <input type="text" id="newNoteTitle" class="input-ui" placeholder="Note Title (e.g. Gauss Law Proof)" required />
-        <textarea id="newNoteContent" class="textarea-ui" rows="4" placeholder="यहाँ अपने नोट्स हिंदी/English में लिखें (या नीचे PDF अपलोड करें)..."></textarea>
-        <label class="btn" style="background:var(--notes-soft); color:var(--notes); cursor:pointer; justify-content:flex-start;">
-          📎 Attach PDF Note (Optional)
-          <input type="file" id="newNotePdfFile" accept="application/pdf" class="hidden" />
+        <input type="text" id="newNoteTitle" class="input-ui" placeholder="Note Title (e.g. Kirchhoff's Laws)" required />
+        <select id="newNoteChapter" class="select-ui">
+          <option value="Electrostatics">Electrostatics</option>
+          <option value="Current Electricity">Current Electricity</option>
+          <option value="Optics">Optics</option>
+          <option value="Modern Physics">Modern Physics</option>
+        </select>
+        <textarea id="newNoteContent" class="textarea-ui" rows="4" placeholder="यहाँ अपने नोट्स हिंदी/English में लिखें (या नीचे PDF चुनें)..."></textarea>
+        <label style="font-size:0.84rem; font-weight:700; color:var(--notes); cursor:pointer;">
+          📎 Attach PDF Note (Optional):
+          <input type="file" id="newNotePdf" accept="application/pdf" style="display:block; margin-top:6px; width:100%;" />
         </label>
-        <div id="newNotePdfName" style="font-size:0.78rem; color:var(--success); font-weight:700;" class="hidden"></div>
-        <button type="submit" class="btn" style="background:var(--notes); color:#fff;">Save Note</button>
+        <button type="submit" class="btn" style="background:var(--notes); color:#fff; margin-top:6px;">Save to Notes Library</button>
       </form>
     </div>
   </div>
 
-  <!-- IN-APP PDF VIEWER MODAL -->
-  <div class="modal-overlay hidden" id="pdfViewerModal">
-    <div class="modal-card" style="max-width:920px; width:96%; padding:16px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;">
-        <h3 style="color:var(--pyq); margin:0;" id="pdfViewerTitle">📄 PDF Viewer</h3>
-        <div style="display:flex; gap:8px;">
-          <a id="pdfViewerExtLink" href="#" target="_blank" rel="noopener" class="btn" style="background:#f1f5f9; color:var(--text-main); text-decoration:none; padding:6px 12px; font-size:0.82rem;">↗ Open External</a>
-          <button type="button" class="btn" style="padding:6px 12px; background:#ffe4e6; color:var(--danger);" data-close="pdfViewerModal">✕ Close</button>
+  <!-- STUDENT PROFILE & LOGIN MODAL -->
+  <div class="modal-overlay hidden" id="profileModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="color:var(--notes);">👤 Student Account &amp; My Uploads</h3>
+        <button type="button" class="btn" style="padding:5px 10px; background:#f1f5f9;" data-close="profileModal">✕</button>
+      </div>
+
+      <div id="profileInfoBox" style="background:var(--notes-soft); border-radius:14px; padding:14px; margin-bottom:14px;">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--notes);">ACTIVE STUDENT ID</div>
+        <div style="font-size:1.25rem; font-weight:800; color:#1e1b4b;" id="modalStudentId">RBSE-2026-GUEST</div>
+        <div style="font-size:0.9rem; margin-top:4px;">Name: <strong id="modalStudentName">Guest Student</strong></div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; font-size:0.82rem; font-weight:700;">
+          <span>📓 Saved Notes: <span id="statNotesCount">0</span></span>
+          <span>⚡ Quiz Best: <span id="statQuizBest">0</span></span>
+          <span>🔥 Streak: <span id="statStreak">1</span> Day</span>
         </div>
       </div>
-      <div style="width:100%; height:72vh; border:2px solid #fbcfe8; border-radius:14px; overflow:hidden; background:#f8fafc;">
-        <iframe id="pdfViewerFrame" src="about:blank" style="width:100%; height:100%; border:none;"></iframe>
+
+      <!-- MY UPLOADED PDFs LIST -->
+      <div style="margin-bottom:14px;">
+        <div style="font-size:0.86rem; font-weight:800; color:var(--notes); margin-bottom:8px;">📂 My Uploaded PDFs (Open / Delete)</div>
+        <div id="myUploadedList" style="display:flex; flex-direction:column; gap:6px; max-height:160px; overflow-y:auto;"></div>
+      </div>
+
+      <!-- BACKUP / RESTORE JSON -->
+      <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+        <button type="button" class="btn" style="background:#dcfce7; color:#166534; flex:1;" id="btnExportBackup">⬇ Export Backup</button>
+        <label class="btn" style="background:#fef3c7; color:#92400e; flex:1; cursor:pointer;">
+          ⬆ Import Backup
+          <input type="file" id="importBackupInput" accept="application/json" style="display:none;" />
+        </label>
+      </div>
+
+      <form id="studentLoginForm" style="display:flex; flex-direction:column; gap:10px; border-top:1px solid var(--border); padding-top:12px;">
+        <label style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Update Profile / Generate New Student ID:</label>
+        <input type="text" id="loginName" class="input-ui" placeholder="Your Full Name (e.g. Jatin Suman)" required />
+        <input type="email" id="loginEmail" class="input-ui" placeholder="Email (optional)" />
+        <button type="submit" class="btn" style="background:var(--notes); color:#fff;">Save Profile / Generate ID</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PYQ PREVIEW MODAL -->
+  <div class="modal-overlay hidden" id="pyqPreviewModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="color:var(--pyq);" id="pyqModalTitle">RBSE Paper Preview</h3>
+        <button type="button" class="btn" style="padding:5px 10px; background:#f1f5f9;" data-close="pyqPreviewModal">✕</button>
+      </div>
+      <div class="notebook-paper hand-target" id="pyqModalBody" style="padding:14px; border-radius:12px; border:1px solid #fbcfe8; white-space:pre-line; font-size:0.95rem;"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn" style="background:var(--pyq); color:#fff;" id="btnDownloadPreviewedPyq">⬇ Download Paper</button>
       </div>
     </div>
   </div>
 
+  <!-- TOAST -->
   <div id="toast" class="toast hidden">Saved!</div>
-  <!-- DEDICATED PRINTABLE CONTAINER (Shown only during window.print()) -->
-  <div id="printSheet"></div>
 
   <script>
     /* =====================================================
-       DATA & CHAPTER FOLDERS
+       DATA, PERMANENT GITHUB PDF BOOKS & PERSISTENCE
     ===================================================== */
-    const STORAGE_KEY = "rbse_study_hub_v2";
+    const STORAGE_KEY = "rbse_study_hub_v3";
 
-    const CHAPTERS = [
-      { id: "ch1", name: "Ch 1: Electrostatics", hi: "स्थिरवैद्युतिकी", icon: "⚡", bg: "#eef2ff", border: "#c7d2fe" },
-      { id: "ch2", name: "Ch 2: Current Electricity", hi: "विद्युत धारा", icon: "🔋", bg: "#f0fdfa", border: "#99f6e4" },
-      { id: "ch3", name: "Ch 3: Magnetism", hi: "चुम्बकत्व", icon: "🧲", bg: "#fff7ed", border: "#fed7aa" },
-      { id: "ch4", name: "Ch 4: Optics", hi: "प्रकाशिकी", icon: "🔦", bg: "#fdf2f8", border: "#fbcfe8" },
-      { id: "ch5", name: "Ch 5: Modern Physics", hi: "आधुनिक भौतिकी", icon: "⚛️", bg: "#f0f9ff", border: "#bae6fd" }
-    ];
+    const CHAPTER_BOOKS = {
+      ch1: { title: "Chap 1: वैद्युत आवेश एवं वैद्युत क्षेत्र (Notes PDF)", file: encodeURI("books/Chap 1 - वैद्युत आवेश एवं वैद्युत क्षेत्र (Notes).pdf") },
+      ch2: { title: "Chap 2: स्थिरवैद्युत विभव तथा धारिता (Notes PDF)", file: encodeURI("books/Chap 2 - स्थिरवैद्युत विभव तथा धारिता (Notes).pdf") },
+      ch3: { title: "Chap 3: विद्युत धारा (Full Handwritten Notes PDF)", file: encodeURI("books/Chap 3 - विद्युत धारा (Full Handwritten Notes).pdf") },
+      ch4: { title: "Chap 4: गतिमान आवेश और चुम्बकत्व (Notes PDF)", file: encodeURI("books/Chap 4 - गतिमान आवेश और चुम्बकत्व (Notes).pdf") }
+    };
 
     const SEED_NOTES = [
-      { id: "n1", ch: "ch1", title: "Gauss's Law & Electric Flux", body: "• विद्युत फ्लक्स: Φ = E · A cos θ\n• सूत्र: Φ = q_in / ε₀\n• ε₀ = 8.85 × 10⁻¹² C²/N·m²", bm: true },
-      { id: "n2", ch: "ch2", title: "Ohm's Law & Drift Velocity", body: "• V = I · R (नियत ताप पर)\n• R = ρ(L/A)\n• I = n·e·A·v_d", bm: false },
-      { id: "n3", ch: "ch3", title: "Biot-Savart Law", body: "• dB = (μ₀ / 4π) · (I dl sinθ / r²)\n• μ₀ = 4π × 10⁻⁷ T·m/A", bm: false },
-      { id: "n4", ch: "ch4", title: "Lens Maker's Formula", body: "• 1/f = (μ - 1)(1/R₁ - 1/R₂)\n• Power P = 1 / f (meter)", bm: true },
-      { id: "n5", ch: "ch5", title: "Einstein Photoelectric Equation", body: "• K_max = hν - φ₀\n• λ = h / (mv)", bm: false }
-    ];
-
-    const CHAPTER_QUESTIONS = {
-      ch1: ["गॉस का नियम लिखिए एवं अनंत रेखीय आवेश के कारण विद्युत क्षेत्र ज्ञात कीजिए।", "कूलॉम के नियम का सदिश स्वरूप समझाइए।"],
-      ch2: ["किरचॉफ के दोनों नियम लिखिए तथा व्हीटस्टोन ब्रिज के संतुलन की शर्त निकालिए।", "अपवाह वेग एवं विद्युत धारा में संबंध लिखिए।"],
-      ch3: ["बायो-सावर्ट नियम से वृत्ताकार धारावाही कुंडली के केंद्र पर चुम्बकीय क्षेत्र ज्ञात कीजिए।", "लॉरेंज बल क्या होता है?"],
-      ch4: ["प्रिज्म द्वारा अपवर्तन का सूत्र व्युत्पन्न कीजिए।", "पूर्ण आंतरिक परावर्तन की शर्तें लिखिए।"],
-      ch5: ["आइंस्टीन की प्रकाश-विद्युत समीकरण लिखिए और देहली आवृत्ति समझाइए।", "डी-ब्रॉग्ली तरंगदैर्ध्य पर आधारित संख्यात्मक प्रश्न हल कीजिए।"]
-    };
-
-    const CHAPTER_FORMULAS = {
-      ch1: [{ f: "F = k·q₁q₂ / r²", u: "N", n: "Coulomb Force" }, { f: "Φ = q_in / ε₀", u: "N·m²/C", n: "Gauss's Law" }],
-      ch2: [{ f: "V = I·R", u: "Volt / Ohm", n: "Ohm's Law" }, { f: "P / Q = R / S", u: "Ratio", n: "Wheatstone Bridge" }],
-      ch3: [{ f: "dB = (μ₀/4π)(I dl sinθ/r²)", u: "Tesla (T)", n: "Biot-Savart Law" }, { f: "F = qvB sinθ", u: "N", n: "Magnetic Force" }],
-      ch4: [{ f: "1/f = 1/v - 1/u", u: "m", n: "Lens Formula" }, { f: "n₁ sin i = n₂ sin r", u: "Ratio", n: "Snell's Law" }],
-      ch5: [{ f: "K_max = hν - φ₀", u: "J / eV", n: "Photoelectric Eq." }, { f: "λ = h / p", u: "m", n: "de Broglie" }]
-    };
-
-    const CHAPTER_DIAGRAMS = {
-      ch1: { title: "Electric Field Lines", svg: `<svg viewBox="0 0 220 90" width="220" height="90"><circle cx="60" cy="45" r="14" fill="#ef4444"/><text x="60" y="50" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">+</text><circle cx="160" cy="45" r="14" fill="#3b82f6"/><text x="160" y="50" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">-</text><line x1="74" y1="45" x2="146" y2="45" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/></svg>` },
-      ch2: { title: "Wheatstone Bridge", svg: `<svg viewBox="0 0 220 90" width="220" height="90"><polygon points="110,10 170,45 110,80 50,45" fill="none" stroke="#0d9488" stroke-width="2.5"/><text x="72" y="25" font-size="12" font-weight="bold">P</text><text x="142" y="25" font-size="12" font-weight="bold">Q</text><text x="72" y="72" font-size="12" font-weight="bold">R</text><text x="142" y="72" font-size="12" font-weight="bold">S</text></svg>` },
-      ch3: { title: "Solenoid Magnetic Field", svg: `<svg viewBox="0 0 220 90" width="220" height="90"><rect x="40" y="30" width="140" height="30" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/><line x1="20" y1="45" x2="200" y2="45" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,4"/></svg>` },
-      ch4: { title: "Convex Lens Ray Diagram", svg: `<svg viewBox="0 0 220 90" width="220" height="90"><ellipse cx="110" cy="45" rx="10" ry="34" fill="#fce7f3" stroke="#be185d" stroke-width="2"/><line x1="15" y1="45" x2="205" y2="45" stroke="#64748b" stroke-width="1.5"/></svg>` },
-      ch5: { title: "Photoelectric Effect", svg: `<svg viewBox="0 0 220 90" width="220" height="90"><rect x="40" y="25" width="18" height="45" fill="#0284c7"/><rect x="160" y="25" width="18" height="45" fill="#64748b"/><line x1="15" y1="15" x2="42" y2="45" stroke="#eab308" stroke-width="2.5"/></svg>` }
-    };
-    const CHAPTER_BOOKS = {
-      ch1: { title: "NCERT/RBSE Ch 1: Electric Charges & Fields (PDF)", file: "books/ch1-electrostatics.pdf" },
-      ch2: { title: "NCERT/RBSE Ch 2: Current Electricity (PDF)", file: "books/ch2-current-electricity.pdf" },
-      ch3: { title: "NCERT/RBSE Ch 3: Moving Charges & Magnetism (PDF)", file: "books/ch3-magnetism.pdf" },
-      ch4: { title: "NCERT/RBSE Ch 4: Ray & Wave Optics (PDF)", file: "books/ch4-optics.pdf" },
-      ch5: { title: "NCERT/RBSE Ch 5: Dual Nature & Modern Physics (PDF)", file: "books/ch5-modern-physics.pdf" }
-    };
-
-    const SEED_MCQS = [
-      { ch: "ch1", q: "विद्युत फ्लक्स का SI मात्रक क्या है?", opts: ["N·m²/C", "N/C", "C/m²", "Joule"], ans: 0, exp: "Φ = E·A ⇒ N·m²/C" },
-      { ch: "ch1", q: "निर्वात की विद्युतशीलता (ε₀) का मान होता है?", opts: ["8.85 × 10⁻¹² C²/N·m²", "9 × 10⁹ N·m²/C²", "1.6 × 10⁻¹⁹ C", "6.62 × 10⁻³⁴ J·s"], ans: 0, exp: "ε₀ = 8.85 × 10⁻¹² C²/(N·m²)" },
-      { ch: "ch2", q: "ओम के नियम का सूत्र है?", opts: ["V = I/R", "V = I·R", "I = V·R", "R = V·I"], ans: 1, exp: "V = I·R" },
-      { ch: "ch2", q: "व्हीटस्टोन ब्रिज संतुलन शर्त?", opts: ["P·Q = R·S", "P/Q = R/S", "P+Q = R+S", "P = Q = 0"], ans: 1, exp: "P/Q = R/S" },
-      { ch: "ch2", q: "विशिष्ट प्रतिरोध (प्रतिरोधकता) का SI मात्रक?", opts: ["Ohm (Ω)", "Ohm·meter (Ω·m)", "Volt", "Mho"], ans: 1, exp: "ρ = R·A/L ⇒ Ω·m" },
-      { ch: "ch3", q: "चुम्बकीय क्षेत्र B का SI मात्रक?", opts: ["Tesla (T)", "Volt", "Ohm", "Dioptre"], ans: 0, exp: "SI मात्रक Tesla (T)" },
-      { ch: "ch3", q: "1 Tesla कितने Gauss के बराबर होता है?", opts: ["10² Gauss", "10³ Gauss", "10⁴ Gauss", "10⁶ Gauss"], ans: 2, exp: "1 Tesla = 10⁴ Gauss" },
-      { ch: "ch4", q: "लेंस क्षमता (Power) का SI मात्रक?", opts: ["Watt", "Dioptre (D)", "Newton", "Tesla"], ans: 1, exp: "P = 1/f(m) ⇒ Dioptre" },
-      { ch: "ch4", q: "स्नेल का नियम किस घटना से संबंधित है?", opts: ["परावर्तन", "अपवर्तन", "व्यतिकरण", "ध्रुवण"], ans: 1, exp: "n₁ sin i = n₂ sin r (अपवर्तन)" },
-      { ch: "ch5", q: "डी-ब्रॉग्ली तरंगदैर्ध्य सूत्र है?", opts: ["λ = h·p", "λ = p/h", "λ = h/p", "λ = h·v"], ans: 2, exp: "λ = h / p" },
-      { ch: "ch5", q: "1 eV कितने जूल के बराबर होता है?", opts: ["1.6 × 10⁻¹⁹ J", "9.1 × 10⁻³¹ J", "6.62 × 10⁻³⁴ J", "3 × 10⁸ J"], ans: 0, exp: "1 eV = 1.6 × 10⁻¹⁹ Joule" },
-      { ch: "ch5", q: "प्लांक नियतांक (h) का SI मात्रक?", opts: ["J·s", "J/s", "N·m", "Watt"], ans: 0, exp: "E = hν ⇒ h = E/ν = J·s" }
-    ];
-
-    const REAL_PAPERS = [
-      { year: "2026", title: "RBSE Class 12 Physics Paper 2026", file: "papers/rbse-physics-2026.pdf", marks: "56 Marks • 3h 15m" },
-      { year: "2025", title: "RBSE Class 12 Physics Paper 2025", file: "papers/rbse-physics-2025.pdf", marks: "56 Marks • 3h 15m" },
-      { year: "2024", title: "RBSE Class 12 Physics Paper 2024", file: "papers/rbse-physics-2024.pdf", marks: "56 Marks • 3h 15m" },
-      { year: "2023", title: "RBSE Class 12 Physics Paper 2023", file: "papers/rbse-physics-2023.pdf", marks: "56 Marks • 3h 15m" }
-    ];
-
-    const SEED_FLASHCARDS = [
       {
-        id: "f1", ch: "Ch 1: Electrostatics", q: "Gauss's Law (गॉस का नियम)",
-        f: "Φ = ∮ E · dA = q_in / ε₀",
-        u: "N·m²/C या V·m", dim: "[M¹L³T⁻³A⁻¹]",
-        n: "किसी भी बंद पृष्ठ (Gaussian Surface) से गुजरने वाला कुल विद्युत फ्लक्स उस पृष्ठ के अंदर स्थित कुल आवेश (q_in) का 1/ε₀ गुना होता है।",
-        pts: "• ε₀ = 8.85 × 10⁻¹² C²/(N·m²) (निर्वात की विद्युतशीलता)\n• यह नियम केवल बंद पृष्ठ के लिए लागू होता है।\n• बाहर रखे आवेश का कुल फ्लक्स पर कोई प्रभाव नहीं पड़ता।",
-        tip: "RBSE में अनंत रेखीय आवेश (E = λ / 2πε₀r) और समतल चादर (E = σ / 2ε₀) की व्युत्पत्ति बहुत पूछी जाती है।"
+        id: "n1",
+        chapter: "Electrostatics",
+        title: "Gauss's Law & Electric Flux (गॉस का नियम)",
+        content: "• विद्युत फ्लक्स: Φ = E · A cos θ\n• किसी बंद पृष्ठ से गुजरने वाला कुल विद्युत फ्लक्स, अंदर स्थित कुल आवेश q का 1/ε₀ गुना होता है।\n• सूत्र: Φ = ∮ E · dA = q_in / ε₀\n• ε₀ = 8.85 × 10⁻¹² C²/N·m²",
+        bookmarked: true,
+        author: "Admin Notes"
       },
       {
-        id: "f2", ch: "Ch 1: Electrostatics", q: "Coulomb's Law (कूलॉम का नियम)",
-        f: "F = k · (q₁ q₂) / r²",
-        u: "Newton (N)", dim: "[M¹L¹T⁻²]",
-        n: "दो स्थिर बिंदु आवेशों के बीच लगने वाला आकर्षण या प्रतिकर्षण बल उनके परिमाण के गुणनफल के समानुपाती तथा उनके बीच की दूरी के वर्ग के व्युत्क्रमानुपाती होता है।",
-        pts: "• निर्वात में k = 1/(4πε₀) = 9 × 10⁹ N·m²/C²\n• यह बल दोनों आवेशों को मिलाने वाली रेखा के अनुदिश कार्य करता है।\n• माध्यम में बल F_m = F_0 / K हो जाता है।",
-        tip: "यदि दूरी r को दोगुना (2r) कर दें, तो बल एक-चौथाई (F/4) रह जाता है।"
+        id: "n2",
+        chapter: "Current Electricity",
+        title: "Ohm's Law & Drift Velocity (ओम का नियम)",
+        content: "• नियत ताप पर V ∝ I  ⇒  V = I · R\n• प्रतिरोध R = ρ (L / A), जहाँ ρ विशिष्ट प्रतिरोध है।\n• अपवाह वेग व धारा संबंध: I = n · e · A · v_d\n• SI मात्रक: प्रतिरोध = Ohm (Ω), चालकता = S/m",
+        bookmarked: false,
+        author: "Admin Notes"
       },
       {
-        id: "f3", ch: "Ch 2: Current Electricity", q: "Ohm's Law (ओम का नियम)",
-        f: "V = I · R  |  R = ρ · (L / A)",
-        u: "Ohm (Ω) = V/A", dim: "[M¹L²T⁻³A⁻²]",
-        n: "यदि किसी चालक की भौतिक अवस्थाएं (ताप, दाब, लंबाई) नियत रहें, तो उसके सिरों के बीच विभवांतर (V) उसमें प्रवाहित धारा (I) के समानुपाती होता है।",
-        pts: "• ρ (प्रतिरोधकता) केवल पदार्थ के प्रकार व ताप पर निर्भर करती है।\n• सदिश रूप: J = σ · E (जहाँ J धारा घनत्व और σ चालकता है)।\n• तार खींचने पर R ∝ L² हो जाता है।",
-        tip: "अर्धचालकों (Si, Ge) का ताप बढ़ाने पर प्रतिरोध घटता है, जबकि धातुओं का बढ़ता है।"
+        id: "n3",
+        chapter: "Optics",
+        title: "Lens Maker's Formula & Power",
+        content: "• 1/f = (μ - 1)(1/R₁ - 1/R₂)\n• लेंस क्षमता: P = 1 / f (meter में)\n• उत्तल लेंस की क्षमता (+D), अवतल लेंस की क्षमता (-D) होती है।\n• स्नेल का नियम: n₁ sin i = n₂ sin r",
+        bookmarked: false,
+        author: "Admin Notes"
       },
       {
-        id: "f4", ch: "Ch 3: Magnetism", q: "Biot-Savart Law (बायो-सावर्ट नियम)",
-        f: "dB = (μ₀ / 4π) · (I dl sinθ) / r²",
-        u: "Tesla (T) या Wb/m²", dim: "[M¹L⁰T⁻²A⁻¹]",
-        n: "किसी छोटे धारावाही चालक खंड (I·dl) के कारण r दूरी पर उत्पन्न चुम्बकीय क्षेत्र (dB) धारा, खंड की लंबाई और sinθ के समानुपाती तथा r² के व्युत्क्रमानुपाती होता है।",
-        pts: "• μ₀ / 4π = 10⁻⁷ T·m/A\n• वृत्ताकार कुंडली के केंद्र पर: B = μ₀·N·I / (2R)\n• दिशा दाहिने हाथ के अंगूठे के नियम से ज्ञात की जाती है।",
-        tip: "1 Tesla = 10⁴ Gauss — बहुविकल्पीय (MCQ) प्रश्नों के लिए महत्वपूर्ण।"
-      },
-      {
-        id: "f5", ch: "Ch 4: Optics", q: "Lens Maker's & Lens Formula",
-        f: "1/f = 1/v - 1/u  |  P = 1 / f(m)",
-        u: "Meter (m) | Power: Dioptre (D)", dim: "f: [L¹], P: [L⁻¹]",
-        n: "लेंस सूत्र वस्तु दूरी (u), प्रतिबिंब दूरी (v) और फोकस दूरी (f) में संबंध बताता है, जबकि क्षमता (P) लेंस की प्रकाश किरणों को मोड़ने की ताकत है।",
-        pts: "• 1/f = (μ - 1)(1/R₁ - 1/R₂)\n• उत्तल लेंस की फोकस दूरी (+) व अवतल लेंस की (-) होती है।\n• आवर्धन m = v/u = h₂/h₁",
-        tip: "लेंस को पानी में डुबोने पर उसकी फोकस दूरी बढ़ जाती है और क्षमता घट जाती है।"
-      },
-      {
-        id: "f6", ch: "Ch 5: Modern Physics", q: "Einstein Photoelectric Equation",
-        f: "K_max = hν - φ₀  |  φ₀ = hν₀",
-        u: "Joule (J) या eV", dim: "[M¹L²T⁻²]",
-        n: "जब पर्याप्त आवृत्ति (ν ≥ ν₀) का फोटॉन धातु की सतह पर गिरता है, तो ऊर्जा का एक भाग कार्यफलन (φ₀) में और शेष इलेक्ट्रॉन की अधिकतम गतिज ऊर्जा (K_max) में बदलता है।",
-        pts: "• प्लांक नियतांक h = 6.626 × 10⁻³⁴ J·s\n• 1 eV = 1.6 × 10⁻¹⁹ Joule\n• निरोधी विभव: e·V₀ = K_max",
-        tip: "देहली आवृत्ति (ν₀) से कम आवृत्ति पर प्रकाश की तीव्रता कितनी भी बढ़ा दें, इलेक्ट्रॉन नहीं निकलते।"
+        id: "n4",
+        chapter: "Modern Physics",
+        title: "Einstein Photoelectric Equation",
+        content: "• K_max = hν - φ₀ (जहाँ φ₀ = hν₀ कार्य फलन है)\n• h = 6.626 × 10⁻³⁴ J·s (प्लांक नियतांक)\n• डी-ब्रॉग्ली तरंगदैर्ध्य: λ = h / p = h / (mv)\n• इलेक्ट्रॉन के लिए: λ (Å) ≈ 12.27 / √V",
+        bookmarked: true,
+        author: "Admin Notes"
       }
     ];
 
-    /* =====================================================
-       STYLED STANDALONE HTML & PRINT-READY PDF HELPERS
-    ===================================================== */
+    const SEED_FLASHCARDS = [
+      { id: "f1", chapter: "Electrostatics", q: "Gauss's Law (गॉस का नियम)", f: "Φ = q_in / ε₀", u: "N·m²/C (या V·m)", n: "बंद पृष्ठ से निकलने वाला कुल फ्लक्स आवेश के 1/ε₀ गुना होता है।" },
+      { id: "f2", chapter: "Electrostatics", q: "Coulomb's Law (कूलॉम का नियम)", f: "F = k · q₁q₂ / r²", u: "Newton (N)", n: "यहाँ k = 1/(4πε₀) = 9 × 10⁹ N·m²/C²।" },
+      { id: "f3", chapter: "Current Electricity", q: "Ohm's Law (ओम का नियम)", f: "V = I · R", u: "Ohm (Ω)", n: "नियत ताप पर विभवांतर V धारा I के समानुपाती होता है।" },
+      { id: "f4", chapter: "Current Electricity", q: "Wheatstone Bridge Balance", f: "P / Q = R / S", u: "Ratio (मात्रकहीन)", n: "संतुलन अवस्था में गैल्वेनोमीटर में धारा शून्य होती है।" },
+      { id: "f5", chapter: "Optics", q: "Lens Formula (लेंस सूत्र)", f: "1/f = 1/v - 1/u", u: "Meter (m)", n: "चिह्न परिपाटी (sign convention) के अनुसार मान रखें।" },
+      { id: "f6", chapter: "Optics", q: "Lens Power (लेंस की क्षमता)", f: "P = 1 / f", u: "Dioptre (D)", n: "यदि f सेमी में हो तो P = 100/f(cm)।" },
+      { id: "f7", chapter: "Modern Physics", q: "Photoelectric Equation", f: "K_max = hν - φ₀", u: "Joule (J) / eV", n: "1 eV = 1.6 × 10⁻¹⁹ Joule।" },
+      { id: "f8", chapter: "Modern Physics", q: "de Broglie Wavelength", f: "λ = h / (mv)", u: "Meter (m)", n: "गतिमान कण की तरंग प्रकृति दर्शाता है।" },
+      { id: "f9", chapter: "Electrostatics", q: "Faraday's Law of Induction", f: "e = -N (dΦ / dt)", u: "Volt (V)", n: "ऋण चिह्न लेंज़ के नियम को दर्शाता है।" },
+      { id: "f10", chapter: "Current Electricity", q: "Ideal Transformer Formula", f: "Vs / Vp = Ns / Np", u: "Ratio (मात्रकहीन)", n: "आदर्श ट्रांसफार्मर में इनपुट व आउटपुट शक्ति बराबर होती है।" }
+    ];
+
+    const SEED_MCQS = [
+      { q: "विद्युत फ्लक्स (Electric Flux) का SI मात्रक क्या है?", opts: ["N·m²/C", "N/C", "C/m²", "Joule"], ans: 0, exp: "Φ = E·A ⇒ (N/C)·m² = N·m²/C" },
+      { q: "ओम के नियम का सही सूत्र कौन सा है?", opts: ["V = I/R", "V = I·R", "I = V·R", "R = V·I"], ans: 1, exp: "नियत ताप पर V = I·R" },
+      { q: "लेंस की क्षमता (Power) का SI मात्रक है?", opts: ["Watt", "Dioptre (D)", "Newton", "Tesla"], ans: 1, exp: "P = 1/f(m), मात्रक Dioptre (D)" },
+      { q: "1 eV कितने जूल के बराबर होता है?", opts: ["1.6 × 10⁻¹⁹ J", "9.1 × 10⁻³¹ J", "6.6 × 10⁻³⁴ J", "3 × 10⁸ J"], ans: 0, exp: "1 eV = 1.6 × 10⁻¹⁹ Joule" },
+      { q: "संतुलित व्हीटस्टोन ब्रिज की शर्त है?", opts: ["P·Q = R·S", "P/Q = R/S", "P+Q = R+S", "P = Q = 0"], ans: 1, exp: "संतुलन में P/Q = R/S" },
+      { q: "डी-ब्रॉग्ली तरंगदैर्ध्य का सूत्र है?", opts: ["λ = h·p", "λ = p/h", "λ = h/p", "λ = h·v"], ans: 2, exp: "λ = h/p = h/(mv)" },
+      { q: "फैराडे के नियम में ऋण चिह्न क्या दर्शाता है?", opts: ["ओम का नियम", "लेंज़ का नियम", "कूलॉम नियम", "स्नेल का नियम"], ans: 1, exp: "प्रेरित emf सदैव कारण का विरोध करता है (Lenz's Law)।" },
+      { q: "निर्वात में 1/4πε₀ का मान कितना होता है?", opts: ["9 × 10⁹ N·m²/C²", "8.85 × 10⁻¹²", "6.6 × 10⁻³⁴", "1.6 × 10⁻¹⁹"], ans: 0, exp: "k = 9 × 10⁹ N·m²/C²" },
+      { q: "स्नेल का नियम किस घटना से संबंधित है?", opts: ["परावर्तन", "अपवर्तन", "व्यतिकरण", "ध्रुवण"], ans: 1, exp: "n₁ sin i = n₂ sin r (अपवर्तन)" },
+      { q: "ट्रांसफार्मर किस धारा पर कार्य करता है?", opts: ["केवल DC", "केवल AC", "दोनों AC व DC", "कोई नहीं"], ans: 1, exp: "अन्योन्य प्रेरण के कारण ट्रांसफार्मर केवल AC पर कार्य करता है।" }
+    ];
+
+    const SEED_PYQS = [
+      { id: "p26", year: "2026", title: "RBSE Class 12 Physics Model Paper 2026", marks: "56 Marks", time: "3 hr 15 min", content: "Section A (MCQ):\n1. विद्युत फ्लक्स का SI मात्रक लिखिए।\n2. ओम के नियम का सदिश रूप लिखिए।\n\nSection B (Short):\n3. गॉस का नियम लिखिए तथा विद्युत क्षेत्र ज्ञात कीजिए।\n4. लेंस मेकर सूत्र व्युत्पन्न कीजिए।\n\nSection C (Long):\n5. आइंस्टीन की प्रकाश-विद्युत समीकरण समझाइए।" },
+      { id: "p25", year: "2025", title: "RBSE Board Exam Paper 2025 (Physics)", marks: "56 Marks", time: "3 hr 15 min", content: "1. व्हीटस्टोन ब्रिज के संतुलन की शर्त लिखिए।\n2. स्नेल का नियम परिभाषित कीजिए।\n3. डी-ब्रॉग्ली तरंगदैर्ध्य पर आधारित संख्यात्मक प्रश्न।\n4. आदर्श ट्रांसफार्मर की कार्यप्रणाली लिखिए।" },
+      { id: "p24", year: "2024", title: "RBSE Board Exam Paper 2024 (Physics)", marks: "56 Marks", time: "3 hr 15 min", content: "1. कूलॉम के नियम का सदिश स्वरूप लिखिए।\n2. अपवाह वेग एवं विद्युत धारा में संबंध स्थापित कीजिए।\n3. फैराडे के विद्युत चुम्बकीय प्रेरण के नियम लिखिए।" },
+      { id: "p23", year: "2023", title: "RBSE Board Exam Paper 2023 (Physics)", marks: "56 Marks", time: "3 hr 15 min", content: "1. विद्युत द्विध्रुव आघूर्ण की परिभाषा एवं मात्रक लिखिए।\n2. अवतल दर्पण व उत्तल लेंस में अंतर लिखिए।\n3. कार्य फलन एवं देहली आवृत्ति को परिभाषित कीजिए।" }
+    ];
+
     let appState = {
-      loggedIn: false,
-      student: { name: "Guest Student", email: "", id: "RBSE-2026-GUEST" },
-      notes: SEED_NOTES.slice(),
+      student: { name: "Guest Student", email: "", id: "RBSE-2026-GUEST", streak: 1 },
+      notes: SEED_NOTES,
       quizBest: 0,
-      pomoSessions: 0,
+      tasks: [{ text: "Revise Electrostatics formulas", done: false }, { text: "Complete 1 Practice Test", done: false }],
       fcStatus: {}
     };
-    let activeFolderId = "ch1";
-    let activeSubtab = "notes";
 
-    function loadState() {
+    function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          appState = Object.assign(appState, parsed);
-        }
+        if (raw) appState = Object.assign(appState, JSON.parse(raw));
       } catch (e) {}
-      syncProfileUI();
+      syncStudentHeader();
     }
 
-    function saveState() {
+    function saveAppState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
-      syncProfileUI();
+      syncStudentHeader();
     }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
-      if (!t) return;
       t.textContent = msg;
       t.classList.remove("hidden");
       clearTimeout(t._timer);
       t._timer = setTimeout(() => t.classList.add("hidden"), 2200);
     }
 
-    function syncProfileUI() {
-      const initial = (appState.student.name || "G").charAt(0).toUpperCase();
-      document.getElementById("headerAvatarCircle").textContent = initial;
+    function syncStudentHeader() {
       document.getElementById("headerStudentName").textContent = appState.student.name;
       document.getElementById("headerStudentId").textContent = appState.student.id;
-      document.getElementById("modalAvatarCircle").textContent = initial;
-      document.getElementById("modalStudentName").textContent = appState.student.name;
       document.getElementById("modalStudentId").textContent = appState.student.id;
+      document.getElementById("modalStudentName").textContent = appState.student.name;
       document.getElementById("statNotesCount").textContent = appState.notes.length;
       document.getElementById("statQuizBest").textContent = appState.quizBest;
       document.getElementById("quizBestDisplay").textContent = appState.quizBest;
-      document.getElementById("pomoSessionCount").textContent = appState.pomoSessions;
-      renderProfileUploads();
+      document.getElementById("statStreak").textContent = appState.student.streak;
     }
 
-    function renderProfileUploads() {
-      const box = document.getElementById("profileUploadsList");
-      if (!box) return;
-      box.innerHTML = "";
-      const notePdfs = appState.notes.filter(n => n.pdfUrl);
-      const paperPdfs = REAL_PAPERS.filter(p => p.isUploaded);
-
-      if (!notePdfs.length && !paperPdfs.length) {
-        box.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:8px;">अभी आपने कोई PDF अपलोड नहीं की है।</div>`;
-        return;
-      }
-
-      notePdfs.forEach(n => {
-        const row = document.createElement("div");
-        row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; padding:8px 10px; border-radius:10px; border:1px solid #e2e8f0;";
-        row.innerHTML = `
-          <div style="font-size:0.8rem; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📓 ${n.title}</div>
-          <div style="display:flex; gap:4px; flex-shrink:0;">
-            <button type="button" class="btn" style="padding:4px 8px; font-size:0.74rem; background:var(--notes-soft); color:var(--notes);" data-open>👁</button>
-            <button type="button" class="btn" style="padding:4px 8px; font-size:0.74rem; background:#ffe4e6; color:var(--danger);" data-del>🗑</button>
-          </div>
-        `;
-        row.querySelector("[data-open]").addEventListener("click", () => {
-          document.getElementById("profileModal").classList.add("hidden");
-          openPdfInsideApp(n.title, n.pdfUrl);
-        });
-        row.querySelector("[data-del]").addEventListener("click", () => {
-          appState.notes = appState.notes.filter(item => item.id !== n.id);
-          saveState();
-          renderFolders();
-          renderFolderSubContent();
-          showToast("PDF Note deleted!");
-        });
-        box.appendChild(row);
-      });
-
-      paperPdfs.forEach((p, idx) => {
-        const row = document.createElement("div");
-        row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; padding:8px 10px; border-radius:10px; border:1px solid #fbcfe8;";
-        row.innerHTML = `
-          <div style="font-size:0.8rem; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📄 ${p.title}</div>
-          <div style="display:flex; gap:4px; flex-shrink:0;">
-            <button type="button" class="btn" style="padding:4px 8px; font-size:0.74rem; background:var(--pyq-soft); color:var(--pyq);" data-open>👁</button>
-            <button type="button" class="btn" style="padding:4px 8px; font-size:0.74rem; background:#ffe4e6; color:var(--danger);" data-del>🗑</button>
-          </div>
-        `;
-        row.querySelector("[data-open]").addEventListener("click", () => {
-          document.getElementById("profileModal").classList.add("hidden");
-          openPdfInsideApp(p.title, p.file);
-        });
-        row.querySelector("[data-del]").addEventListener("click", () => {
-          const i = REAL_PAPERS.indexOf(p);
-          if (i > -1) REAL_PAPERS.splice(i, 1);
-          renderRealPapers();
-          renderProfileUploads();
-          showToast("Uploaded Paper deleted!");
-        });
-        box.appendChild(row);
-      });
-    }
-
-    function enterMainApp() {
-      appState.loggedIn = true;
-      saveState();
-      document.getElementById("loginGate").classList.add("hidden");
-      document.getElementById("mainApp").classList.remove("hidden");
-      renderFolders();
-      renderFolderSubContent();
-    }
-
-    function renderFolders() {
-      const sel = document.getElementById("newNoteChapter");
-      if (sel) {
-        sel.innerHTML = CHAPTERS.map(c => `<option value="${c.id}">${c.icon} ${c.name} (${c.hi})</option>`).join("");
-      }
-      const grid = document.getElementById("foldersGrid");
-      if (grid) {
-        grid.innerHTML = "";
-        CHAPTERS.forEach(c => {
-          const count = appState.notes.filter(n => n.ch === c.id).length;
-          const card = document.createElement("div");
-          card.className = "folder-card";
-          card.style.cssText = `background:${c.bg}; border-color:${c.border};`;
-          card.innerHTML = `
-            <div class="folder-icon-big">${c.icon}</div>
-            <div class="folder-title">${c.name}</div>
-            <div style="font-size:0.84rem; color:#475569; font-weight:600;">${c.hi}</div>
-            <div class="folder-meta">📓 ${count} Notes • 📖 Book PDF • ∑ Formulas</div>
-          `;
-          card.addEventListener("click", () => {
-            activeFolderId = c.id;
-            activeSubtab = "notes";
-            document.querySelectorAll("#folderSubtabs .subtab-btn").forEach(b => {
-              b.classList.toggle("active", b.getAttribute("data-sub") === "notes");
-            });
-            document.getElementById("foldersGridView").classList.add("hidden");
-            document.getElementById("foldersListView").classList.remove("hidden");
-            const titleEl = document.getElementById("openedFolderTitle");
-            if (titleEl) titleEl.textContent = `${c.icon} ${c.name} (${c.hi})`;
-            renderFolderSubContent();
-          });
-          grid.appendChild(card);
-        });
-      }
-      const ch = CHAPTERS.find(c => c.id === activeFolderId) || CHAPTERS[0];
-      const titleEl = document.getElementById("openedFolderTitle");
-      if (titleEl && ch) {
-        titleEl.textContent = `${ch.icon} ${ch.name} (${ch.hi})`;
-      }
-    }
-
-    document.getElementById("btnBackToFolders").addEventListener("click", () => {
-      document.getElementById("foldersListView").classList.add("hidden");
-      document.getElementById("foldersGridView").classList.remove("hidden");
-      renderFolders();
+    /* RIPPLE EFFECT */
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest(".btn");
+      if (!btn) return;
+      const circle = document.createElement("span");
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      circle.style.width = circle.style.height = size + "px";
+      circle.style.left = (e.clientX - rect.left - size / 2) + "px";
+      circle.style.top = (e.clientY - rect.top - size / 2) + "px";
+      circle.className = "ripple-dot";
+      btn.appendChild(circle);
+      setTimeout(() => circle.remove(), 600);
     });
 
-    document.getElementById("btnShowSavedNotes").addEventListener("click", () => {
-      const area = document.getElementById("savedNotesArea");
-      const grid = document.getElementById("savedNotesGrid");
-      const saved = appState.notes.filter(n => n.bm);
-      grid.innerHTML = "";
-      if (!saved.length) {
-        grid.innerHTML = `<p style="color:var(--text-muted);">अभी कोई नोट सेव (Bookmark) नहीं है। किसी भी नोट पर <strong>☆ Save</strong> दबाएं।</p>`;
-      } else {
-        saved.forEach(n => {
-          const ch = CHAPTERS.find(c => c.id === n.ch) || CHAPTERS[0];
-          const card = document.createElement("div");
-          card.className = "note-card notebook-paper hand-target";
-          card.innerHTML = `
-            <div>
-              <div style="font-size:0.75rem; font-weight:700; color:var(--notes);">${ch.name}</div>
-              <div class="note-title">${n.title}</div>
-              <div class="note-body">${n.body}</div>
-            </div>
-            <div class="note-footer" style="flex-wrap:wrap;">
-              ${n.pdfUrl ? `<button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:var(--pyq); color:#fff;" data-open-n>👁 Open PDF</button>` : ""}
-              <button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:#ffe4e6; color:var(--danger);" data-unbm>Remove ★</button>
-            </div>
-          `;
-          if (n.pdfUrl) {
-            card.querySelector("[data-open-n]").addEventListener("click", () => openPdfInsideApp(n.title, n.pdfUrl));
-          }
-          card.querySelector("[data-unbm]").addEventListener("click", () => {
-            n.bm = false; saveState();
-            document.getElementById("btnShowSavedNotes").click();
-          });
-          grid.appendChild(card);
-        });
-      }
-      area.classList.remove("hidden");
-    });
-    document.getElementById("btnCloseSavedNotes").addEventListener("click", () => {
-      document.getElementById("savedNotesArea").classList.add("hidden");
-    });
-
-    document.getElementById("newNotePdfFile").addEventListener("change", function () {
-      const f = this.files && this.files[0];
-      const lbl = document.getElementById("newNotePdfName");
-      if (f) {
-        lbl.textContent = "✅ Selected PDF: " + f.name;
-        lbl.classList.remove("hidden");
-      } else {
-        lbl.classList.add("hidden");
-      }
-    });
-
-    document.getElementById("addNoteForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const pdfInput = document.getElementById("newNotePdfFile");
-      const pdfFile = pdfInput.files && pdfInput.files[0];
-      const pdfUrl = pdfFile ? URL.createObjectURL(pdfFile) : "";
-      const bodyText = document.getElementById("newNoteContent").value.trim() || (pdfFile ? "Attached PDF: " + pdfFile.name : "");
-      appState.notes.unshift({
-        id: "n_" + Date.now(),
-        ch: document.getElementById("newNoteChapter").value,
-        title: document.getElementById("newNoteTitle").value.trim(),
-        body: bodyText,
-        pdfUrl: pdfUrl,
-        bm: false
-      });
-      activeFolderId = document.getElementById("newNoteChapter").value;
-      saveState();
-      renderFolders();
-      renderFolderSubContent();
-      this.reset();
-      document.getElementById("newNotePdfName").classList.add("hidden");
-      document.getElementById("addNoteModal").classList.add("hidden");
-      showToast(pdfFile ? "PDF Note saved!" : "Note saved!");
-    });
-    document.getElementById("tabBtnNewStudent").addEventListener("click", function () {
-      this.classList.add("active");
-      document.getElementById("tabBtnExistingId").classList.remove("active");
-      document.getElementById("formNewStudent").classList.remove("hidden");
-      document.getElementById("formExistingId").classList.add("hidden");
-    });
-    document.getElementById("tabBtnExistingId").addEventListener("click", function () {
-      this.classList.add("active");
-      document.getElementById("tabBtnNewStudent").classList.remove("active");
-      document.getElementById("formExistingId").classList.remove("hidden");
-      document.getElementById("formNewStudent").classList.add("hidden");
-    });
-    document.getElementById("formNewStudent").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const errEl = document.getElementById("gateNewError");
-      const name = document.getElementById("gateName").value.trim();
-      const email = document.getElementById("gateEmail").value.trim().toLowerCase();
-      if (name.length < 3) {
-        errEl.textContent = "⚠️ कृपया कम से कम 3 अक्षरों का सही नाम लिखें।";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      if (!email.endsWith("@gmail.com") || email.length < 13) {
-        errEl.textContent = "⚠️ केवल @gmail.com वाली सही ईमेल आईडी डालें (उदा: name@gmail.com)।";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      errEl.classList.add("hidden");
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      appState.student = { name, email, id: `RBSE-2026-${rand}` };
-      testPool = []; testAns = {}; testIdx = 0;
-      enterMainApp();
-      showToast(`Welcome ${name}! आपकी ID: ${appState.student.id}`);
-    });
-    document.getElementById("formExistingId").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const errEl = document.getElementById("gateLoginError");
-      const id = document.getElementById("gateExistingId").value.trim().toUpperCase();
-      const idPattern = /^RBSE-\d{4}-\d{4}$/;
-      if (!idPattern.test(id)) {
-        errEl.textContent = "⚠️ सही ID डालें (उदाहरण: RBSE-2026-4821)।";
-        errEl.classList.remove("hidden");
-        return;
-      }
-      errEl.classList.add("hidden");
-      appState.student.id = id;
-      enterMainApp();
-      showToast(`Logged in with ${id}`);
-    });
-    document.getElementById("btnContinueGuest").addEventListener("click", () => {
-      appState.student = { name: "Guest Student", email: "", id: "RBSE-2026-GUEST" };
-      enterMainApp();
-    });
-
-    // Header & Navigation
+    /* NAVIGATION & HANDWRITTEN TOGGLE */
     document.getElementById("btnToggleHand").addEventListener("click", function () {
       document.body.classList.toggle("handwritten-mode");
       const isOn = document.body.classList.contains("handwritten-mode");
       this.classList.toggle("active", isOn);
-      this.textContent = isOn ? "✍️ हैंडराइटिंग: ON" : "🔤 Clean Print";
+      this.textContent = isOn ? "✍️ हैंडराइटिंग मोड: ON" : "🔤 Clean Print मोड";
     });
-    document.getElementById("btnOpenProfile").addEventListener("click", () => {
-      syncProfileUI();
-      document.getElementById("profileModal").classList.remove("hidden");
-    });
-    document.getElementById("btnSwitchAccount").addEventListener("click", () => {
-      appState.loggedIn = false;
-      saveState();
-      document.getElementById("profileModal").classList.add("hidden");
-      document.getElementById("mainApp").classList.add("hidden");
-      document.getElementById("loginGate").classList.remove("hidden");
-    });
+
     document.querySelectorAll("#modeNav .nav-pill").forEach(pill => {
       pill.addEventListener("click", function () {
         document.querySelectorAll("#modeNav .nav-pill").forEach(p => p.classList.remove("active"));
         this.classList.add("active");
         const tab = this.getAttribute("data-tab");
-        ["folders", "flashcards", "quiz", "tests", "pyq", "study"].forEach(id => {
-          document.getElementById("tab-" + id).classList.toggle("hidden", id !== tab);
-        });
-      });
-    });
-    document.querySelectorAll("#folderSubtabs .subtab-btn").forEach(btn => {
-      btn.addEventListener("click", function () {
-        document.querySelectorAll("#folderSubtabs .subtab-btn").forEach(b => b.classList.remove("active"));
-        this.classList.add("active");
-        activeSubtab = this.getAttribute("data-sub");
-        renderFolderSubContent();
-      });
-    });
-
-    function buildStyledPageHtml(title, subtitle, cardsHtml) {
-      return `<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${title} — RBSE Study Hub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Kalam', cursive, sans-serif; background: #faf8f5; color: #1e293b; padding: 24px; max-width: 860px; margin: 0 auto; }
-    .hdr { background: linear-gradient(135deg, #4f46e5, #0d9488); color: #fff; border-radius: 18px; padding: 18px 22px; margin-bottom: 18px; }
-    .hdr h1 { margin: 0; font-size: 1.5rem; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .hdr p { margin: 4px 0 0 0; opacity: 0.92; font-size: 0.92rem; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .card {
-      background-color: #fffef7;
-      background-image: linear-gradient(90deg, transparent 34px, #fda4af 34px, #fda4af 35.5px, transparent 35.5px), linear-gradient(#e2e8f0 1px, transparent 1px);
-      background-size: 100% 100%, 100% 30px;
-      border: 2px solid #c7d2fe; border-radius: 14px;
-      padding: 16px 20px 16px 48px; line-height: 30px; margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(15,23,42,0.06);
-    }
-    .card h2 { margin: 0 0 6px 0; font-size: 1.25rem; color: #312e81; }
-    .card .body { white-space: pre-line; font-size: 1.05rem; }
-    .print-btn { background: #4f46e5; color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700; cursor: pointer; margin-bottom: 14px; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .ftr { text-align: center; font-size: 0.8rem; color: #64748b; margin-top: 20px; border-top: 1px dashed #cbd5e1; padding-top: 10px; font-family: 'Plus Jakarta Sans', sans-serif; }
-    @media print { .print-btn { display: none; } body { background: #fff; padding: 0; } }
-  </style>
-</head>
-<body>
-  <button class="print-btn" onclick="window.print()">🖨 Print / Save as PDF</button>
-  <div class="hdr"><h1>${title}</h1><p>${subtitle}</p></div>
-  ${cardsHtml}
-  <div class="ftr">RBSE Study Hub &amp; Notes Studio • Student: ${appState.student.name} (${appState.student.id})</div>
-</body>
-</html>`;
-    }
-
-    function downloadStyledHtml(filename, html) {
-      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-      showToast("Styled HTML Page downloaded!");
-    }
-
-    function downloadRealPdf(filename, title, subtitle, cardsHtml) {
-      const safeName = filename.toLowerCase().endsWith(".pdf") ? filename : filename + ".pdf";
-      const container = document.createElement("div");
-      container.style.cssText = "width:760px; padding:22px; background:#faf8f5; color:#1e293b; font-family:'Kalam', cursive, sans-serif;";
-      container.innerHTML = `
-        <div style="background:linear-gradient(135deg,#4f46e5,#0d9488); color:#fff; border-radius:16px; padding:16px 20px; margin-bottom:16px;">
-          <h1 style="margin:0; font-size:22px; font-family:'Plus Jakarta Sans', sans-serif;">${title}</h1>
-          <p style="margin:4px 0 0 0; font-size:13px; opacity:0.95; font-family:'Plus Jakarta Sans', sans-serif;">${subtitle}</p>
-        </div>
-        <div>${cardsHtml}</div>
-        <div style="text-align:center; font-size:11px; color:#64748b; margin-top:16px; border-top:1px dashed #cbd5e1; padding-top:8px; font-family:'Plus Jakarta Sans', sans-serif;">
-          RBSE Study Hub &amp; Notes Studio • Student: ${appState.student.name} (${appState.student.id})
-        </div>`;
-      container.querySelectorAll(".card, .ps-card").forEach(el => {
-        el.style.cssText += "background-color:#fffef7; border:1.5px solid #c7d2fe; border-radius:12px; padding:14px 16px; margin-bottom:12px; line-height:1.6; page-break-inside:avoid;";
-      });
-
-      if (typeof html2pdf !== "undefined") {
-        showToast("Generating PDF... Please wait");
-        html2pdf().set({
-          margin: 8,
-          filename: safeName,
-          image: { type: "jpeg", quality: 0.96 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: "#faf8f5" },
-          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-        }).from(container).save().then(() => {
-          showToast("PDF saved to Downloads folder!");
-        }).catch(() => {
-          triggerPrintView(title, subtitle, cardsHtml);
-        });
-      } else {
-        triggerPrintView(title, subtitle, cardsHtml);
-      }
-    }
-
-    function triggerPrintView(title, subtitle, cardsHtml) {
-      document.getElementById("printSheet").innerHTML = `
-        <div class="ps-header">
-          <h1 style="margin:0; color:#312e81; font-family:var(--font-ui);">${title}</h1>
-          <div style="font-size:0.86rem; color:#475569; font-family:var(--font-ui); margin-top:4px;">${subtitle}</div>
-        </div>
-        ${cardsHtml}
-        <div class="ps-footer">RBSE Study Hub &amp; Notes Studio • Student: ${appState.student.name} (${appState.student.id})</div>`;
-      setTimeout(() => window.print(), 120);
-    }
-
-    function getFolderExportData(chId) {
-      const ch = CHAPTERS.find(c => c.id === chId) || CHAPTERS[0];
-      const notes = appState.notes.filter(n => n.ch === chId);
-      const fs = CHAPTER_FORMULAS[chId] || [];
-      const d = CHAPTER_DIAGRAMS[chId];
-      const qs = CHAPTER_QUESTIONS[chId] || [];
-      let cards = notes.map(n => `<div class="card ps-card"><h2>📓 ${n.title}</h2><div class="body">${n.body}</div></div>`).join("");
-      if (fs.length) {
-        cards += `<div class="card ps-card"><h2>∑ Important Formulas</h2><div class="body">${fs.map(x => `• ${x.f}  (${x.u}) — ${x.n}`).join("\n")}</div></div>`;
-      }
-      if (qs.length) {
-        cards += `<div class="card ps-card"><h2>❓ Question Set</h2><div class="body">${qs.map((q, i) => `Q${i + 1}: ${q}`).join("\n")}</div></div>`;
-      }
-      if (d) {
-        cards += `<div class="card ps-card" style="text-align:center;"><h2>📐 ${d.title}</h2>${d.svg}</div>`;
-      }
-      return { ch, cards };
-    }
-
-    document.getElementById("btnPrintFolder").addEventListener("click", () => {
-      const { ch, cards } = getFolderExportData(activeFolderId);
-      triggerPrintView(`${ch.icon} ${ch.name} (${ch.hi})`, "Complete Chapter Notes, Formulas, Questions & Diagram", cards);
-    });
-    document.getElementById("btnDownloadFolderPdf").addEventListener("click", () => {
-      const { ch, cards } = getFolderExportData(activeFolderId);
-      downloadRealPdf(`${ch.id}-rbse-notes.pdf`, `${ch.icon} ${ch.name} (${ch.hi})`, "Complete Chapter Notes, Formulas, Questions & Diagram", cards);
-    });
-
-    function renderFolderSubContent() {
-      const box = document.getElementById("folderSubContent");
-      box.innerHTML = "";
-      if (activeSubtab === "notes") {
-        const list = appState.notes.filter(n => n.ch === activeFolderId);
-        const grid = document.createElement("div");
-        grid.className = "notes-grid";
-        if (!list.length) {
-          grid.innerHTML = `<p style="color:var(--text-muted);">इस चैप्टर में अभी कोई नोट नहीं है। '+ Add Note Here' दबाएं।</p>`;
-        }
-        list.forEach(n => {
-          const ch = CHAPTERS.find(c => c.id === n.ch) || CHAPTERS[0];
-          const card = document.createElement("div");
-          card.className = "note-card notebook-paper hand-target";
-          card.innerHTML = `<div><div class="note-title">${n.title}</div><div class="note-body">${n.body}</div></div>
-            <div class="note-footer" style="flex-wrap:wrap;">
-              ${n.pdfUrl ? `<button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:var(--pyq); color:#fff;" data-open-pdf="${n.id}">👁 Open PDF</button>` : ""}
-              <button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:${n.bm ? '#fef3c7' : '#f1f5f9'};" data-bm="${n.id}">${n.bm ? "★ Saved" : "☆ Save"}</button>
-              <button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:#ecfdf5; color:#065f46;" data-pdf="${n.id}">🖨 Print</button>
-              <button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:#4f46e5; color:#fff;" data-dl="${n.id}">⬇ Download PDF</button>
-            </div>`;
-          if (n.pdfUrl) {
-            card.querySelector("[data-open-pdf]").addEventListener("click", () => openPdfInsideApp(n.title, n.pdfUrl));
-          }
-          card.querySelector("[data-bm]").addEventListener("click", () => { n.bm = !n.bm; saveState(); renderFolderSubContent(); });
-          card.querySelector("[data-pdf]").addEventListener("click", () => {
-            triggerPrintView(n.title, `${ch.name} (${ch.hi})`, `<div class="card ps-card"><h2>${n.title}</h2><div class="body">${n.body}</div></div>`);
-          });
-          card.querySelector("[data-dl]").addEventListener("click", () => {
-            if (n.pdfUrl) {
-              const a = document.createElement("a");
-              a.href = n.pdfUrl;
-              a.download = n.title.replace(/\s+/g, "_") + ".pdf";
-              document.body.appendChild(a);
-              a.click();
-              document.body.removeChild(a);
-              showToast("Downloading attached PDF...");
-              return;
-            }
-            downloadRealPdf(n.title.replace(/\s+/g, "_") + ".pdf", n.title, `${ch.name} (${ch.hi})`, `<div class="card"><h2>${n.title}</h2><div class="body" style="white-space:pre-line;">${n.body}</div></div>`);
-          });
-          grid.appendChild(card);
-        });
-        box.appendChild(grid);
-      } else if (activeSubtab === "bookpdf") {
-        const bk = CHAPTER_BOOKS[activeFolderId];
-        box.innerHTML = `
-          <div class="diagram-card" style="text-align:left; background:linear-gradient(135deg,#f0f9ff,#eef2ff); border-color:#bae6fd;">
-            <h3 style="color:#0369a1; margin-bottom:6px;">📖 ${bk ? bk.title : "Chapter Textbook PDF"}</h3>
-            <p style="font-size:0.86rem; color:#475569; margin-bottom:10px;">फ़ाइल पथ (GitHub पर <code>books/</code> फ़ोल्डर में अपलोड करें): <code>${bk ? bk.file : "books/chapter.pdf"}</code></p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn" style="background:#0284c7; color:#fff;" id="btnOpenChapterBookPdf">👁 Open Book PDF</button>
-              <label class="btn" style="background:#059669; color:#fff; cursor:pointer;">
-                ⬆ Upload Chapter Book PDF
-                <input type="file" id="inputUploadBookPdf" accept="application/pdf" class="hidden" />
-              </label>
-            </div>
-          </div>`;
-        document.getElementById("btnOpenChapterBookPdf").addEventListener("click", () => {
-          openPdfInsideApp(bk.title, bk.file);
-        });
-        document.getElementById("inputUploadBookPdf").addEventListener("change", function () {
-          const f = this.files && this.files[0];
-          if (!f) return;
-          const url = URL.createObjectURL(f);
-          CHAPTER_BOOKS[activeFolderId] = { title: f.name.replace(/\.pdf$/i, ""), file: url };
-          openPdfInsideApp(f.name, url);
-          renderFolderSubContent();
-        });
-      } else if (activeSubtab === "questions") {
-        const qs = CHAPTER_QUESTIONS[activeFolderId] || [];
-        box.innerHTML = qs.map((q, i) => `<div class="note-card notebook-paper hand-target" style="margin-bottom:10px;"><strong>Q${i + 1}:</strong> ${q}</div>`).join("");
-      } else if (activeSubtab === "practice") {
-        const mcqs = SEED_MCQS.filter(m => m.ch === activeFolderId);
-        const list = mcqs.length ? mcqs : [SEED_MCQS[0]];
-        list.forEach(item => {
-          const wrap = document.createElement("div");
-          wrap.style.cssText = "background:var(--quiz-soft); border-radius:14px; padding:14px; margin-bottom:12px;";
-          wrap.innerHTML = `<div class="hand-target" style="font-weight:700; font-size:1.1rem;">${item.q}</div><div class="opt-grid"></div><div class="msg" style="margin-top:8px; font-weight:700;"></div>`;
-          const og = wrap.querySelector(".opt-grid");
-          item.opts.forEach((opt, idx) => {
-            const b = document.createElement("button");
-            b.type = "button"; b.className = "opt-btn"; b.textContent = opt;
-            b.addEventListener("click", () => {
-              b.classList.add(idx === item.ans ? "correct" : "wrong");
-              wrap.querySelector(".msg").textContent = idx === item.ans ? "सही ✓ " + item.exp : "सही उत्तर: " + item.opts[item.ans];
-            });
-            og.appendChild(b);
-          });
-          box.appendChild(wrap);
-        });
-      } else if (activeSubtab === "diagrams") {
-        const d = CHAPTER_DIAGRAMS[activeFolderId];
-        box.innerHTML = `<div class="diagram-card"><h3 style="margin-bottom:8px;">${d.title}</h3>${d.svg}</div>`;
-      } else if (activeSubtab === "formulas") {
-        const fs = CHAPTER_FORMULAS[activeFolderId] || [];
-        box.innerHTML = `<div class="notes-grid">` + fs.map(f => `<div class="diagram-card hand-target"><div style="font-size:1.25rem; font-weight:800; color:var(--notes);">${f.f}</div><div style="margin-top:6px;"><span class="highlighter">${f.u}</span></div><div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">${f.n}</div></div>`).join("") + `</div>`;
-      }
-    }
-
-    const btnOpenAddNoteTop = document.getElementById("btnOpenAddNoteTop");
-    if (btnOpenAddNoteTop) {
-      btnOpenAddNoteTop.addEventListener("click", () => document.getElementById("addNoteModal").classList.remove("hidden"));
-    }
-    document.getElementById("btnOpenAddNoteInFolder").addEventListener("click", () => {
-      document.getElementById("newNoteChapter").value = activeFolderId;
-      document.getElementById("addNoteModal").classList.remove("hidden");
-    });
-
-    /* FLASHCARDS */
-    let fcQueue = [], fcPos = 0, lastFcId = null;
-    function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-    function initFc() {
-      fcQueue = shuffle(SEED_FLASHCARDS);
-      if (fcQueue.length > 1 && fcQueue[0].id === lastFcId) {
-        const first = fcQueue.shift(); fcQueue.push(first);
-      }
-      fcPos = 0; renderFc();
-    }
-    function renderFc() {
-      document.getElementById("fcCard").classList.remove("is-flipped");
-      const c = fcQueue[fcPos];
-      lastFcId = c.id;
-      document.getElementById("fcProgressBadge").textContent = `Card ${fcPos + 1} / ${fcQueue.length}`;
-      document.getElementById("fcChapterFront").textContent = c.ch;
-      document.getElementById("fcChapterBack").textContent = c.ch;
-      document.getElementById("fcQuestionFront").textContent = c.q;
-      document.getElementById("fcFormulaBack").textContent = c.f;
-      document.getElementById("fcUnitBack").textContent = c.u;
-      document.getElementById("fcDimBack").textContent = c.dim || "—";
-      document.getElementById("fcNoteBack").textContent = c.n;
-      document.getElementById("fcPointsBack").textContent = c.pts || "";
-      document.getElementById("fcTipBack").textContent = c.tip || "";
-      document.getElementById("fcStatusTag").textContent = appState.fcStatus[c.id] || "New";
-    }
-    function nextFc() {
-      fcPos = (fcPos + 1) % fcQueue.length;
-      if (fcPos === 0) initFc();
-      else renderFc();
-    }
-    document.getElementById("fcScene").addEventListener("click", () => document.getElementById("fcCard").classList.toggle("is-flipped"));
-    document.getElementById("btnFcNext").addEventListener("click", nextFc);
-    document.getElementById("btnFcShuffle").addEventListener("click", () => { initFc(); showToast("Deck shuffled!"); });
-    document.getElementById("btnFcGotIt").addEventListener("click", () => { appState.fcStatus[fcQueue[fcPos].id] = "Got It ✓"; saveState(); nextFc(); });
-    document.getElementById("btnFcRevision").addEventListener("click", () => { appState.fcStatus[fcQueue[fcPos].id] = "Needs Revision"; saveState(); nextFc(); });
-
-    /* 60s QUIZ */
-    let qTimer = null, qLeft = 60, qScore = 0, qStreak = 0, qPool = [], qIdx = 0;
-    function startQuiz() {
-      clearInterval(qTimer); qLeft = 60; qScore = 0; qStreak = 0; qPool = shuffle(SEED_MCQS); qIdx = 0;
-      document.getElementById("quizStartBox").classList.add("hidden");
-      document.getElementById("quizResultBox").classList.add("hidden");
-      document.getElementById("quizLiveBox").classList.remove("hidden");
-      renderQuizQ();
-      qTimer = setInterval(() => {
-        qLeft--;
-        document.getElementById("quizTimer").textContent = "00:" + (qLeft < 10 ? "0" + qLeft : qLeft);
-        if (qLeft <= 0) {
-          clearInterval(qTimer);
-          document.getElementById("quizLiveBox").classList.add("hidden");
-          document.getElementById("quizResultBox").classList.remove("hidden");
-          document.getElementById("quizResultText").textContent = `Score: ${qScore} | Best: ${appState.quizBest}`;
-        }
-      }, 1000);
-    }
-    function renderQuizQ() {
-      const item = qPool[qIdx % qPool.length];
-      document.getElementById("quizPrompt").textContent = item.q;
-      const box = document.getElementById("quizOptions"), fb = document.getElementById("quizFeedback");
-      box.innerHTML = ""; fb.classList.add("hidden");
-      item.opts.forEach((opt, i) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "opt-btn"; b.textContent = opt;
-        b.addEventListener("click", () => {
-          box.querySelectorAll("button").forEach(x => x.disabled = true);
-          fb.classList.remove("hidden");
-          if (i === item.ans) {
-            b.classList.add("correct"); qScore++; qStreak++;
-            if (qScore > appState.quizBest) { appState.quizBest = qScore; saveState(); }
-            fb.style.background = "#dcfce7"; fb.style.color = "#166534";
-            fb.textContent = "सही ✓ " + item.exp;
+        ["notes", "flashcards", "quiz", "tests", "pyq", "study"].forEach(id => {
+          const el = document.getElementById("tab-" + id);
+          if (id === tab) {
+            el.classList.remove("hidden");
+            el.classList.remove("animate-view");
+            void el.offsetWidth;
+            el.classList.add("animate-view");
           } else {
-            b.classList.add("wrong", "shake");
-            if (box.children[item.ans]) box.children[item.ans].classList.add("correct");
-            qStreak = 0;
-            fb.style.background = "#ffe4e6"; fb.style.color = "#9f1239";
-            fb.textContent = "गलत! सही उत्तर: " + item.opts[item.ans];
+            el.classList.add("hidden");
           }
-          document.getElementById("quizScore").textContent = qScore;
-          document.getElementById("quizStreak").textContent = qStreak;
-          qIdx++;
-          setTimeout(() => { if (qLeft > 0) renderQuizQ(); }, 800);
         });
-        box.appendChild(b);
-      });
-    }
-    document.getElementById("btnStartQuiz").addEventListener("click", startQuiz);
-    document.getElementById("btnRetryQuiz").addEventListener("click", startQuiz);
-
-    /* PRACTICE TESTS (UNIQUE PER STUDENT ID + SHUFFLED OPTIONS) */
-    let testIdx = 0, testAns = {}, testPool = [], testAttempt = 0;
-    function getSeededRandom(seedStr) {
-      let h = 0;
-      for (let i = 0; i < seedStr.length; i++) {
-        h = (h * 31 + seedStr.charCodeAt(i)) >>> 0;
-      }
-      return function () {
-        h = (h * 1664525 + 1013904223) >>> 0;
-        return h / 4294967296;
-      };
-    }
-    function seededShuffle(arr, rng) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(rng() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-    function buildShuffledTestPool() {
-      const rng = getSeededRandom(`${appState.student.id}-attempt-${testAttempt}`);
-      testPool = seededShuffle(SEED_MCQS, rng).map(q => {
-        const indexedOpts = q.opts.map((opt, idx) => ({ opt, isAns: idx === q.ans }));
-        const shuffledOpts = seededShuffle(indexedOpts, rng);
-        return {
-          q: q.q,
-          opts: shuffledOpts.map(o => o.opt),
-          ans: shuffledOpts.findIndex(o => o.isAns),
-          exp: q.exp
-        };
-      });
-    }
-    function renderTest() {
-      if (!testPool.length) buildShuffledTestPool();
-      const p = document.getElementById("testPalette"); p.innerHTML = "";
-      testPool.forEach((_, i) => {
-        const d = document.createElement("button");
-        d.type = "button"; d.className = "q-dot" + (i === testIdx ? " current" : "") + (testAns[i] !== undefined ? " answered" : "");
-        d.textContent = i + 1; d.addEventListener("click", () => { testIdx = i; renderTest(); });
-        p.appendChild(d);
-      });
-      const it = testPool[testIdx];
-      document.getElementById("testQMeta").textContent = `Question ${testIdx + 1} of ${testPool.length}`;
-      document.getElementById("testQText").textContent = it.q;
-      const og = document.getElementById("testOptions"); og.innerHTML = "";
-      it.opts.forEach((opt, i) => {
-        const b = document.createElement("button"); b.type = "button";
-        b.className = "opt-btn" + (testAns[testIdx] === i ? " selected" : ""); b.textContent = opt;
-        b.addEventListener("click", () => { testAns[testIdx] = i; renderTest(); });
-        og.appendChild(b);
-      });
-    }
-    document.getElementById("btnTestPrev").addEventListener("click", () => { if (testIdx > 0) { testIdx--; renderTest(); } });
-    document.getElementById("btnTestNext").addEventListener("click", () => { if (testIdx < testPool.length - 1) { testIdx++; renderTest(); } });
-    document.getElementById("btnSubmitTest").addEventListener("click", () => {
-      let score = 0, wrong = 0, skipped = 0;
-      const html = testPool.map((it, i) => {
-        const userAns = testAns[i];
-        const isSkipped = userAns === undefined;
-        const ok = userAns === it.ans;
-        if (isSkipped) skipped++;
-        else if (ok) score++;
-        else wrong++;
-        const bg = isSkipped ? "#f1f5f9" : (ok ? "#dcfce7" : "#ffe4e6");
-        const badge = isSkipped ? "⚪ छोड़ा" : (ok ? "✅ सही" : "❌ गलत");
-        return `<div style="padding:12px; border-radius:12px; margin-bottom:10px; background:${bg}; border-left:4px solid ${isSkipped ? '#64748b' : (ok ? '#16a34a' : '#e11d48')};">
-          <div style="font-weight:700;">Q${i + 1}: ${it.q} <span style="float:right;">${badge}</span></div>
-          <div style="font-size:0.86rem; margin-top:4px;">सही उत्तर: <b>${it.opts[it.ans]}</b> — ${it.exp}</div>
-        </div>`;
-      }).join("");
-      const total = testPool.length;
-      const pct = Math.round((score / total) * 100);
-      const grade = pct >= 85 ? "🏆 Outstanding (A+)" : pct >= 65 ? "🌟 Very Good (A)" : pct >= 45 ? "👍 Good (B)" : "💪 Keep Practicing";
-      document.getElementById("testActiveArea").classList.add("hidden");
-      const rep = document.getElementById("testReportArea");
-      rep.classList.remove("hidden");
-      rep.innerHTML = `
-        <div style="background:linear-gradient(135deg,#fff7ed,#eef2ff); border:2px solid #fed7aa; border-radius:18px; padding:20px; text-align:center; margin-bottom:16px;">
-          <div style="font-size:2.4rem; font-weight:800; color:var(--test);">${score} / ${total} (${pct}%)</div>
-          <div style="font-size:1.05rem; font-weight:700; color:#1e293b; margin:6px 0;">${grade}</div>
-          <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:10px; font-weight:700; font-size:0.9rem;">
-            <span style="color:#16a34a;">✅ सही: ${score}</span>
-            <span style="color:#e11d48;">❌ गलत: ${wrong}</span>
-            <span style="color:#64748b;">⚪ छोड़े: ${skipped}</span>
-          </div>
-        </div>
-        ${html}
-        <button type="button" class="btn" style="background:var(--test); color:#fff; margin-top:8px;" id="btnRetake">🔄 Retake Test (New Shuffled Order)</button>`;
-      document.getElementById("btnRetake").addEventListener("click", () => {
-        testAttempt++;
-        testAns = {}; testIdx = 0; buildShuffledTestPool(); rep.classList.add("hidden");
-        document.getElementById("testActiveArea").classList.remove("hidden"); renderTest();
       });
     });
 
-    /* REAL PAPERS */
-    function openPdfInsideApp(title, url) {
-      document.getElementById("pdfViewerTitle").textContent = "📄 " + title;
-      const frame = document.getElementById("pdfViewerFrame");
-      const extLink = document.getElementById("pdfViewerExtLink");
-      extLink.href = url;
-      if (url.startsWith("blob:")) {
-        frame.src = "about:blank";
-        frame.classList.add("hidden");
-        let helper = document.getElementById("pdfBlobHelper");
-        if (!helper) {
-          helper = document.createElement("div");
-          helper.id = "pdfBlobHelper";
-          helper.style.cssText = "width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center;";
-          frame.parentNode.appendChild(helper);
-        }
-        helper.classList.remove("hidden");
-        helper.innerHTML = `
-          <div style="font-size:2.6rem;">📄</div>
-          <div style="font-weight:800; font-size:1.1rem; color:#1e293b;">${title}</div>
-          <p style="font-size:0.88rem; color:#64748b; max-width:420px;">सुरक्षा कारणों से ब्राउज़र अपलोड की गई PDF को इस छोटे बॉक्स में ब्लॉक करता है। इसे पूरा और साफ़ देखने के लिए नीचे क्लिक करें:</p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-            <a href="${url}" target="_blank" rel="noopener" class="btn" style="background:var(--pyq); color:#fff; text-decoration:none; padding:12px 20px;">↗ Open PDF in New Tab</a>
-            <a href="${url}" download="${title.replace(/\s+/g, "_")}.pdf" class="btn" style="background:#4f46e5; color:#fff; text-decoration:none; padding:12px 20px;">⬇ Download Original PDF</a>
-          </div>`;
-      } else {
-        const helper = document.getElementById("pdfBlobHelper");
-        if (helper) helper.classList.add("hidden");
-        frame.classList.remove("hidden");
-        frame.src = url;
-      }
-      document.getElementById("pdfViewerModal").classList.remove("hidden");
-      if (!url.startsWith("blob:") && !url.startsWith("http")) {
-        showToast("यदि PDF न खुले तो इसे GitHub के papers/ फ़ोल्डर में अपलोड करें।");
-      }
-    }
-
-    function renderRealPapers() {
-      const grid = document.getElementById("pyqGrid");
+    /* =====================================================
+       1. PERMANENT CHAPTER PDF BOOKS + NOTES LIBRARY
+    ===================================================== */
+    function renderChapterBooks() {
+      const grid = document.getElementById("chapterBooksGrid");
       grid.innerHTML = "";
-      REAL_PAPERS.forEach(p => {
+      Object.values(CHAPTER_BOOKS).forEach(book => {
         const card = document.createElement("div");
-        card.className = "pyq-card";
+        card.className = "book-card";
         card.innerHTML = `
-          <span style="background:#fce7f3; color:var(--pyq); font-size:0.75rem; font-weight:800; padding:3px 9px; border-radius:999px; width:fit-content;">${p.year}</span>
-          <div style="font-weight:800;">${p.title}</div>
-          <div style="font-size:0.8rem; color:var(--text-muted);">${p.marks}</div>
-          <code style="font-size:0.74rem; color:#9d174d; background:#fff; padding:4px 6px; border-radius:6px; word-break:break-all;">${p.isUploaded ? "Uploaded PDF (Local Session)" : p.file}</code>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
-            <button type="button" class="btn" style="background:var(--pyq); color:#fff; flex:1; font-size:0.82rem; padding:8px 10px;" data-open-pdf>👁 Open Here</button>
-            <a href="https://rajeduboard.rajasthan.gov.in" target="_blank" rel="noopener" class="btn" style="background:#f1f5f9; color:var(--text-main); text-decoration:none; font-size:0.82rem; padding:8px 10px;">🌐 RBSE</a>
+          <div style="font-weight:800; font-size:0.94rem; color:#1e1b4b;">${book.title}</div>
+          <div style="display:flex; gap:8px;">
+            <a href="${book.file}" target="_blank" class="btn" style="background:var(--notes); color:#fff; flex:1; font-size:0.8rem; padding:8px 10px;">👁 Open PDF</a>
+            <a href="${book.file}" download class="btn" style="background:var(--notes-soft); color:var(--notes); flex:1; font-size:0.8rem; padding:8px 10px;">⬇ Download</a>
           </div>
         `;
-        card.querySelector("[data-open-pdf]").addEventListener("click", () => {
-          openPdfInsideApp(p.title, p.file);
-        });
         grid.appendChild(card);
       });
     }
 
-    const uploadPaperInput = document.getElementById("inputUploadPaperPdf");
-    if (uploadPaperInput) {
-      uploadPaperInput.addEventListener("change", function () {
-        const f = this.files && this.files[0];
-        if (!f) return;
-        const url = URL.createObjectURL(f);
-        REAL_PAPERS.unshift({
-          year: "NEW",
-          title: f.name.replace(/\.pdf$/i, ""),
-          file: url,
-          marks: "Uploaded PDF",
-          isUploaded: true
+    let onlyBookmarked = false;
+
+    function downloadTextFile(filename, content) {
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded: " + filename);
+    }
+
+    function renderNotes() {
+      const query = document.getElementById("noteSearch").value.toLowerCase();
+      const ch = document.getElementById("noteChapterFilter").value;
+      const grid = document.getElementById("notesGrid");
+      grid.innerHTML = "";
+
+      const filtered = appState.notes.filter(n => {
+        const matchQ = n.title.toLowerCase().includes(query) || (n.content || "").toLowerCase().includes(query);
+        const matchCh = ch === "All" || n.chapter === ch;
+        const matchB = !onlyBookmarked || n.bookmarked;
+        return matchQ && matchCh && matchB;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:var(--text-muted);">कोई नोट नहीं मिला। नया नोट जोड़ने के लिए + Upload बटन दबाएँ।</p>`;
+        return;
+      }
+
+      filtered.forEach(note => {
+        const card = document.createElement("div");
+        card.className = "note-card notebook-paper hand-target";
+        const pdfBtns = note.pdfUrl
+          ? `<a href="${note.pdfUrl}" target="_blank" class="btn" style="padding:6px 10px; font-size:0.78rem; background:var(--notes); color:#fff;">👁 Open PDF</a>
+             <a href="${note.pdfUrl}" download="${note.pdfName || 'note.pdf'}" class="btn" style="padding:6px 10px; font-size:0.78rem; background:var(--notes-soft); color:var(--notes);">⬇ Download PDF</a>`
+          : `<button type="button" class="btn" style="padding:6px 12px; font-size:0.8rem; background:var(--notes-soft); color:var(--notes);" data-dl="${note.id}">⬇ Download</button>`;
+
+        card.innerHTML = `
+          <div>
+            <span class="note-chip">${note.chapter}</span>
+            <div class="note-title">${note.title}</div>
+            <div class="note-body">${note.content || (note.pdfName ? "Attached PDF: " + note.pdfName : "")}</div>
+          </div>
+          <div class="note-footer">
+            <button type="button" class="btn" style="padding:6px 10px; font-size:0.8rem; background:${note.bookmarked ? '#fef3c7' : '#f1f5f9'}; color:${note.bookmarked ? '#b45309' : '#475569'};" data-bm="${note.id}">
+              ${note.bookmarked ? "★ Saved" : "☆ Bookmark"}
+            </button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">${pdfBtns}</div>
+          </div>
+        `;
+        card.querySelector("[data-bm]").addEventListener("click", () => {
+          note.bookmarked = !note.bookmarked;
+          saveAppState();
+          renderNotes();
         });
-        renderRealPapers();
-        renderProfileUploads();
-        showToast("Paper PDF uploaded! Click 'Open Here' to view.");
-        this.value = "";
+        const dlBtn = card.querySelector("[data-dl]");
+        if (dlBtn) {
+          dlBtn.addEventListener("click", () => {
+            downloadTextFile(note.title.replace(/\s+/g, "_") + ".txt", `${note.title}\nChapter: ${note.chapter}\n\n${note.content}`);
+          });
+        }
+        grid.appendChild(card);
       });
     }
-    /* EXPORT & IMPORT BACKUP (JSON) */
-    document.getElementById("btnExportJson").addEventListener("click", () => {
-      try {
-        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `rbse-backup-${appState.student.id}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        showToast("Backup JSON exported!");
-      } catch (e) {
-        showToast("Export failed!");
-      }
+
+    document.getElementById("noteSearch").addEventListener("input", renderNotes);
+    document.getElementById("noteChapterFilter").addEventListener("change", renderNotes);
+    document.getElementById("btnFilterBookmarked").addEventListener("click", function () {
+      onlyBookmarked = !onlyBookmarked;
+      this.style.background = onlyBookmarked ? "var(--notes)" : "var(--notes-soft)";
+      this.style.color = onlyBookmarked ? "#fff" : "var(--notes)";
+      renderNotes();
     });
-    document.getElementById("inputImportJson").addEventListener("change", function () {
-      const f = this.files && this.files[0];
-      if (!f) return;
+
+    document.getElementById("btnOpenAddNote").addEventListener("click", () => document.getElementById("addNoteModal").classList.remove("hidden"));
+    document.getElementById("addNoteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const fileInp = document.getElementById("newNotePdf");
+      const file = fileInp.files[0];
+      const newNote = {
+        id: "n_" + Date.now(),
+        title: document.getElementById("newNoteTitle").value.trim(),
+        chapter: document.getElementById("newNoteChapter").value,
+        content: document.getElementById("newNoteContent").value.trim(),
+        bookmarked: false,
+        author: appState.student.name
+      };
+      if (file) {
+        newNote.pdfName = file.name;
+        newNote.pdfUrl = URL.createObjectURL(file);
+      }
+      appState.notes.unshift(newNote);
+      saveAppState();
+      renderNotes();
+      renderMyUploads();
+      this.reset();
+      document.getElementById("addNoteModal").classList.add("hidden");
+      showToast("Note uploaded successfully!");
+    });
+
+    /* =====================================================
+       PROFILE — MY UPLOADED PDFs (OPEN / DELETE) + BACKUP
+    ===================================================== */
+    function renderMyUploads() {
+      const box = document.getElementById("myUploadedList");
+      const uploaded = appState.notes.filter(n => n.pdfUrl || n.pdfName || n.id.startsWith("n_"));
+      if (uploaded.length === 0) {
+        box.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted);">अभी तक आपने कोई नया नोट/PDF अपलोड नहीं किया है।</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      uploaded.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "uploaded-item";
+        row.innerHTML = `
+          <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+            <strong>${item.title}</strong>
+            <div style="font-size:0.74rem; color:var(--text-muted);">${item.pdfName || item.chapter}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            ${item.pdfUrl ? `<a href="${item.pdfUrl}" target="_blank" class="btn" style="padding:4px 8px; font-size:0.75rem; background:var(--notes-soft); color:var(--notes);">👁</a>` : ""}
+            <button type="button" class="btn" style="padding:4px 8px; font-size:0.75rem; background:#ffe4e6; color:var(--danger);" data-del="${item.id}">🗑</button>
+          </div>
+        `;
+        row.querySelector("[data-del]").addEventListener("click", () => {
+          appState.notes = appState.notes.filter(n => n.id !== item.id);
+          saveAppState();
+          renderNotes();
+          renderMyUploads();
+          showToast("Deleted successfully!");
+        });
+        box.appendChild(row);
+      });
+    }
+
+    document.getElementById("btnExportBackup").addEventListener("click", () => {
+      downloadTextFile("rbse-study-hub-backup.json", JSON.stringify(appState, null, 2));
+    });
+
+    document.getElementById("importBackupInput").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = function (ev) {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (parsed && parsed.student && Array.isArray(parsed.notes)) {
-            appState = Object.assign(appState, parsed);
-            saveState();
-            renderFolders();
-            renderFolderSubContent();
-            showToast("Backup imported successfully!");
-          } else {
-            showToast("Invalid backup file!");
-          }
+          appState = Object.assign(appState, parsed);
+          saveAppState();
+          renderNotes();
+          renderMyUploads();
+          renderTasks();
+          showToast("Backup restored successfully!");
         } catch (err) {
-          showToast("Could not read JSON file!");
+          showToast("Invalid JSON backup file.");
         }
       };
-      reader.readAsText(f);
-      this.value = "";
+      reader.readAsText(file);
     });
 
-    /* CLOSE MODALS */
-    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => document.getElementById(b.getAttribute("data-close")).classList.add("hidden")));
+    /* =====================================================
+       2. SMART FLASHCARDS — SHUFFLED NON-REPEATING QUEUE
+    ===================================================== */
+    let fcQueue = [];
+    let fcPos = 0;
 
-    /* POMODORO STUDY MODE */
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initFlashcardDeck() {
+      fcQueue = shuffleArray(SEED_FLASHCARDS);
+      fcPos = 0;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      document.getElementById("fcCard").classList.remove("is-flipped");
+      const card = fcQueue[fcPos];
+      document.getElementById("fcProgressBadge").textContent = `Card ${fcPos + 1} / ${fcQueue.length}`;
+      document.getElementById("fcChapterFront").textContent = card.chapter;
+      document.getElementById("fcChapterBack").textContent = card.chapter;
+      document.getElementById("fcQuestionFront").textContent = card.q;
+      document.getElementById("fcFormulaBack").textContent = card.f;
+      document.getElementById("fcUnitBack").textContent = card.u;
+      document.getElementById("fcNoteBack").textContent = card.n;
+      document.getElementById("fcStatusTag").textContent = appState.fcStatus[card.id] || "New";
+    }
+
+    function nextFlashcard() {
+      fcPos++;
+      if (fcPos >= fcQueue.length) {
+        const lastId = fcQueue[fcQueue.length - 1].id;
+        fcQueue = shuffleArray(SEED_FLASHCARDS);
+        if (fcQueue[0].id === lastId && fcQueue.length > 1) {
+          [fcQueue[0], fcQueue[1]] = [fcQueue[1], fcQueue[0]];
+        }
+        fcPos = 0;
+        showToast("Deck finished! Shuffled new round 🔀");
+      }
+      renderFlashcard();
+    }
+
+    document.getElementById("fcScene").addEventListener("click", () => {
+      document.getElementById("fcCard").classList.toggle("is-flipped");
+    });
+    document.getElementById("btnFcNext").addEventListener("click", nextFlashcard);
+    document.getElementById("btnFcShuffle").addEventListener("click", () => {
+      initFlashcardDeck();
+      showToast("Deck shuffled!");
+    });
+    document.getElementById("btnFcGotIt").addEventListener("click", () => {
+      appState.fcStatus[fcQueue[fcPos].id] = "Got It ✓";
+      saveAppState();
+      nextFlashcard();
+    });
+    document.getElementById("btnFcRevision").addEventListener("click", () => {
+      appState.fcStatus[fcQueue[fcPos].id] = "Needs Revision";
+      saveAppState();
+      nextFlashcard();
+    });
+
+    /* =====================================================
+       3. TIMED 60s QUIZ
+    ===================================================== */
+    let qTimer = null, qTimeLeft = 60, qScore = 0, qStreak = 0, qPool = [], qIdx = 0;
+
+    function startQuiz() {
+      clearInterval(qTimer);
+      qTimeLeft = 60; qScore = 0; qStreak = 0;
+      qPool = shuffleArray(SEED_MCQS);
+      qIdx = 0;
+      document.getElementById("quizStartBox").classList.add("hidden");
+      document.getElementById("quizResultBox").classList.add("hidden");
+      document.getElementById("quizLiveBox").classList.remove("hidden");
+      document.getElementById("quizScore").textContent = "0";
+      document.getElementById("quizStreak").textContent = "0";
+      document.getElementById("quizTimer").textContent = "00:60";
+      renderQuizQ();
+
+      qTimer = setInterval(() => {
+        qTimeLeft--;
+        document.getElementById("quizTimer").textContent = "00:" + (qTimeLeft < 10 ? "0" + qTimeLeft : qTimeLeft);
+        if (qTimeLeft <= 0) {
+          clearInterval(qTimer);
+          document.getElementById("quizLiveBox").classList.add("hidden");
+          document.getElementById("quizResultBox").classList.remove("hidden");
+          document.getElementById("quizResultText").textContent = `आपका स्कोर: ${qScore} | बेस्ट स्ट्रीक: ${appState.quizBest}`;
+        }
+      }, 1000);
+    }
+
+    function renderQuizQ() {
+      if (qIdx >= qPool.length) { qPool = shuffleArray(SEED_MCQS); qIdx = 0; }
+      const item = qPool[qIdx];
+      document.getElementById("quizPrompt").textContent = item.q;
+      const box = document.getElementById("quizOptions");
+      const fb = document.getElementById("quizFeedback");
+      box.innerHTML = "";
+      fb.classList.add("hidden");
+
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.textContent = opt;
+        b.addEventListener("click", () => {
+          box.querySelectorAll("button").forEach(x => x.disabled = true);
+          fb.classList.remove("hidden");
+          if (i === item.ans) {
+            b.classList.add("correct");
+            qScore++; qStreak++;
+            if (qScore > appState.quizBest) { appState.quizBest = qScore; saveAppState(); }
+            fb.style.background = "#dcfce7"; fb.style.color = "#166534";
+            fb.textContent = "सही उत्तर! ✓ " + item.exp;
+          } else {
+            b.classList.add("wrong", "shake");
+            box.children[item.ans].classList.add("correct");
+            qStreak = 0;
+            fb.style.background = "#ffe4e6"; fb.style.color = "#9f1239";
+            fb.textContent = "गलत! " + item.exp;
+          }
+          document.getElementById("quizScore").textContent = qScore;
+          document.getElementById("quizStreak").textContent = qStreak;
+          qIdx++;
+          setTimeout(() => { if (qTimeLeft > 0) renderQuizQ(); }, 850);
+        });
+        box.appendChild(b);
+      });
+    }
+
+    document.getElementById("btnStartQuiz").addEventListener("click", startQuiz);
+    document.getElementById("btnRetryQuiz").addEventListener("click", startQuiz);
+
+    /* =====================================================
+       4. PRACTICE TESTS (PALETTE + REPORT)
+    ===================================================== */
+    let testIdx = 0;
+    let testAnswers = {};
+
+    function renderTest() {
+      const palette = document.getElementById("testPalette");
+      palette.innerHTML = "";
+      SEED_MCQS.forEach((_, idx) => {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "q-dot" + (idx === testIdx ? " current" : "") + (testAnswers[idx] !== undefined ? " answered" : "");
+        d.textContent = idx + 1;
+        d.addEventListener("click", () => { testIdx = idx; renderTest(); });
+        palette.appendChild(d);
+      });
+
+      const item = SEED_MCQS[testIdx];
+      document.getElementById("testQMeta").textContent = `Question ${testIdx + 1} of ${SEED_MCQS.length}`;
+      document.getElementById("testQText").textContent = item.q;
+      const opts = document.getElementById("testOptions");
+      opts.innerHTML = "";
+      item.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn" + (testAnswers[testIdx] === i ? " selected" : "");
+        b.textContent = opt;
+        b.addEventListener("click", () => { testAnswers[testIdx] = i; renderTest(); });
+        opts.appendChild(b);
+      });
+    }
+
+    document.getElementById("btnTestPrev").addEventListener("click", () => { if (testIdx > 0) { testIdx--; renderTest(); } });
+    document.getElementById("btnTestNext").addEventListener("click", () => { if (testIdx < SEED_MCQS.length - 1) { testIdx++; renderTest(); } });
+    document.getElementById("btnSubmitTest").addEventListener("click", () => {
+      let score = 0;
+      let reviewHtml = "";
+      SEED_MCQS.forEach((item, idx) => {
+        const ok = testAnswers[idx] === item.ans;
+        if (ok) score++;
+        reviewHtml += `<div style="padding:10px; border-radius:10px; margin-bottom:8px; background:${ok ? '#dcfce7' : '#ffe4e6'};">
+          <strong>Q${idx + 1}:</strong> ${item.q}<br/>
+          <small>सही उत्तर: <b>${item.opts[item.ans]}</b> — ${item.exp}</small>
+        </div>`;
+      });
+      document.getElementById("testActiveArea").classList.add("hidden");
+      const rep = document.getElementById("testReportArea");
+      rep.classList.remove("hidden");
+      rep.innerHTML = `
+        <h3 style="color:var(--test); margin-bottom:10px;">📊 Score Report: ${score} / ${SEED_MCQS.length}</h3>
+        ${reviewHtml}
+        <button type="button" class="btn" style="background:var(--test); color:#fff; margin-top:10px;" id="btnRetakeTest">Retake Test</button>
+      `;
+      document.getElementById("btnRetakeTest").addEventListener("click", () => {
+        testAnswers = {}; testIdx = 0;
+        rep.classList.add("hidden");
+        document.getElementById("testActiveArea").classList.remove("hidden");
+        renderTest();
+      });
+    });
+
+    /* =====================================================
+       5. OLD PAPERS (PYQs)
+    ===================================================== */
+    let activePyq = null;
+    function renderPyqs() {
+      const yr = document.getElementById("pyqYearFilter").value;
+      const grid = document.getElementById("pyqGrid");
+      grid.innerHTML = "";
+      SEED_PYQS.filter(p => yr === "All" || p.year === yr).forEach(p => {
+        const c = document.createElement("div");
+        c.className = "pyq-card";
+        c.innerHTML = `
+          <span class="note-chip" style="background:#fce7f3; color:var(--pyq); width:fit-content;">${p.year} • ${p.marks}</span>
+          <div style="font-weight:800; font-size:1.02rem;">${p.title}</div>
+          <div style="font-size:0.82rem; color:var(--text-muted);">Duration: ${p.time}</div>
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <button type="button" class="btn" style="background:var(--pyq-soft); color:var(--pyq); flex:1;" data-prev="${p.id}">👁 Preview</button>
+            <button type="button" class="btn" style="background:var(--pyq); color:#fff; flex:1;" data-dl="${p.id}">⬇ Download</button>
+          </div>
+        `;
+        c.querySelector("[data-prev]").addEventListener("click", () => {
+          activePyq = p;
+          document.getElementById("pyqModalTitle").textContent = p.title;
+          document.getElementById("pyqModalBody").textContent = p.content;
+          document.getElementById("pyqPreviewModal").classList.remove("hidden");
+        });
+        c.querySelector("[data-dl]").addEventListener("click", () => {
+          downloadTextFile(p.title.replace(/\s+/g, "_") + ".txt", `${p.title}\nTime: ${p.time} | ${p.marks}\n\n${p.content}`);
+        });
+        grid.appendChild(c);
+      });
+    }
+    document.getElementById("pyqYearFilter").addEventListener("change", renderPyqs);
+    document.getElementById("btnDownloadPreviewedPyq").addEventListener("click", () => {
+      if (activePyq) downloadTextFile(activePyq.title.replace(/\s+/g, "_") + ".txt", activePyq.content);
+    });
+
+    /* =====================================================
+       6. FOCUS / STUDY MODE (POMODORO + CHECKLIST)
+    ===================================================== */
     let pomoTotal = 25 * 60, pomoLeft = 25 * 60, pomoTimer = null;
-    function updatePomo() {
+
+    function updatePomoUI() {
       const m = Math.floor(pomoLeft / 60);
       const s = pomoLeft % 60;
-      const timeEl = document.getElementById("pomoTimeDisplay");
-      const ringEl = document.getElementById("pomoRing");
-      if (timeEl) timeEl.textContent = `${m < 10 ? "0" + m : m}:${s < 10 ? "0" + s : s}`;
-      if (ringEl) {
-        const deg = ((pomoTotal - pomoLeft) / pomoTotal) * 360;
-        ringEl.style.background = `conic-gradient(var(--study) ${deg}deg, #e0f2fe ${deg}deg)`;
+      document.getElementById("pomoTimeDisplay").textContent = `${m < 10 ? "0" + m : m}:${s < 10 ? "0" + s : s}`;
+      const deg = ((pomoTotal - pomoLeft) / pomoTotal) * 360;
+      document.getElementById("pomoRing").style.background = `conic-gradient(var(--study) ${deg}deg, #ede9fe ${deg}deg)`;
+    }
+
+    document.getElementById("btnPomo25").addEventListener("click", () => {
+      clearInterval(pomoTimer); pomoTimer = null; pomoTotal = pomoLeft = 25 * 60;
+      document.getElementById("pomoPhase").textContent = "FOCUS TIME";
+      document.getElementById("btnPomoToggle").textContent = "Start";
+      updatePomoUI();
+    });
+    document.getElementById("btnPomo5").addEventListener("click", () => {
+      clearInterval(pomoTimer); pomoTimer = null; pomoTotal = pomoLeft = 5 * 60;
+      document.getElementById("pomoPhase").textContent = "BREAK TIME";
+      document.getElementById("btnPomoToggle").textContent = "Start";
+      updatePomoUI();
+    });
+    document.getElementById("btnPomoToggle").addEventListener("click", function () {
+      if (pomoTimer) {
+        clearInterval(pomoTimer); pomoTimer = null; this.textContent = "Start";
+      } else {
+        this.textContent = "Pause";
+        pomoTimer = setInterval(() => {
+          pomoLeft--;
+          updatePomoUI();
+          if (pomoLeft <= 0) { clearInterval(pomoTimer); pomoTimer = null; showToast("Session Complete! 🎉"); }
+        }, 1000);
       }
-    }
-    const btnPomo25 = document.getElementById("btnPomo25");
-    if (btnPomo25) {
-      btnPomo25.addEventListener("click", () => {
-        clearInterval(pomoTimer); pomoTimer = null; pomoTotal = pomoLeft = 25 * 60;
-        document.getElementById("pomoPhase").textContent = "FOCUS";
-        document.getElementById("btnPomoToggle").textContent = "Start";
-        updatePomo();
+    });
+    document.getElementById("btnPomoReset").addEventListener("click", () => {
+      clearInterval(pomoTimer); pomoTimer = null; pomoLeft = pomoTotal;
+      document.getElementById("btnPomoToggle").textContent = "Start";
+      updatePomoUI();
+    });
+
+    function renderTasks() {
+      const box = document.getElementById("taskList");
+      box.innerHTML = "";
+      appState.tasks.forEach(t => {
+        const row = document.createElement("label");
+        row.style.cssText = "display:flex; align-items:center; gap:8px; background:#fff; padding:8px 10px; border-radius:10px; cursor:pointer;";
+        row.innerHTML = `<input type="checkbox" ${t.done ? "checked" : ""} /> <span style="${t.done ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${t.text}</span>`;
+        row.querySelector("input").addEventListener("change", () => {
+          t.done = !t.done; saveAppState(); renderTasks();
+        });
+        box.appendChild(row);
       });
     }
-    const btnPomo5 = document.getElementById("btnPomo5");
-    if (btnPomo5) {
-      btnPomo5.addEventListener("click", () => {
-        clearInterval(pomoTimer); pomoTimer = null; pomoTotal = pomoLeft = 5 * 60;
-        document.getElementById("pomoPhase").textContent = "BREAK";
-        document.getElementById("btnPomoToggle").textContent = "Start";
-        updatePomo();
-      });
-    }
-    const btnPomoToggle = document.getElementById("btnPomoToggle");
-    if (btnPomoToggle) {
-      btnPomoToggle.addEventListener("click", function () {
-        if (pomoTimer) {
-          clearInterval(pomoTimer); pomoTimer = null; this.textContent = "Start";
-        } else {
-          this.textContent = "Pause";
-          pomoTimer = setInterval(() => {
-            pomoLeft--;
-            updatePomo();
-            if (pomoLeft <= 0) {
-              clearInterval(pomoTimer); pomoTimer = null;
-              this.textContent = "Start";
-              if (document.getElementById("pomoPhase").textContent === "FOCUS") {
-                appState.pomoSessions++;
-                saveState();
-              }
-              showToast("Session Complete! 🎉");
-            }
-          }, 1000);
-        }
-      });
-    }
-    const btnPomoReset = document.getElementById("btnPomoReset");
-    if (btnPomoReset) {
-      btnPomoReset.addEventListener("click", () => {
-        clearInterval(pomoTimer); pomoTimer = null; pomoLeft = pomoTotal;
-        document.getElementById("btnPomoToggle").textContent = "Start";
-        updatePomo();
-      });
-    }
+    document.getElementById("btnAddTask").addEventListener("click", () => {
+      const inp = document.getElementById("taskInput");
+      if (!inp.value.trim()) return;
+      appState.tasks.push({ text: inp.value.trim(), done: false });
+      inp.value = ""; saveAppState(); renderTasks();
+    });
+
+    /* =====================================================
+       PROFILE / LOGIN MODAL & CLOSE HANDLERS
+    ===================================================== */
+    document.getElementById("btnOpenProfile").addEventListener("click", () => {
+      renderMyUploads();
+      document.getElementById("profileModal").classList.remove("hidden");
+    });
+
+    document.getElementById("studentLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("loginName").value.trim();
+      const email = document.getElementById("loginEmail").value.trim();
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      appState.student = { name, email, id: `RBSE-2026-${rand}`, streak: Math.max(1, appState.student.streak) };
+      saveAppState();
+      showToast(`Welcome ${name}! ID: ${appState.student.id}`);
+      document.getElementById("profileModal").classList.add("hidden");
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => document.getElementById(btn.getAttribute("data-close")).classList.add("hidden"));
+    });
 
     /* INIT */
     window.addEventListener("DOMContentLoaded", () => {
-      loadState();
-      renderFolders();
-      initFc();
+      loadAppState();
+      renderChapterBooks();
+      renderNotes();
+      initFlashcardDeck();
       renderTest();
-      renderRealPapers();
-      updatePomo();
-      if (appState.loggedIn) enterMainApp();
+      renderPyqs();
+      updatePomoUI();
+      renderTasks();
     });
   </script>
 </body>
