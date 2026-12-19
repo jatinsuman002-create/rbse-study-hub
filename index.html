@@ -551,14 +551,16 @@
 
       <!-- Create Account / New Student -->
       <form id="formNewStudent" style="display:flex; flex-direction:column; gap:10px;">
-        <input type="text" id="gateName" class="input-ui" placeholder="आपका नाम (Full Name)" required />
-        <input type="text" id="gateEmail" class="input-ui" placeholder="Email या Class/Roll (optional)" />
+        <input type="text" id="gateName" class="input-ui" placeholder="आपका पूरा नाम (कम से कम 3 अक्षर)" minlength="3" required />
+        <input type="email" id="gateEmail" class="input-ui" placeholder="आपका Gmail (e.g. student@gmail.com)" required />
+        <div id="gateNewError" class="hidden" style="color:var(--danger); font-size:0.82rem; font-weight:700;"></div>
         <button type="submit" class="btn" style="background:var(--notes); color:#fff; padding:12px; font-size:0.96rem;">Create Student ID &amp; Enter 🚀</button>
       </form>
 
       <!-- Login with Existing Student ID -->
       <form id="formExistingId" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
-        <input type="text" id="gateExistingId" class="input-ui" placeholder="Enter Student ID (e.g. RBSE-2026-4821)" required />
+        <input type="text" id="gateExistingId" class="input-ui" placeholder="Enter Valid ID (e.g. RBSE-2026-4821)" required />
+        <div id="gateLoginError" class="hidden" style="color:var(--danger); font-size:0.82rem; font-weight:700;"></div>
         <button type="submit" class="btn" style="background:var(--cards); color:#fff; padding:12px; font-size:0.96rem;">Login to My Account →</button>
       </form>
 
@@ -611,27 +613,51 @@
       <!-- 1. CHAPTER FOLDER VIEW (CORE WORKSPACE) -->
       <section id="tab-folders" class="animate-view">
         <div class="panel">
-          <!-- Folder Grid -->
-          <div id="foldersListView">
+          <!-- Folder Grid View -->
+          <div id="foldersGridView">
             <div class="section-top">
-            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn" style="background:#f1f5f9; color:var(--text-main);" id="btnBackToFolders">← Back to Folders</button>
-              <h2 class="section-heading" style="color:var(--notes);" id="openedFolderTitle">Chapter 1</h2>
+              <div>
+                <h2 class="section-heading" style="color:var(--notes);">📁 Chapters &amp; Notes Folders</h2>
+                <p style="font-size:0.86rem; color:var(--text-muted);">किसी भी चैप्टर फ़ोल्डर पर क्लिक करें — अंदर Notes, Book PDF, Questions, Diagrams और Formulas मिलेंगे।</p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn" style="background:#fef3c7; color:#92400e; border:1.5px solid #fcd34d;" id="btnShowSavedNotes">★ Saved Notes</button>
+                <button type="button" class="btn" style="background:var(--notes); color:#fff;" id="btnOpenAddNoteTop">+ Add Note / PDF</button>
+              </div>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn" style="background:#ecfdf5; color:#065f46; border:1.5px solid #6ee7b7;" id="btnPrintFolder">🖨 Print / PDF</button>
-              <button type="button" class="btn" style="background:#4f46e5; color:#fff;" id="btnDownloadFolderPdf">⬇ Download PDF</button>
-              <button type="button" class="btn" style="background:var(--notes); color:#fff;" id="btnOpenAddNoteInFolder">+ Add Note Here</button>
+            <div class="folders-grid" id="foldersGrid"></div>
+            <div id="savedNotesArea" class="hidden" style="margin-top:18px; border-top:2px dashed #cbd5e1; padding-top:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h3 style="color:#b45309;">★ आपके Saved (Bookmarked) नोट्स</h3>
+                <button type="button" class="btn" style="background:#f1f5f9; color:var(--text-main); padding:6px 12px;" id="btnCloseSavedNotes">✕ Close</button>
+              </div>
+              <div class="notes-grid" id="savedNotesGrid"></div>
             </div>
           </div>
-          <div class="folder-subtabs" id="folderSubtabs">
-            <button type="button" class="subtab-btn active" data-sub="notes">📓 Notes Pages</button>
-            <button type="button" class="subtab-btn" data-sub="questions">❓ Question Set</button>
-            <button type="button" class="subtab-btn" data-sub="practice">⚡ Practice Set</button>
-            <button type="button" class="subtab-btn" data-sub="diagrams">📐 Diagrams</button>
-            <button type="button" class="subtab-btn" data-sub="formulas">∑ Formulas</button>
+
+          <!-- Inside Single Chapter View -->
+          <div id="foldersListView" class="hidden">
+            <div class="section-top">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn" style="background:#f1f5f9; color:var(--text-main);" id="btnBackToFolders">← Back to Folders</button>
+                <h2 class="section-heading" style="color:var(--notes);" id="openedFolderTitle">Chapter 1</h2>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn" style="background:#ecfdf5; color:#065f46; border:1.5px solid #6ee7b7;" id="btnPrintFolder">🖨 Print / PDF</button>
+                <button type="button" class="btn" style="background:#4f46e5; color:#fff;" id="btnDownloadFolderPdf">⬇ Download PDF</button>
+                <button type="button" class="btn" style="background:var(--notes); color:#fff;" id="btnOpenAddNoteInFolder">+ Add Note Here</button>
+              </div>
+            </div>
+            <div class="folder-subtabs" id="folderSubtabs">
+              <button type="button" class="subtab-btn active" data-sub="notes">📓 Notes Pages</button>
+              <button type="button" class="subtab-btn" data-sub="bookpdf">📖 Book PDF</button>
+              <button type="button" class="subtab-btn" data-sub="questions">❓ Question Set</button>
+              <button type="button" class="subtab-btn" data-sub="practice">⚡ Practice Set</button>
+              <button type="button" class="subtab-btn" data-sub="diagrams">📐 Diagrams</button>
+              <button type="button" class="subtab-btn" data-sub="formulas">∑ Formulas</button>
+            </div>
+            <div id="folderSubContent"></div>
           </div>
-          <div id="folderSubContent"></div>
         </div>
       </section>
 
@@ -821,13 +847,18 @@
   <div class="modal-overlay hidden" id="addNoteModal">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="color:var(--notes);">📓 Add New Note</h3>
+        <h3 style="color:var(--notes);">📓 Add New Note / Upload PDF</h3>
         <button type="button" class="btn" style="padding:5px 10px; background:#f1f5f9;" data-close="addNoteModal">✕</button>
       </div>
       <form id="addNoteForm" style="display:flex; flex-direction:column; gap:10px;">
         <select id="newNoteChapter" class="select-ui"></select>
         <input type="text" id="newNoteTitle" class="input-ui" placeholder="Note Title (e.g. Gauss Law Proof)" required />
-        <textarea id="newNoteContent" class="textarea-ui" rows="5" placeholder="यहाँ अपने नोट्स हिंदी/English में लिखें..." required></textarea>
+        <textarea id="newNoteContent" class="textarea-ui" rows="4" placeholder="यहाँ अपने नोट्स हिंदी/English में लिखें (या नीचे PDF अपलोड करें)..."></textarea>
+        <label class="btn" style="background:var(--notes-soft); color:var(--notes); cursor:pointer; justify-content:flex-start;">
+          📎 Attach PDF Note (Optional)
+          <input type="file" id="newNotePdfFile" accept="application/pdf" class="hidden" />
+        </label>
+        <div id="newNotePdfName" style="font-size:0.78rem; color:var(--success); font-weight:700;" class="hidden"></div>
         <button type="submit" class="btn" style="background:var(--notes); color:#fff;">Save Note</button>
       </form>
     </div>
@@ -892,20 +923,33 @@
     };
 
     const CHAPTER_DIAGRAMS = {
-      ch1: { title: "Gauss's Law Sphere (गॉसियन पृष्ठ)", svg: `<svg viewBox="0 0 220 140" width="220"><circle cx="110" cy="70" r="46" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="6,4"/><circle cx="110" cy="70" r="7" fill="#e11d48"/><text x="103" y="92" font-size="13" font-weight="bold" fill="#1e293b">+q</text><line x1="110" y1="70" x2="176" y2="70" stroke="#0d9488" stroke-width="2.5"/><text x="166" y="62" font-size="12" font-weight="bold" fill="#0d9488">E →</text><text x="128" y="84" font-size="11" fill="#4f46e5">r</text></svg>` },
-      ch2: { title: "Wheatstone Bridge (व्हीटस्टोन ब्रिज)", svg: `<svg viewBox="0 0 220 140" width="220"><polygon points="110,16 190,70 110,124 30,70" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/><line x1="110" y1="16" x2="110" y2="124" stroke="#e11d48" stroke-width="2"/><circle cx="110" cy="70" r="14" fill="#fff" stroke="#e11d48" stroke-width="2"/><text x="105" y="74" font-size="12" font-weight="bold" fill="#e11d48">G</text><text x="58" y="38" font-size="12" font-weight="bold">P</text><text x="152" y="38" font-size="12" font-weight="bold">Q</text><text x="58" y="108" font-size="12" font-weight="bold">R</text><text x="152" y="108" font-size="12" font-weight="bold">S</text></svg>` },
-      ch3: { title: "Circular Coil Field (धारावाही कुंडली)", svg: `<svg viewBox="0 0 220 140" width="220"><ellipse cx="110" cy="70" rx="52" ry="30" fill="none" stroke="#ea580c" stroke-width="3"/><line x1="110" y1="16" x2="110" y2="124" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/><text x="118" y="30" font-size="12" font-weight="bold" fill="#0284c7">B ↑</text><text x="166" y="75" font-size="12" font-weight="bold" fill="#ea580c">I</text></svg>` },
-      ch4: { title: "Prism Refraction (प्रिज्म अपवर्तन)", svg: `<svg viewBox="0 0 220 140" width="220"><polygon points="110,20 170,115 50,115" fill="#fdf2f8" stroke="#be185d" stroke-width="2.5"/><polyline points="16,92 78,72 142,72 204,96" fill="none" stroke="#4f46e5" stroke-width="2.5"/><text x="106" y="15" font-size="12" font-weight="bold">A</text><text x="20" y="84" font-size="11" fill="#4f46e5">i</text><text x="188" y="84" font-size="11" fill="#4f46e5">e</text></svg>` },
-      ch5: { title: "Photoelectric Effect (प्रकाश विद्युत प्रभाव)", svg: `<svg viewBox="0 0 220 140" width="220"><rect x="40" y="36" width="14" height="72" fill="#0284c7"/><polyline points="12,18 40,56" fill="none" stroke="#f59e0b" stroke-width="2.5"/><text x="8" y="14" font-size="11" font-weight="bold" fill="#d97706">hν</text><line x1="56" y1="62" x2="148" y2="62" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3"/><text x="90" y="55" font-size="11" font-weight="bold" fill="#16a34a">e⁻ →</text><rect x="155" y="36" width="12" height="72" fill="#64748b"/></svg>` }
+      ch1: { title: "Electric Field Lines", svg: `<svg viewBox="0 0 220 90" width="220" height="90"><circle cx="60" cy="45" r="14" fill="#ef4444"/><text x="60" y="50" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">+</text><circle cx="160" cy="45" r="14" fill="#3b82f6"/><text x="160" y="50" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">-</text><line x1="74" y1="45" x2="146" y2="45" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr)"/></svg>` },
+      ch2: { title: "Wheatstone Bridge", svg: `<svg viewBox="0 0 220 90" width="220" height="90"><polygon points="110,10 170,45 110,80 50,45" fill="none" stroke="#0d9488" stroke-width="2.5"/><text x="72" y="25" font-size="12" font-weight="bold">P</text><text x="142" y="25" font-size="12" font-weight="bold">Q</text><text x="72" y="72" font-size="12" font-weight="bold">R</text><text x="142" y="72" font-size="12" font-weight="bold">S</text></svg>` },
+      ch3: { title: "Solenoid Magnetic Field", svg: `<svg viewBox="0 0 220 90" width="220" height="90"><rect x="40" y="30" width="140" height="30" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/><line x1="20" y1="45" x2="200" y2="45" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,4"/></svg>` },
+      ch4: { title: "Convex Lens Ray Diagram", svg: `<svg viewBox="0 0 220 90" width="220" height="90"><ellipse cx="110" cy="45" rx="10" ry="34" fill="#fce7f3" stroke="#be185d" stroke-width="2"/><line x1="15" y1="45" x2="205" y2="45" stroke="#64748b" stroke-width="1.5"/></svg>` },
+      ch5: { title: "Photoelectric Effect", svg: `<svg viewBox="0 0 220 90" width="220" height="90"><rect x="40" y="25" width="18" height="45" fill="#0284c7"/><rect x="160" y="25" width="18" height="45" fill="#64748b"/><line x1="15" y1="15" x2="42" y2="45" stroke="#eab308" stroke-width="2.5"/></svg>` }
+    };
+    const CHAPTER_BOOKS = {
+      ch1: { title: "NCERT/RBSE Ch 1: Electric Charges & Fields (PDF)", file: "books/ch1-electrostatics.pdf" },
+      ch2: { title: "NCERT/RBSE Ch 2: Current Electricity (PDF)", file: "books/ch2-current-electricity.pdf" },
+      ch3: { title: "NCERT/RBSE Ch 3: Moving Charges & Magnetism (PDF)", file: "books/ch3-magnetism.pdf" },
+      ch4: { title: "NCERT/RBSE Ch 4: Ray & Wave Optics (PDF)", file: "books/ch4-optics.pdf" },
+      ch5: { title: "NCERT/RBSE Ch 5: Dual Nature & Modern Physics (PDF)", file: "books/ch5-modern-physics.pdf" }
     };
 
     const SEED_MCQS = [
       { ch: "ch1", q: "विद्युत फ्लक्स का SI मात्रक क्या है?", opts: ["N·m²/C", "N/C", "C/m²", "Joule"], ans: 0, exp: "Φ = E·A ⇒ N·m²/C" },
+      { ch: "ch1", q: "निर्वात की विद्युतशीलता (ε₀) का मान होता है?", opts: ["8.85 × 10⁻¹² C²/N·m²", "9 × 10⁹ N·m²/C²", "1.6 × 10⁻¹⁹ C", "6.62 × 10⁻³⁴ J·s"], ans: 0, exp: "ε₀ = 8.85 × 10⁻¹² C²/(N·m²)" },
       { ch: "ch2", q: "ओम के नियम का सूत्र है?", opts: ["V = I/R", "V = I·R", "I = V·R", "R = V·I"], ans: 1, exp: "V = I·R" },
+      { ch: "ch2", q: "व्हीटस्टोन ब्रिज संतुलन शर्त?", opts: ["P·Q = R·S", "P/Q = R/S", "P+Q = R+S", "P = Q = 0"], ans: 1, exp: "P/Q = R/S" },
+      { ch: "ch2", q: "विशिष्ट प्रतिरोध (प्रतिरोधकता) का SI मात्रक?", opts: ["Ohm (Ω)", "Ohm·meter (Ω·m)", "Volt", "Mho"], ans: 1, exp: "ρ = R·A/L ⇒ Ω·m" },
       { ch: "ch3", q: "चुम्बकीय क्षेत्र B का SI मात्रक?", opts: ["Tesla (T)", "Volt", "Ohm", "Dioptre"], ans: 0, exp: "SI मात्रक Tesla (T)" },
+      { ch: "ch3", q: "1 Tesla कितने Gauss के बराबर होता है?", opts: ["10² Gauss", "10³ Gauss", "10⁴ Gauss", "10⁶ Gauss"], ans: 2, exp: "1 Tesla = 10⁴ Gauss" },
       { ch: "ch4", q: "लेंस क्षमता (Power) का SI मात्रक?", opts: ["Watt", "Dioptre (D)", "Newton", "Tesla"], ans: 1, exp: "P = 1/f(m) ⇒ Dioptre" },
+      { ch: "ch4", q: "स्नेल का नियम किस घटना से संबंधित है?", opts: ["परावर्तन", "अपवर्तन", "व्यतिकरण", "ध्रुवण"], ans: 1, exp: "n₁ sin i = n₂ sin r (अपवर्तन)" },
       { ch: "ch5", q: "डी-ब्रॉग्ली तरंगदैर्ध्य सूत्र है?", opts: ["λ = h·p", "λ = p/h", "λ = h/p", "λ = h·v"], ans: 2, exp: "λ = h / p" },
-      { ch: "ch2", q: "व्हीटस्टोन ब्रिज संतुलन शर्त?", opts: ["P·Q = R·S", "P/Q = R/S", "P+Q = R+S", "P = Q = 0"], ans: 1, exp: "P/Q = R/S" }
+      { ch: "ch5", q: "1 eV कितने जूल के बराबर होता है?", opts: ["1.6 × 10⁻¹⁹ J", "9.1 × 10⁻³¹ J", "6.62 × 10⁻³⁴ J", "3 × 10⁸ J"], ans: 0, exp: "1 eV = 1.6 × 10⁻¹⁹ Joule" },
+      { ch: "ch5", q: "प्लांक नियतांक (h) का SI मात्रक?", opts: ["J·s", "J/s", "N·m", "Watt"], ans: 0, exp: "E = hν ⇒ h = E/ν = J·s" }
     ];
 
     const REAL_PAPERS = [
@@ -1018,7 +1062,7 @@
       document.getElementById("statNotesCount").textContent = appState.notes.length;
       document.getElementById("statQuizBest").textContent = appState.quizBest;
       document.getElementById("quizBestDisplay").textContent = appState.quizBest;
-      document.getElementById("pomoSessionCount").textContent = appState.pomoSessions || 0;
+      document.getElementById("pomoSessionCount").textContent = appState.pomoSessions;
     }
 
     function enterMainApp() {
@@ -1026,24 +1070,126 @@
       saveState();
       document.getElementById("loginGate").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
-    }
-
-    function renderFolders() {
-      const listEl = document.getElementById("foldersListView");
-      if (!listEl) return;
-      const sel = document.getElementById("newNoteChapter");
-      if (sel) {
-        sel.innerHTML = CHAPTERS.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
-      }
+      renderFolders();
       renderFolderSubContent();
     }
 
-    // Login Gate handlers
-    document.getElementById("tabBtnNewStudent").addEventListener("click", function () {
-      this.classList.add("active");
-      document.getElementById("tabBtnExistingId").classList.remove("active");
-      document.getElementById("formNewStudent").classList.remove("hidden");
-      document.getElementById("formExistingId").classList.add("hidden");
+    function renderFolders() {
+      const sel = document.getElementById("newNoteChapter");
+      if (sel) {
+        sel.innerHTML = CHAPTERS.map(c => `<option value="${c.id}">${c.icon} ${c.name} (${c.hi})</option>`).join("");
+      }
+      const grid = document.getElementById("foldersGrid");
+      if (grid) {
+        grid.innerHTML = "";
+        CHAPTERS.forEach(c => {
+          const count = appState.notes.filter(n => n.ch === c.id).length;
+          const card = document.createElement("div");
+          card.className = "folder-card";
+          card.style.cssText = `background:${c.bg}; border-color:${c.border};`;
+          card.innerHTML = `
+            <div class="folder-icon-big">${c.icon}</div>
+            <div class="folder-title">${c.name}</div>
+            <div style="font-size:0.84rem; color:#475569; font-weight:600;">${c.hi}</div>
+            <div class="folder-meta">📓 ${count} Notes • 📖 Book PDF • ∑ Formulas</div>
+          `;
+          card.addEventListener("click", () => {
+            activeFolderId = c.id;
+            activeSubtab = "notes";
+            document.querySelectorAll("#folderSubtabs .subtab-btn").forEach(b => {
+              b.classList.toggle("active", b.getAttribute("data-sub") === "notes");
+            });
+            document.getElementById("foldersGridView").classList.add("hidden");
+            document.getElementById("foldersListView").classList.remove("hidden");
+            const titleEl = document.getElementById("openedFolderTitle");
+            if (titleEl) titleEl.textContent = `${c.icon} ${c.name} (${c.hi})`;
+            renderFolderSubContent();
+          });
+          grid.appendChild(card);
+        });
+      }
+      const ch = CHAPTERS.find(c => c.id === activeFolderId) || CHAPTERS[0];
+      const titleEl = document.getElementById("openedFolderTitle");
+      if (titleEl && ch) {
+        titleEl.textContent = `${ch.icon} ${ch.name} (${ch.hi})`;
+      }
+    }
+
+    document.getElementById("btnBackToFolders").addEventListener("click", () => {
+      document.getElementById("foldersListView").classList.add("hidden");
+      document.getElementById("foldersGridView").classList.remove("hidden");
+      renderFolders();
+    });
+
+    document.getElementById("btnShowSavedNotes").addEventListener("click", () => {
+      const area = document.getElementById("savedNotesArea");
+      const grid = document.getElementById("savedNotesGrid");
+      const saved = appState.notes.filter(n => n.bm);
+      grid.innerHTML = "";
+      if (!saved.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted);">अभी कोई नोट सेव (Bookmark) नहीं है। किसी भी नोट पर <strong>☆ Save</strong> दबाएं।</p>`;
+      } else {
+        saved.forEach(n => {
+          const ch = CHAPTERS.find(c => c.id === n.ch) || CHAPTERS[0];
+          const card = document.createElement("div");
+          card.className = "note-card notebook-paper hand-target";
+          card.innerHTML = `
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--notes);">${ch.name}</div>
+              <div class="note-title">${n.title}</div>
+              <div class="note-body">${n.body}</div>
+            </div>
+            <div class="note-footer" style="flex-wrap:wrap;">
+              ${n.pdfUrl ? `<button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:var(--pyq); color:#fff;" data-open-n>👁 Open PDF</button>` : ""}
+              <button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:#ffe4e6; color:var(--danger);" data-unbm>Remove ★</button>
+            </div>
+          `;
+          if (n.pdfUrl) {
+            card.querySelector("[data-open-n]").addEventListener("click", () => openPdfInsideApp(n.title, n.pdfUrl));
+          }
+          card.querySelector("[data-unbm]").addEventListener("click", () => {
+            n.bm = false; saveState();
+            document.getElementById("btnShowSavedNotes").click();
+          });
+          grid.appendChild(card);
+        });
+      }
+      area.classList.remove("hidden");
+    });
+    document.getElementById("btnCloseSavedNotes").addEventListener("click", () => {
+      document.getElementById("savedNotesArea").classList.add("hidden");
+    });
+
+    document.getElementById("newNotePdfFile").addEventListener("change", function () {
+      const f = this.files && this.files[0];
+      const lbl = document.getElementById("newNotePdfName");
+      if (f) {
+        lbl.textContent = "✅ Selected PDF: " + f.name;
+        lbl.classList.remove("hidden");
+      } else {
+        lbl.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("addNoteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const pdfInput = document.getElementById("newNotePdfFile");
+      const pdfFile = pdfInput.files && pdfInput.files[0];
+      const pdfUrl = pdfFile ? URL.createObjectURL(pdfFile) : "";
+      const bodyText = document.getElementById("newNoteContent").value.trim() || (pdfFile ? "Attached PDF: " + pdfFile.name : "");
+      appState.notes.unshift({
+        id: "n_" + Date.now(),
+        ch: document.getElementById("newNoteChapter").value,
+        title: document.getElementById("newNoteTitle").value.trim(),
+        body: bodyText,
+        pdfUrl: pdfUrl,
+        bm: false
+      });
+      saveState(); renderFolders(); renderFolderSubContent();
+      this.reset();
+      document.getElementById("newNotePdfName").classList.add("hidden");
+      document.getElementById("addNoteModal").classList.add("hidden");
+      showToast(pdfFile ? "PDF Note added!" : "Note added!");
     });
     document.getElementById("tabBtnExistingId").addEventListener("click", function () {
       this.classList.add("active");
@@ -1053,17 +1199,37 @@
     });
     document.getElementById("formNewStudent").addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = document.getElementById("gateName").value.trim() || "Student";
-      const email = document.getElementById("gateEmail").value.trim();
+      const errEl = document.getElementById("gateNewError");
+      const name = document.getElementById("gateName").value.trim();
+      const email = document.getElementById("gateEmail").value.trim().toLowerCase();
+      if (name.length < 3) {
+        errEl.textContent = "⚠️ कृपया कम से कम 3 अक्षरों का सही नाम लिखें।";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (!email.endsWith("@gmail.com") || email.length < 13) {
+        errEl.textContent = "⚠️ केवल @gmail.com वाली सही ईमेल आईडी डालें (उदा: name@gmail.com)।";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
       const rand = Math.floor(1000 + Math.random() * 9000);
       appState.student = { name, email, id: `RBSE-2026-${rand}` };
+      testPool = []; testAns = {}; testIdx = 0;
       enterMainApp();
-      showToast(`Welcome ${name}! ID: ${appState.student.id}`);
+      showToast(`Welcome ${name}! आपकी ID: ${appState.student.id}`);
     });
     document.getElementById("formExistingId").addEventListener("submit", function (e) {
       e.preventDefault();
+      const errEl = document.getElementById("gateLoginError");
       const id = document.getElementById("gateExistingId").value.trim().toUpperCase();
-      if (!id) return;
+      const idPattern = /^RBSE-\d{4}-\d{4}$/;
+      if (!idPattern.test(id)) {
+        errEl.textContent = "⚠️ सही ID डालें (उदाहरण: RBSE-2026-4821)।";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      errEl.classList.add("hidden");
       appState.student.id = id;
       enterMainApp();
       showToast(`Logged in with ${id}`);
@@ -1246,20 +1412,59 @@
           card.className = "note-card notebook-paper hand-target";
           card.innerHTML = `<div><div class="note-title">${n.title}</div><div class="note-body">${n.body}</div></div>
             <div class="note-footer" style="flex-wrap:wrap;">
+              ${n.pdfUrl ? `<button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:var(--pyq); color:#fff;" data-open-pdf="${n.id}">👁 Open PDF</button>` : ""}
               <button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:${n.bm ? '#fef3c7' : '#f1f5f9'};" data-bm="${n.id}">${n.bm ? "★ Saved" : "☆ Save"}</button>
               <button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:#ecfdf5; color:#065f46;" data-pdf="${n.id}">🖨 Print</button>
               <button type="button" class="btn" style="padding:5px 10px; font-size:0.76rem; background:#4f46e5; color:#fff;" data-dl="${n.id}">⬇ Download PDF</button>
             </div>`;
+          if (n.pdfUrl) {
+            card.querySelector("[data-open-pdf]").addEventListener("click", () => openPdfInsideApp(n.title, n.pdfUrl));
+          }
           card.querySelector("[data-bm]").addEventListener("click", () => { n.bm = !n.bm; saveState(); renderFolderSubContent(); });
           card.querySelector("[data-pdf]").addEventListener("click", () => {
             triggerPrintView(n.title, `${ch.name} (${ch.hi})`, `<div class="card ps-card"><h2>${n.title}</h2><div class="body">${n.body}</div></div>`);
           });
           card.querySelector("[data-dl]").addEventListener("click", () => {
+            if (n.pdfUrl) {
+              const a = document.createElement("a");
+              a.href = n.pdfUrl;
+              a.download = n.title.replace(/\s+/g, "_") + ".pdf";
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              showToast("Downloading attached PDF...");
+              return;
+            }
             downloadRealPdf(n.title.replace(/\s+/g, "_") + ".pdf", n.title, `${ch.name} (${ch.hi})`, `<div class="card"><h2>${n.title}</h2><div class="body" style="white-space:pre-line;">${n.body}</div></div>`);
           });
           grid.appendChild(card);
         });
         box.appendChild(grid);
+      } else if (activeSubtab === "bookpdf") {
+        const bk = CHAPTER_BOOKS[activeFolderId];
+        box.innerHTML = `
+          <div class="diagram-card" style="text-align:left; background:linear-gradient(135deg,#f0f9ff,#eef2ff); border-color:#bae6fd;">
+            <h3 style="color:#0369a1; margin-bottom:6px;">📖 ${bk ? bk.title : "Chapter Textbook PDF"}</h3>
+            <p style="font-size:0.86rem; color:#475569; margin-bottom:10px;">फ़ाइल पथ (GitHub पर <code>books/</code> फ़ोल्डर में अपलोड करें): <code>${bk ? bk.file : "books/chapter.pdf"}</code></p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn" style="background:#0284c7; color:#fff;" id="btnOpenChapterBookPdf">👁 Open Book PDF</button>
+              <label class="btn" style="background:#059669; color:#fff; cursor:pointer;">
+                ⬆ Upload Chapter Book PDF
+                <input type="file" id="inputUploadBookPdf" accept="application/pdf" class="hidden" />
+              </label>
+            </div>
+          </div>`;
+        document.getElementById("btnOpenChapterBookPdf").addEventListener("click", () => {
+          openPdfInsideApp(bk.title, bk.file);
+        });
+        document.getElementById("inputUploadBookPdf").addEventListener("change", function () {
+          const f = this.files && this.files[0];
+          if (!f) return;
+          const url = URL.createObjectURL(f);
+          CHAPTER_BOOKS[activeFolderId] = { title: f.name.replace(/\.pdf$/i, ""), file: url };
+          openPdfInsideApp(f.name, url);
+          renderFolderSubContent();
+        });
       } else if (activeSubtab === "questions") {
         const qs = CHAPTER_QUESTIONS[activeFolderId] || [];
         box.innerHTML = qs.map((q, i) => `<div class="note-card notebook-paper hand-target" style="margin-bottom:10px;"><strong>Q${i + 1}:</strong> ${q}</div>`).join("");
@@ -1298,20 +1503,6 @@
     document.getElementById("btnOpenAddNoteInFolder").addEventListener("click", () => {
       document.getElementById("newNoteChapter").value = activeFolderId;
       document.getElementById("addNoteModal").classList.remove("hidden");
-    });
-    document.getElementById("addNoteForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      appState.notes.unshift({
-        id: "n_" + Date.now(),
-        ch: document.getElementById("newNoteChapter").value,
-        title: document.getElementById("newNoteTitle").value.trim(),
-        body: document.getElementById("newNoteContent").value.trim(),
-        bm: false
-      });
-      saveState(); renderFolders(); renderFolderSubContent();
-      this.reset();
-      document.getElementById("addNoteModal").classList.add("hidden");
-      showToast("Note added!");
     });
 
     /* FLASHCARDS */
@@ -1385,14 +1576,19 @@
           if (i === item.ans) {
             b.classList.add("correct"); qScore++; qStreak++;
             if (qScore > appState.quizBest) { appState.quizBest = qScore; saveState(); }
-            fb.style.background = "#dcfce7"; fb.textContent = "सही ✓ " + item.exp;
+            fb.style.background = "#dcfce7"; fb.style.color = "#166534";
+            fb.textContent = "सही ✓ " + item.exp;
           } else {
-            b.classList.add("wrong", "shake"); qStreak = 0;
-            fb.style.background = "#ffe4e6"; fb.textContent = "सही उत्तर: " + item.opts[item.ans];
+            b.classList.add("wrong", "shake");
+            if (box.children[item.ans]) box.children[item.ans].classList.add("correct");
+            qStreak = 0;
+            fb.style.background = "#ffe4e6"; fb.style.color = "#9f1239";
+            fb.textContent = "गलत! सही उत्तर: " + item.opts[item.ans];
           }
           document.getElementById("quizScore").textContent = qScore;
           document.getElementById("quizStreak").textContent = qStreak;
-          qIdx++; setTimeout(() => { if (qLeft > 0) renderQuizQ(); }, 800);
+          qIdx++;
+          setTimeout(() => { if (qLeft > 0) renderQuizQ(); }, 800);
         });
         box.appendChild(b);
       });
@@ -1400,18 +1596,50 @@
     document.getElementById("btnStartQuiz").addEventListener("click", startQuiz);
     document.getElementById("btnRetryQuiz").addEventListener("click", startQuiz);
 
-    /* PRACTICE TESTS */
-    let testIdx = 0, testAns = {};
+    /* PRACTICE TESTS (UNIQUE PER STUDENT ID + SHUFFLED OPTIONS) */
+    let testIdx = 0, testAns = {}, testPool = [], testAttempt = 0;
+    function getSeededRandom(seedStr) {
+      let h = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h = (h * 31 + seedStr.charCodeAt(i)) >>> 0;
+      }
+      return function () {
+        h = (h * 1664525 + 1013904223) >>> 0;
+        return h / 4294967296;
+      };
+    }
+    function seededShuffle(arr, rng) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function buildShuffledTestPool() {
+      const rng = getSeededRandom(`${appState.student.id}-attempt-${testAttempt}`);
+      testPool = seededShuffle(SEED_MCQS, rng).map(q => {
+        const indexedOpts = q.opts.map((opt, idx) => ({ opt, isAns: idx === q.ans }));
+        const shuffledOpts = seededShuffle(indexedOpts, rng);
+        return {
+          q: q.q,
+          opts: shuffledOpts.map(o => o.opt),
+          ans: shuffledOpts.findIndex(o => o.isAns),
+          exp: q.exp
+        };
+      });
+    }
     function renderTest() {
+      if (!testPool.length) buildShuffledTestPool();
       const p = document.getElementById("testPalette"); p.innerHTML = "";
-      SEED_MCQS.forEach((_, i) => {
+      testPool.forEach((_, i) => {
         const d = document.createElement("button");
         d.type = "button"; d.className = "q-dot" + (i === testIdx ? " current" : "") + (testAns[i] !== undefined ? " answered" : "");
         d.textContent = i + 1; d.addEventListener("click", () => { testIdx = i; renderTest(); });
         p.appendChild(d);
       });
-      const it = SEED_MCQS[testIdx];
-      document.getElementById("testQMeta").textContent = `Question ${testIdx + 1} of ${SEED_MCQS.length}`;
+      const it = testPool[testIdx];
+      document.getElementById("testQMeta").textContent = `Question ${testIdx + 1} of ${testPool.length}`;
       document.getElementById("testQText").textContent = it.q;
       const og = document.getElementById("testOptions"); og.innerHTML = "";
       it.opts.forEach((opt, i) => {
@@ -1422,25 +1650,83 @@
       });
     }
     document.getElementById("btnTestPrev").addEventListener("click", () => { if (testIdx > 0) { testIdx--; renderTest(); } });
-    document.getElementById("btnTestNext").addEventListener("click", () => { if (testIdx < SEED_MCQS.length - 1) { testIdx++; renderTest(); } });
+    document.getElementById("btnTestNext").addEventListener("click", () => { if (testIdx < testPool.length - 1) { testIdx++; renderTest(); } });
     document.getElementById("btnSubmitTest").addEventListener("click", () => {
-      let score = 0;
-      const html = SEED_MCQS.map((it, i) => {
-        const ok = testAns[i] === it.ans; if (ok) score++;
-        return `<div style="padding:10px; border-radius:10px; margin-bottom:8px; background:${ok ? '#dcfce7' : '#ffe4e6'};"><b>Q${i + 1}:</b> ${it.q} — सही उत्तर: <b>${it.opts[it.ans]}</b></div>`;
+      let score = 0, wrong = 0, skipped = 0;
+      const html = testPool.map((it, i) => {
+        const userAns = testAns[i];
+        const isSkipped = userAns === undefined;
+        const ok = userAns === it.ans;
+        if (isSkipped) skipped++;
+        else if (ok) score++;
+        else wrong++;
+        const bg = isSkipped ? "#f1f5f9" : (ok ? "#dcfce7" : "#ffe4e6");
+        const badge = isSkipped ? "⚪ छोड़ा" : (ok ? "✅ सही" : "❌ गलत");
+        return `<div style="padding:12px; border-radius:12px; margin-bottom:10px; background:${bg}; border-left:4px solid ${isSkipped ? '#64748b' : (ok ? '#16a34a' : '#e11d48')};">
+          <div style="font-weight:700;">Q${i + 1}: ${it.q} <span style="float:right;">${badge}</span></div>
+          <div style="font-size:0.86rem; margin-top:4px;">सही उत्तर: <b>${it.opts[it.ans]}</b> — ${it.exp}</div>
+        </div>`;
       }).join("");
+      const total = testPool.length;
+      const pct = Math.round((score / total) * 100);
+      const grade = pct >= 85 ? "🏆 Outstanding (A+)" : pct >= 65 ? "🌟 Very Good (A)" : pct >= 45 ? "👍 Good (B)" : "💪 Keep Practicing";
       document.getElementById("testActiveArea").classList.add("hidden");
-      const rep = document.getElementById("testReportArea"); rep.classList.remove("hidden");
-      rep.innerHTML = `<h3 style="color:var(--test); margin-bottom:10px;">📊 Scorecard: ${score} / ${SEED_MCQS.length}</h3>${html}<button type="button" class="btn" style="background:var(--test); color:#fff; margin-top:8px;" id="btnRetake">Retake Test</button>`;
-      document.getElementById("btnRetake").addEventListener("click", () => { testAns = {}; testIdx = 0; rep.classList.add("hidden"); document.getElementById("testActiveArea").classList.remove("hidden"); renderTest(); });
+      const rep = document.getElementById("testReportArea");
+      rep.classList.remove("hidden");
+      rep.innerHTML = `
+        <div style="background:linear-gradient(135deg,#fff7ed,#eef2ff); border:2px solid #fed7aa; border-radius:18px; padding:20px; text-align:center; margin-bottom:16px;">
+          <div style="font-size:2.4rem; font-weight:800; color:var(--test);">${score} / ${total} (${pct}%)</div>
+          <div style="font-size:1.05rem; font-weight:700; color:#1e293b; margin:6px 0;">${grade}</div>
+          <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:10px; font-weight:700; font-size:0.9rem;">
+            <span style="color:#16a34a;">✅ सही: ${score}</span>
+            <span style="color:#e11d48;">❌ गलत: ${wrong}</span>
+            <span style="color:#64748b;">⚪ छोड़े: ${skipped}</span>
+          </div>
+        </div>
+        ${html}
+        <button type="button" class="btn" style="background:var(--test); color:#fff; margin-top:8px;" id="btnRetake">🔄 Retake Test (New Shuffled Order)</button>`;
+      document.getElementById("btnRetake").addEventListener("click", () => {
+        testAttempt++;
+        testAns = {}; testIdx = 0; buildShuffledTestPool(); rep.classList.add("hidden");
+        document.getElementById("testActiveArea").classList.remove("hidden"); renderTest();
+      });
     });
 
     /* REAL PAPERS */
     function openPdfInsideApp(title, url) {
       document.getElementById("pdfViewerTitle").textContent = "📄 " + title;
-      document.getElementById("pdfViewerFrame").src = url;
-      document.getElementById("pdfViewerExtLink").href = url;
+      const frame = document.getElementById("pdfViewerFrame");
+      const extLink = document.getElementById("pdfViewerExtLink");
+      extLink.href = url;
+      if (url.startsWith("blob:")) {
+        frame.src = "about:blank";
+        frame.classList.add("hidden");
+        let helper = document.getElementById("pdfBlobHelper");
+        if (!helper) {
+          helper = document.createElement("div");
+          helper.id = "pdfBlobHelper";
+          helper.style.cssText = "width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; text-align:center;";
+          frame.parentNode.appendChild(helper);
+        }
+        helper.classList.remove("hidden");
+        helper.innerHTML = `
+          <div style="font-size:2.6rem;">📄</div>
+          <div style="font-weight:800; font-size:1.1rem; color:#1e293b;">${title}</div>
+          <p style="font-size:0.88rem; color:#64748b; max-width:420px;">सुरक्षा कारणों से ब्राउज़र अपलोड की गई PDF को इस छोटे बॉक्स में ब्लॉक करता है। इसे पूरा और साफ़ देखने के लिए नीचे क्लिक करें:</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <a href="${url}" target="_blank" rel="noopener" class="btn" style="background:var(--pyq); color:#fff; text-decoration:none; padding:12px 20px;">↗ Open PDF in New Tab</a>
+            <a href="${url}" download="${title.replace(/\s+/g, "_")}.pdf" class="btn" style="background:#4f46e5; color:#fff; text-decoration:none; padding:12px 20px;">⬇ Download Original PDF</a>
+          </div>`;
+      } else {
+        const helper = document.getElementById("pdfBlobHelper");
+        if (helper) helper.classList.add("hidden");
+        frame.classList.remove("hidden");
+        frame.src = url;
+      }
       document.getElementById("pdfViewerModal").classList.remove("hidden");
+      if (!url.startsWith("blob:") && !url.startsWith("http")) {
+        showToast("यदि PDF न खुले तो इसे GitHub के papers/ फ़ोल्डर में अपलोड करें।");
+      }
     }
 
     function renderRealPapers() {
