@@ -832,6 +832,11 @@
           <span>⚡ Quiz Best: <span id="statQuizBest">0</span></span>
         </div>
       </div>
+      <!-- My Uploaded PDFs Section -->
+      <div style="background:#f8fafc; border:1.5px solid var(--border); border-radius:14px; padding:12px; margin-bottom:14px;">
+        <div style="font-size:0.86rem; font-weight:800; color:var(--text-main); margin-bottom:8px;">📂 My Uploaded PDFs (मेरी अपलोड की गई फ़ाइलें)</div>
+        <div id="profileUploadsList" style="display:flex; flex-direction:column; gap:8px; max-height:180px; overflow-y:auto;"></div>
+      </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <button type="button" class="btn" style="background:var(--cards-soft); color:var(--cards);" id="btnExportJson">⬇ Export Backup (JSON)</button>
         <label class="btn" style="background:#f1f5f9; color:var(--text-main);">
@@ -894,7 +899,7 @@
       { id: "ch1", name: "Ch 1: Electrostatics", hi: "स्थिरवैद्युतिकी", icon: "⚡", bg: "#eef2ff", border: "#c7d2fe" },
       { id: "ch2", name: "Ch 2: Current Electricity", hi: "विद्युत धारा", icon: "🔋", bg: "#f0fdfa", border: "#99f6e4" },
       { id: "ch3", name: "Ch 3: Magnetism", hi: "चुम्बकत्व", icon: "🧲", bg: "#fff7ed", border: "#fed7aa" },
-      { id: "ch4", name: "Ch 4: Optics", hi: "प्रकाशिकी", icon: "Prism" === "" ? "" : "🔦", bg: "#fdf2f8", border: "#fbcfe8" },
+      { id: "ch4", name: "Ch 4: Optics", hi: "प्रकाशिकी", icon: "🔦", bg: "#fdf2f8", border: "#fbcfe8" },
       { id: "ch5", name: "Ch 5: Modern Physics", hi: "आधुनिक भौतिकी", icon: "⚛️", bg: "#f0f9ff", border: "#bae6fd" }
     ];
 
@@ -1063,6 +1068,68 @@
       document.getElementById("statQuizBest").textContent = appState.quizBest;
       document.getElementById("quizBestDisplay").textContent = appState.quizBest;
       document.getElementById("pomoSessionCount").textContent = appState.pomoSessions;
+      renderProfileUploads();
+    }
+
+    function renderProfileUploads() {
+      const box = document.getElementById("profileUploadsList");
+      if (!box) return;
+      box.innerHTML = "";
+      const notePdfs = appState.notes.filter(n => n.pdfUrl);
+      const paperPdfs = REAL_PAPERS.filter(p => p.isUploaded);
+
+      if (!notePdfs.length && !paperPdfs.length) {
+        box.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:8px;">अभी आपने कोई PDF अपलोड नहीं की है।</div>`;
+        return;
+      }
+
+      notePdfs.forEach(n => {
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; padding:8px 10px; border-radius:10px; border:1px solid #e2e8f0;";
+        row.innerHTML = `
+          <div style="font-size:0.8rem; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📓 ${n.title}</div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="btn" style="padding:4px 8px; font-size:0.74rem; background:var(--notes-soft); color:var(--notes);" data-open>👁</button>
+            <button type="button" class="btn" style="padding:4px 8px; font-size:0.74rem; background:#ffe4e6; color:var(--danger);" data-del>🗑</button>
+          </div>
+        `;
+        row.querySelector("[data-open]").addEventListener("click", () => {
+          document.getElementById("profileModal").classList.add("hidden");
+          openPdfInsideApp(n.title, n.pdfUrl);
+        });
+        row.querySelector("[data-del]").addEventListener("click", () => {
+          appState.notes = appState.notes.filter(item => item.id !== n.id);
+          saveState();
+          renderFolders();
+          renderFolderSubContent();
+          showToast("PDF Note deleted!");
+        });
+        box.appendChild(row);
+      });
+
+      paperPdfs.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; padding:8px 10px; border-radius:10px; border:1px solid #fbcfe8;";
+        row.innerHTML = `
+          <div style="font-size:0.8rem; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📄 ${p.title}</div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="btn" style="padding:4px 8px; font-size:0.74rem; background:var(--pyq-soft); color:var(--pyq);" data-open>👁</button>
+            <button type="button" class="btn" style="padding:4px 8px; font-size:0.74rem; background:#ffe4e6; color:var(--danger);" data-del>🗑</button>
+          </div>
+        `;
+        row.querySelector("[data-open]").addEventListener("click", () => {
+          document.getElementById("profileModal").classList.add("hidden");
+          openPdfInsideApp(p.title, p.file);
+        });
+        row.querySelector("[data-del]").addEventListener("click", () => {
+          const i = REAL_PAPERS.indexOf(p);
+          if (i > -1) REAL_PAPERS.splice(i, 1);
+          renderRealPapers();
+          renderProfileUploads();
+          showToast("Uploaded Paper deleted!");
+        });
+        box.appendChild(row);
+      });
     }
 
     function enterMainApp() {
@@ -1185,11 +1252,20 @@
         pdfUrl: pdfUrl,
         bm: false
       });
-      saveState(); renderFolders(); renderFolderSubContent();
+      activeFolderId = document.getElementById("newNoteChapter").value;
+      saveState();
+      renderFolders();
+      renderFolderSubContent();
       this.reset();
       document.getElementById("newNotePdfName").classList.add("hidden");
       document.getElementById("addNoteModal").classList.add("hidden");
-      showToast(pdfFile ? "PDF Note added!" : "Note added!");
+      showToast(pdfFile ? "PDF Note saved!" : "Note saved!");
+    });
+    document.getElementById("tabBtnNewStudent").addEventListener("click", function () {
+      this.classList.add("active");
+      document.getElementById("tabBtnExistingId").classList.remove("active");
+      document.getElementById("formNewStudent").classList.remove("hidden");
+      document.getElementById("formExistingId").classList.add("hidden");
     });
     document.getElementById("tabBtnExistingId").addEventListener("click", function () {
       this.classList.add("active");
@@ -1536,7 +1612,6 @@
       if (fcPos === 0) initFc();
       else renderFc();
     }
-    function nextFc() { fcPos = (fcPos + 1) % fcQueue.length; if (fcPos === 0) fcQueue = shuffle(SEED_FLASHCARDS); renderFc(); }
     document.getElementById("fcScene").addEventListener("click", () => document.getElementById("fcCard").classList.toggle("is-flipped"));
     document.getElementById("btnFcNext").addEventListener("click", nextFc);
     document.getElementById("btnFcShuffle").addEventListener("click", () => { initFc(); showToast("Deck shuffled!"); });
@@ -1755,47 +1830,126 @@
     const uploadPaperInput = document.getElementById("inputUploadPaperPdf");
     if (uploadPaperInput) {
       uploadPaperInput.addEventListener("change", function () {
-        const file = this.files && this.files[0];
-        if (!file) return;
-        const blobUrl = URL.createObjectURL(file);
+        const f = this.files && this.files[0];
+        if (!f) return;
+        const url = URL.createObjectURL(f);
         REAL_PAPERS.unshift({
           year: "NEW",
-          title: file.name.replace(/\.pdf$/i, ""),
-          file: blobUrl,
-          marks: "Uploaded PDF • Ready to View",
+          title: f.name.replace(/\.pdf$/i, ""),
+          file: url,
+          marks: "Uploaded PDF",
           isUploaded: true
         });
         renderRealPapers();
-        showToast("PDF added! Opening inside website...");
-        openPdfInsideApp(file.name, blobUrl);
+        renderProfileUploads();
+        showToast("Paper PDF uploaded! Click 'Open Here' to view.");
         this.value = "";
       });
     }
-
-    /* POMODORO */
-    let pTotal = 1500, pLeft = 1500, pTimer = null;
-    function updatePomo() {
-      const m = Math.floor(pLeft / 60), s = pLeft % 60;
-      document.getElementById("pomoTimeDisplay").textContent = `${m < 10 ? "0" + m : m}:${s < 10 ? "0" + s : s}`;
-      const deg = ((pTotal - pLeft) / pTotal) * 360;
-      document.getElementById("pomoRing").style.background = `conic-gradient(var(--study) ${deg}deg, #e0f2fe ${deg}deg)`;
-    }
-    document.getElementById("btnPomo25").addEventListener("click", () => { clearInterval(pTimer); pTimer = null; pTotal = pLeft = 1500; document.getElementById("pomoPhase").textContent = "FOCUS"; document.getElementById("btnPomoToggle").textContent = "Start"; updatePomo(); });
-    document.getElementById("btnPomo5").addEventListener("click", () => { clearInterval(pTimer); pTimer = null; pTotal = pLeft = 300; document.getElementById("pomoPhase").textContent = "BREAK"; document.getElementById("btnPomoToggle").textContent = "Start"; updatePomo(); });
-    document.getElementById("btnPomoToggle").addEventListener("click", function () {
-      if (pTimer) { clearInterval(pTimer); pTimer = null; this.textContent = "Start"; }
-      else {
-        this.textContent = "Pause";
-        pTimer = setInterval(() => {
-          pLeft--; updatePomo();
-          if (pLeft <= 0) { clearInterval(pTimer); pTimer = null; appState.pomoSessions++; saveState(); showToast("Session Complete! 🎉"); }
-        }, 1000);
+    /* EXPORT & IMPORT BACKUP (JSON) */
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      try {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `rbse-backup-${appState.student.id}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("Backup JSON exported!");
+      } catch (e) {
+        showToast("Export failed!");
       }
     });
-    document.getElementById("btnPomoReset").addEventListener("click", () => { clearInterval(pTimer); pTimer = null; pLeft = pTotal; document.getElementById("btnPomoToggle").textContent = "Start"; updatePomo(); });
+    document.getElementById("inputImportJson").addEventListener("change", function () {
+      const f = this.files && this.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.student && Array.isArray(parsed.notes)) {
+            appState = Object.assign(appState, parsed);
+            saveState();
+            renderFolders();
+            renderFolderSubContent();
+            showToast("Backup imported successfully!");
+          } else {
+            showToast("Invalid backup file!");
+          }
+        } catch (err) {
+          showToast("Could not read JSON file!");
+        }
+      };
+      reader.readAsText(f);
+      this.value = "";
+    });
 
     /* CLOSE MODALS */
     document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => document.getElementById(b.getAttribute("data-close")).classList.add("hidden")));
+
+    /* POMODORO STUDY MODE */
+    let pomoTotal = 25 * 60, pomoLeft = 25 * 60, pomoTimer = null;
+    function updatePomo() {
+      const m = Math.floor(pomoLeft / 60);
+      const s = pomoLeft % 60;
+      const timeEl = document.getElementById("pomoTimeDisplay");
+      const ringEl = document.getElementById("pomoRing");
+      if (timeEl) timeEl.textContent = `${m < 10 ? "0" + m : m}:${s < 10 ? "0" + s : s}`;
+      if (ringEl) {
+        const deg = ((pomoTotal - pomoLeft) / pomoTotal) * 360;
+        ringEl.style.background = `conic-gradient(var(--study) ${deg}deg, #e0f2fe ${deg}deg)`;
+      }
+    }
+    const btnPomo25 = document.getElementById("btnPomo25");
+    if (btnPomo25) {
+      btnPomo25.addEventListener("click", () => {
+        clearInterval(pomoTimer); pomoTimer = null; pomoTotal = pomoLeft = 25 * 60;
+        document.getElementById("pomoPhase").textContent = "FOCUS";
+        document.getElementById("btnPomoToggle").textContent = "Start";
+        updatePomo();
+      });
+    }
+    const btnPomo5 = document.getElementById("btnPomo5");
+    if (btnPomo5) {
+      btnPomo5.addEventListener("click", () => {
+        clearInterval(pomoTimer); pomoTimer = null; pomoTotal = pomoLeft = 5 * 60;
+        document.getElementById("pomoPhase").textContent = "BREAK";
+        document.getElementById("btnPomoToggle").textContent = "Start";
+        updatePomo();
+      });
+    }
+    const btnPomoToggle = document.getElementById("btnPomoToggle");
+    if (btnPomoToggle) {
+      btnPomoToggle.addEventListener("click", function () {
+        if (pomoTimer) {
+          clearInterval(pomoTimer); pomoTimer = null; this.textContent = "Start";
+        } else {
+          this.textContent = "Pause";
+          pomoTimer = setInterval(() => {
+            pomoLeft--;
+            updatePomo();
+            if (pomoLeft <= 0) {
+              clearInterval(pomoTimer); pomoTimer = null;
+              this.textContent = "Start";
+              if (document.getElementById("pomoPhase").textContent === "FOCUS") {
+                appState.pomoSessions++;
+                saveState();
+              }
+              showToast("Session Complete! 🎉");
+            }
+          }, 1000);
+        }
+      });
+    }
+    const btnPomoReset = document.getElementById("btnPomoReset");
+    if (btnPomoReset) {
+      btnPomoReset.addEventListener("click", () => {
+        clearInterval(pomoTimer); pomoTimer = null; pomoLeft = pomoTotal;
+        document.getElementById("btnPomoToggle").textContent = "Start";
+        updatePomo();
+      });
+    }
 
     /* INIT */
     window.addEventListener("DOMContentLoaded", () => {
