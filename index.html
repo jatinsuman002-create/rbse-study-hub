@@ -901,6 +901,17 @@
         </label>
       </div>
 
+      <div style="background:var(--notes-soft); border:1.5px solid #c7d2fe; border-radius:14px; padding:12px; margin-bottom:14px;">
+        <div style="font-size:0.82rem; font-weight:800; color:var(--notes); margin-bottom:8px;">🔐 Real Account (Google Login / Logout)</div>
+        <button type="button" class="btn" style="background:#ffffff; color:#1e293b; border:1.5px solid var(--border); width:100%;" id="btnGoogleLogin">
+          <span>G</span> Sign in with Google
+        </button>
+        <button type="button" class="btn hidden" style="background:#ffe4e6; color:#9f1239; width:100%; margin-top:8px;" id="btnGoogleLogout">
+          🚪 Logout
+        </button>
+        <div id="authStatusText" style="font-size:0.78rem; color:var(--text-muted); margin-top:6px; text-align:center;">Not signed in (Guest Mode)</div>
+      </div>
+
       <form id="studentLoginForm" style="display:flex; flex-direction:column; gap:10px; border-top:1px solid var(--border); padding-top:12px;">
         <label style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">Update Profile / Generate New Student ID:</label>
         <input type="text" id="loginName" class="input-ui" placeholder="Your Full Name (e.g. Jatin Suman)" required />
@@ -1750,6 +1761,77 @@
       renderPyqs();
       updatePomoUI();
       renderTasks();
+    });
+  </script>
+
+  <!-- FIREBASE REAL AUTHENTICATION (GOOGLE LOGIN / LOGOUT) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCSCXWUY_ynfyXei7jXr9v-OA7rvrOZ6cQ",
+      authDomain: "rbse-study-hub.firebaseapp.com",
+      projectId: "rbse-study-hub",
+      storageBucket: "rbse-study-hub.firebasestorage.app",
+      messagingSenderId: "219272770656",
+      appId: "1:219272770656:web:83acda81603c54444bbf05",
+      measurementId: "G-9KMNEN0WEE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    const btnLogin = document.getElementById("btnGoogleLogin");
+    const btnLogout = document.getElementById("btnGoogleLogout");
+    const authStatus = document.getElementById("authStatusText");
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const displayName = user.displayName || "Student";
+        const shortId = "RBSE-" + user.uid.slice(0, 6).toUpperCase();
+        appState.student = {
+          name: displayName,
+          email: user.email || "",
+          id: shortId,
+          streak: Math.max(1, appState.student.streak || 1)
+        };
+        saveAppState();
+        btnLogin.classList.add("hidden");
+        btnLogout.classList.remove("hidden");
+        authStatus.textContent = "Signed in as " + (user.email || displayName);
+      } else {
+        btnLogin.classList.remove("hidden");
+        btnLogout.classList.add("hidden");
+        authStatus.textContent = "Not signed in (Guest Mode)";
+      }
+    });
+
+    btnLogin.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+        showToast("Google Login Successful! 🎉");
+        document.getElementById("profileModal").classList.add("hidden");
+      } catch (err) {
+        console.error(err);
+        if (err.code === "auth/configuration-not-found") {
+          showToast("Firebase Console में पहले Authentication → Google को Enable करें!");
+        } else {
+          showToast("Login failed: " + (err.message || "Try again"));
+        }
+      }
+    });
+
+    btnLogout.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        appState.student = { name: "Guest Student", email: "", id: "RBSE-2026-GUEST", streak: 1 };
+        saveAppState();
+        showToast("Logged out successfully!");
+      } catch (err) {
+        showToast("Logout failed.");
+      }
     });
   </script>
 </body>
