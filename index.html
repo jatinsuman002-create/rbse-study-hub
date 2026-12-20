@@ -517,20 +517,59 @@
       });
 
       $("btnGateGoogle").addEventListener("click", () => {
-        const msg = $("authGateMsg");
-        msg.classList.remove("hidden");
-        msg.textContent = "Google Login के लिए Firebase Authorized Domain ज़रूरी है। अभी आप तुरंत Guest से शुरू कर सकते हैं या अपनी GitHub Pages साइट पर Google से लॉगिन करें।";
-        showToast("Guest Mode से तुरंत शुरू करें");
+        if (typeof window.rbseGoogleSignIn === "function") {
+          window.rbseGoogleSignIn();
+        } else {
+          const msg = $("authGateMsg");
+          msg.classList.remove("hidden");
+          msg.textContent = "Google Login लोड हो रहा है... कृपया 2 सेकंड बाद दोबारा क्लिक करें।";
+        }
       });
 
       function doLogout() {
         $("profileModal").classList.add("hidden");
-        $("authGateOverlay").classList.remove("hidden");
-        showToast("Logged out successfully");
+        if (typeof window.rbseGoogleSignOut === "function" && currentUser.mode === "google") {
+          window.rbseGoogleSignOut();
+        } else {
+          $("authGateOverlay").classList.remove("hidden");
+          showToast("Logged out successfully");
+        }
       }
       $("btnHeaderLogout").addEventListener("click", doLogout);
       $("btnModalLogout").addEventListener("click", doLogout);
-      $("btnModalGoogle").addEventListener("click", () => showToast("GitHub Pages पर Google Login सक्रिय है"));
+      $("btnModalGoogle").addEventListener("click", () => {
+        if (typeof window.rbseGoogleSignIn === "function") {
+          window.rbseGoogleSignIn();
+        } else {
+          showToast("Google Login लोड हो रहा है...");
+        }
+      });
+
+      window.applyFirebaseUser = function (user) {
+        if (user) {
+          const shortCode = (user.uid || "USER").replace(/[^a-zA-Z0-9]/g, "").slice(0, 6).toUpperCase();
+          currentUser = {
+            mode: "google",
+            name: user.displayName || "Student",
+            email: user.email || "Google Account",
+            id: "FB-" + shortCode
+          };
+          syncStudentUI();
+          $("authGateOverlay").classList.add("hidden");
+          $("profileModal").classList.add("hidden");
+          showToast("Welcome, " + currentUser.name + "!");
+        } else if (currentUser.mode === "google") {
+          currentUser = {
+            mode: "guest",
+            name: "Guest Student",
+            email: "Guest Mode",
+            id: "RBSE-2026-" + Math.floor(1000 + Math.random() * 9000)
+          };
+          syncStudentUI();
+          $("authGateOverlay").classList.remove("hidden");
+          showToast("Logged out successfully");
+        }
+      };
 
       $("btnOpenProfile").addEventListener("click", () => $("profileModal").classList.remove("hidden"));
       $("btnCloseProfile").addEventListener("click", () => $("profileModal").classList.add("hidden"));
@@ -879,6 +918,58 @@
       renderTest();
       updatePomoUI();
     })();
+  </script>
+
+  <!-- ===================== 7. FIREBASE GOOGLE AUTH MODULE ===================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // यदि आपकी GitHub repo वाली पुरानी index.html में अलग firebaseConfig है, तो यहाँ वही values रखें
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "rbse-study-hub.firebaseapp.com",
+      projectId: "rbse-study-hub",
+      storageBucket: "rbse-study-hub.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const provider = new GoogleAuthProvider();
+
+      onAuthStateChanged(auth, (user) => {
+        if (typeof window.applyFirebaseUser === "function") {
+          window.applyFirebaseUser(user);
+        }
+      });
+
+      window.rbseGoogleSignIn = async () => {
+        const msg = document.getElementById("authGateMsg");
+        try {
+          if (msg) msg.classList.add("hidden");
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          if (msg) {
+            msg.classList.remove("hidden");
+            msg.textContent = "Google Login त्रुटि: " + (err && err.code ? err.code : "Please check Firebase config / Authorized Domain");
+          }
+        }
+      };
+
+      window.rbseGoogleSignOut = async () => {
+        try {
+          await signOut(auth);
+        } catch (err) {
+          const gate = document.getElementById("authGateOverlay");
+          if (gate) gate.classList.remove("hidden");
+        }
+      };
+    } catch (e) {
+      console.warn("Firebase init skipped:", e);
+    }
   </script>
 </body>
 </html>
