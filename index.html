@@ -1453,12 +1453,34 @@
 
     async function handleGoogleSignIn() {
       try {
+        // Guard against unauthorized sandbox/preview origins before opening OAuth popup
+        const host = window.location.hostname || "";
+        const isLikelyAuthorized =
+          host === "localhost" ||
+          host === "127.0.0.1" ||
+          host.endsWith(".github.io") ||
+          host.endsWith(".firebaseapp.com") ||
+          host.endsWith(".web.app");
+
+        if (!isLikelyAuthorized) {
+          if (typeof showToast === "function") {
+            showToast("Preview डोमेन पर Google Login बंद है — अपनी GitHub Pages वेबसाइट पर चेक करें या Guest Mode चुनें।");
+          }
+          return;
+        }
+
         await signInWithPopup(auth, provider);
         if (typeof showToast === "function") showToast("Google Login Successful! 🎉");
         const pm = document.getElementById("profileModal");
         if (pm) pm.classList.add("hidden");
         if (authGate) authGate.classList.add("hidden");
       } catch (err) {
+        if (err && err.code === "auth/unauthorized-domain") {
+          if (typeof showToast === "function") {
+            showToast("यह Preview डोमेन अधिकृत नहीं है — अपनी लाइव GitHub Pages वेबसाइट पर Google Login चेक करें!");
+          }
+          return;
+        }
         console.error(err);
         if (typeof showToast === "function") {
           if (err.code === "auth/configuration-not-found") {
@@ -2945,12 +2967,34 @@
 
     async function handleGoogleSignIn() {
       try {
+        // Guard against unauthorized sandbox/preview origins before opening OAuth popup
+        const host = window.location.hostname || "";
+        const isLikelyAuthorized =
+          host === "localhost" ||
+          host === "127.0.0.1" ||
+          host.endsWith(".github.io") ||
+          host.endsWith(".firebaseapp.com") ||
+          host.endsWith(".web.app");
+
+        if (!isLikelyAuthorized) {
+          if (typeof showToast === "function") {
+            showToast("Preview डोमेन पर Google Login बंद है — अपनी GitHub Pages वेबसाइट पर चेक करें या Guest Mode चुनें।");
+          }
+          return;
+        }
+
         await signInWithPopup(auth, provider);
         if (typeof showToast === "function") showToast("Google Login Successful! 🎉");
         const pm = document.getElementById("profileModal");
         if (pm) pm.classList.add("hidden");
         if (authGate) authGate.classList.add("hidden");
       } catch (err) {
+        if (err && err.code === "auth/unauthorized-domain") {
+          if (typeof showToast === "function") {
+            showToast("यह Preview डोमेन अधिकृत नहीं है — अपनी लाइव GitHub Pages वेबसाइट पर Google Login चेक करें!");
+          }
+          return;
+        }
         console.error(err);
         if (typeof showToast === "function") {
           if (err.code === "auth/configuration-not-found") {
@@ -4437,12 +4481,34 @@
 
     async function handleGoogleSignIn() {
       try {
+        // Guard against unauthorized sandbox/preview origins before opening OAuth popup
+        const host = window.location.hostname || "";
+        const isLikelyAuthorized =
+          host === "localhost" ||
+          host === "127.0.0.1" ||
+          host.endsWith(".github.io") ||
+          host.endsWith(".firebaseapp.com") ||
+          host.endsWith(".web.app");
+
+        if (!isLikelyAuthorized) {
+          if (typeof showToast === "function") {
+            showToast("Preview डोमेन पर Google Login बंद है — अपनी GitHub Pages वेबसाइट पर चेक करें या Guest Mode चुनें।");
+          }
+          return;
+        }
+
         await signInWithPopup(auth, provider);
         if (typeof showToast === "function") showToast("Google Login Successful! 🎉");
         const pm = document.getElementById("profileModal");
         if (pm) pm.classList.add("hidden");
         if (authGate) authGate.classList.add("hidden");
       } catch (err) {
+        if (err && err.code === "auth/unauthorized-domain") {
+          if (typeof showToast === "function") {
+            showToast("यह Preview डोमेन अधिकृत नहीं है — अपनी लाइव GitHub Pages वेबसाइट पर Google Login चेक करें!");
+          }
+          return;
+        }
         console.error(err);
         if (typeof showToast === "function") {
           if (err.code === "auth/configuration-not-found") {
