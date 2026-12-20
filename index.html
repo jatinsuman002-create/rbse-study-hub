@@ -1106,13 +1106,16 @@
       }
 
       filtered.forEach(note => {
+        const chapterLabel = note.chapter || note.subject || "Physics";
+        const noteTitle = note.title || "Untitled Note";
+        const bodyText = note.content || note.body || note.summary || "Notes content unavailable.";
         const card = document.createElement("div");
         card.className = "note-card notebook-paper hand-target";
         card.innerHTML = `
           <div>
-            <span class="note-chip">${note.chapter}</span>
-            <div class="note-title">${note.title}</div>
-            <div class="note-body">${note.content}</div>
+            <span class="note-chip">${chapterLabel}</span>
+            <div class="note-title">${noteTitle}</div>
+            <div class="note-body">${bodyText}</div>
           </div>
           <div class="note-footer">
             <button type="button" class="btn" style="padding:6px 10px; font-size:0.8rem; background:${note.bookmarked ? '#fef3c7' : '#f1f5f9'}; color:${note.bookmarked ? '#b45309' : '#475569'};" data-bm>
@@ -1400,10 +1403,16 @@
     if (studentLoginFormEl) {
       studentLoginFormEl.addEventListener("submit", function (e) {
         e.preventDefault();
-        const name = document.getElementById("loginName").value.trim();
-        const email = document.getElementById("loginEmail").value.trim();
+        if (window.__rbseGoogleUser) {
+          showToast("Google Account connected (" + (window.__rbseGoogleUser.email || "") + ")");
+          const pm = document.getElementById("profileModal");
+          if (pm) pm.classList.add("hidden");
+          return;
+        }
+        const name = (document.getElementById("loginName").value || "").trim() || "Guest Student";
+        const email = (document.getElementById("loginEmail").value || "").trim();
         const rand = Math.floor(1000 + Math.random() * 9000);
-        appState.student = { name, email, id: `RBSE-2026-${rand}`, streak: Math.max(1, appState.student.streak) };
+        appState.student = { name, email, id: `RBSE-2026-${rand}`, streak: Math.max(1, (appState.student && appState.student.streak) || 1) };
         saveAppState();
         showToast(`Welcome ${name}! ID: ${appState.student.id}`);
         const pm = document.getElementById("profileModal");
@@ -1517,6 +1526,7 @@
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        window.__rbseGoogleUser = user;
         guestBypassed = false;
         hideAuthGate();
         if (typeof appState === "object" && appState) {
@@ -1532,6 +1542,7 @@
         if (btnLogin) btnLogin.classList.add("hidden");
         if (btnLogout) btnLogout.classList.remove("hidden");
       } else {
+        window.__rbseGoogleUser = null;
         if (authStatus) authStatus.textContent = "Not signed in (Guest Mode)";
         if (btnLogin) btnLogin.classList.remove("hidden");
         if (btnLogout) btnLogout.classList.add("hidden");
