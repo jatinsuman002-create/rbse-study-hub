@@ -657,7 +657,7 @@
             <h2 class="section-heading" style="color: var(--notes);">📓 नोट्स लाइब्रेरी (Handwritten Notes &amp; PDFs)</h2>
             <p style="font-size:0.86rem; color:var(--text-muted);">स्थायी GitHub PDF किताबें और आपके अपलोड किए गए नोट्स (IndexedDB से हमेशा सुरक्षित)।</p>
           </div>
-          <button type="button" class="btn" style="background:var(--notes); color:#fff;" id="btnOpenAddNote">+ Upload / Add Note</button>
+          <button type="button" class="btn" style="background:var(--notes); color:#fff;" id="btnOpenAddNote">📤 Upload PDF</button>
         </div>
 
         <div style="margin-bottom:10px; font-size:0.9rem; font-weight:800; color:var(--notes);">📚 Official Chapter Notes PDF (Permanent)</div>
@@ -851,14 +851,10 @@
         <h3 style="color:var(--notes);">📓 Upload PDF / Add New Note</h3>
         <button type="button" class="btn" style="padding:5px 10px; background:var(--bg-muted); color:var(--text-main);" data-close="addNoteModal">✕</button>
       </div>
+      <input type="file" id="directPdfInput" accept="application/pdf,.pdf" style="display:none;" />
       <form id="addNoteForm" style="display:flex; flex-direction:column; gap:10px;">
         <input type="text" id="newNoteTitle" class="input-ui" placeholder="Note Title (e.g. Kirchhoff's Laws)" required />
-        <select id="newNoteChapter" class="select-ui">
-          <option value="Electrostatics">Electrostatics</option>
-          <option value="Current Electricity">Current Electricity</option>
-          <option value="Optics">Optics</option>
-          <option value="Modern Physics">Modern Physics</option>
-        </select>
+        
         <textarea id="newNoteContent" class="textarea-ui" rows="4" placeholder="यहाँ अपने नोट्स हिंदी/English में लिखें (या नीचे PDF चुनें)..."></textarea>
         <label style="font-size:0.84rem; font-weight:700; color:var(--notes); cursor:pointer;">
           📎 Attach PDF Note (Saved Permanently in Browser):
@@ -893,14 +889,7 @@
         <div id="myUploadedList" style="display:flex; flex-direction:column; gap:6px; max-height:160px; overflow-y:auto;"></div>
       </div>
 
-      <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-        <button type="button" class="btn" style="background:#dcfce7; color:#166534; flex:1;" id="btnExportBackup">⬇ Export Backup</button>
-        <label class="btn" style="background:#fef3c7; color:#92400e; flex:1; cursor:pointer;">
-          ⬆ Import Backup
-          <input type="file" id="importBackupInput" accept="application/json" style="display:none;" />
-        </label>
-      </div>
-
+      
       <div style="background:var(--notes-soft); border:1.5px solid #c7d2fe; border-radius:14px; padding:12px; margin-bottom:14px;">
         <div style="font-size:0.82rem; font-weight:800; color:var(--notes); margin-bottom:8px;">🔐 Real Account (Google Login / Logout)</div>
         <button type="button" class="btn" style="background:#ffffff; color:#1e293b; border:1.5px solid var(--border); width:100%;" id="btnGoogleLogin">
@@ -1353,7 +1342,19 @@
       renderNotes();
     });
 
-    document.getElementById("btnOpenAddNote").addEventListener("click", () => document.getElementById("addNoteModal").classList.remove("hidden"));
+  
+    document.getElementById("btnOpenAddNote").addEventListener("click", () => {
+  const inp = document.getElementById("directPdfInput");
+  if (inp) { inp.value = ""; inp.click(); }
+});
+document.getElementById("directPdfInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  document.getElementById("newNoteTitle").value = file.name.replace(/\.pdf$/i, "");
+  document.getElementById("addNoteModal").classList.remove("hidden");
+  setTimeout(() => document.getElementById("newNoteTitle").focus(), 50);
+});
+    
     document.getElementById("addNoteForm").addEventListener("submit", async function (e) {
       e.preventDefault();
       const fileInp = document.getElementById("newNotePdf");
