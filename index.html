@@ -925,6 +925,151 @@
 
   <!-- TOAST -->
   <div id="toast" class="toast hidden">Saved!</div>
+  <!-- ==================== SUNDAY LIVE TEST (START) ==================== -->
+<section id="sunday-live-test-app" class="max-w-4xl mx-auto my-8 px-4">
+  <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
+
+    <!-- Header Banner -->
+    <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold mb-2">
+          <span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
+          Physics Suman Studio • Sunday Live Test
+        </div>
+        <h2 id="slt-header-title" class="text-xl sm:text-2xl font-extrabold">रविवार लाइव फिज़िक्स टेस्ट</h2>
+        <p class="text-indigo-100 text-xs sm:text-sm mt-1">All-Rajasthan Rank • तुरंत कॉपी चेक • लाइव लीडरबोर्ड</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="sltSwitchTab('lobby')" class="px-3.5 py-2 rounded-xl bg-white text-indigo-700 font-bold text-xs sm:text-sm shadow hover:bg-indigo-50 transition">📝 लाइव टेस्ट</button>
+        <button type="button" onclick="sltSwitchTab('leaderboard')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition">🏆 लीडरबोर्ड</button>
+        <button type="button" id="slt-btn-tab-admin" onclick="sltSwitchTab('admin')" class="hidden px-3.5 py-2 rounded-xl bg-slate-900/50 hover:bg-slate-900/70 text-white font-semibold text-xs sm:text-sm transition">⚙️ Admin</button>
+        <button type="button" id="slt-btn-google-login" onclick="sltGoogleAuth()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow transition">🔐 Login</button>
+      </div>
+    </div>
+
+    <!-- Status Message Box -->
+    <div id="slt-msg" class="hidden mx-6 mt-4 px-4 py-2.5 rounded-xl text-sm font-semibold"></div>
+
+    <!-- VIEW 1: LOBBY -->
+    <div id="slt-view-lobby" class="p-6 space-y-5">
+      <div class="grid sm:grid-cols-3 gap-3 text-center">
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <div class="text-xs text-slate-500 dark:text-slate-400">कुल प्रश्न</div>
+          <div id="slt-lobby-qcount" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <div class="text-xs text-slate-500 dark:text-slate-400">समय सीमा</div>
+          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">15 मिनट</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <div class="text-xs text-slate-500 dark:text-slate-400">निगेटिव मार्किंग</div>
+          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">कोई नहीं</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="slt-student-name" type="text" placeholder="अपना पूरा नाम लिखें (जैसे: राहुल शर्मा)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <input id="slt-student-city" type="text" placeholder="शहर/ज़िला (जैसे: कोटा)" class="sm:w-48 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      <button type="button" onclick="sltStartTest()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-base shadow-lg transition">
+        🚀 लाइव टेस्ट शुरू करें
+      </button>
+    </div>
+
+    <!-- VIEW 2: TEST SCREEN -->
+    <div id="slt-view-test" class="hidden p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <span id="slt-q-progress" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">प्रश्न 1 / 1</span>
+        <span id="slt-timer" class="px-3 py-1 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 font-bold text-sm">⏱️ 15:00</span>
+      </div>
+
+      <div id="slt-q-text" class="text-base sm:text-lg font-bold leading-relaxed"></div>
+      <div id="slt-q-options" class="space-y-2.5"></div>
+
+      <div class="flex items-center justify-between pt-3">
+        <button type="button" onclick="sltPrevQ()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold">← पिछला</button>
+        <div class="flex gap-2">
+          <button type="button" id="slt-btn-next" onclick="sltNextQ()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">अगला →</button>
+          <button type="button" onclick="sltSubmitTest()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">Submit टेस्ट</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: RESULT -->
+    <div id="slt-view-result" class="hidden p-6 text-center space-y-4">
+      <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">🎉 टेस्ट सफलतापूर्वक जमा हुआ!</div>
+      <h3 id="slt-res-name" class="text-2xl font-extrabold"></h3>
+      <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <div id="slt-res-score" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0/0</div>
+          <div class="text-xs text-slate-500 mt-0.5">स्कोर</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <div id="slt-res-acc" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+          <div class="text-xs text-slate-500 mt-0.5">सटीकता</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <div id="slt-res-time" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">0:00</div>
+          <div class="text-xs text-slate-500 mt-0.5">समय</div>
+        </div>
+      </div>
+      <button type="button" onclick="sltSwitchTab('leaderboard')" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">🏆 लाइव लीडरबोर्ड देखें</button>
+    </div>
+
+    <!-- VIEW 4: LEADERBOARD -->
+    <div id="slt-view-leaderboard" class="hidden p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">🏆 लाइव लीडरबोर्ड (Top 20)</h3>
+        <button type="button" onclick="sltLoadLeaderboard()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">🔄 Refresh</button>
+      </div>
+      <div id="slt-leaderboard-list" class="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="p-4 text-center text-sm text-slate-500">लोड हो रहा है...</div>
+      </div>
+    </div>
+
+    <!-- VIEW 5: ADMIN PANEL (Only visible to jatin123suman@gmail.com) -->
+    <div id="slt-view-admin" class="hidden p-6 space-y-4">
+      <div id="slt-admin-panel" class="hidden space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+          <h3 class="text-lg font-extrabold">⚙️ Admin: नया Sunday Test Publish करें</h3>
+          <button type="button" onclick="sltGoogleAuth()" class="text-xs text-red-600 font-bold hover:underline">Logout</button>
+        </div>
+
+        <input id="slt-adm-title" type="text" placeholder="टेस्ट का नाम (जैसे: रविवार महा-टेस्ट #05)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 space-y-3">
+          <div class="text-xs font-bold uppercase text-slate-500">नया सवाल जोड़ें</div>
+          <input id="slt-adm-q" type="text" placeholder="प्रश्न लिखें..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input id="slt-adm-o0" type="text" placeholder="ऑप्शन A" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+            <input id="slt-adm-o1" type="text" placeholder="ऑप्शन B" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+            <input id="slt-adm-o2" type="text" placeholder="ऑप्शन C" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+            <input id="slt-adm-o3" type="text" placeholder="ऑप्शन D" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="text-xs font-semibold">सही उत्तर:</label>
+            <select id="slt-adm-ans" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm">
+              <option value="0">ऑप्शन A</option>
+              <option value="1">ऑप्शन B</option>
+              <option value="2">ऑप्शन C</option>
+              <option value="3">ऑप्शन D</option>
+            </select>
+            <button type="button" onclick="sltAdminAddQuestion()" class="ml-auto px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">+ सवाल जोड़ें</button>
+          </div>
+        </div>
+
+        <div id="slt-adm-draft-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+
+        <button type="button" onclick="sltAdminPublish()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow">
+          🚀 लाइव टेस्ट Publish करें (Firebase पर सेव होगा)
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
   <script>
     /* =====================================================
@@ -1845,153 +1990,7 @@
         showToast("Logout failed.");
       }
     });
-  </script>
-<!-- ==================== SUNDAY LIVE TEST (START) ==================== -->
-<section id="sunday-live-test-app" class="max-w-4xl mx-auto my-8 px-4">
-  <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
 
-    <!-- Header Banner -->
-    <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold mb-2">
-          <span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
-          Physics Suman Studio • Sunday Live Test
-        </div>
-        <h2 id="slt-header-title" class="text-xl sm:text-2xl font-extrabold">रविवार लाइव फिज़िक्स टेस्ट</h2>
-        <p class="text-indigo-100 text-xs sm:text-sm mt-1">All-Rajasthan Rank • तुरंत कॉपी चेक • लाइव लीडरबोर्ड</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="sltSwitchTab('lobby')" class="px-3.5 py-2 rounded-xl bg-white text-indigo-700 font-bold text-xs sm:text-sm shadow hover:bg-indigo-50 transition">📝 लाइव टेस्ट</button>
-        <button type="button" onclick="sltSwitchTab('leaderboard')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition">🏆 लीडरबोर्ड</button>
-        <button type="button" id="slt-btn-tab-admin" onclick="sltSwitchTab('admin')" class="hidden px-3.5 py-2 rounded-xl bg-slate-900/50 hover:bg-slate-900/70 text-white font-semibold text-xs sm:text-sm transition">⚙️ Admin</button>
-        <button type="button" id="slt-btn-google-login" onclick="sltGoogleAuth()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow transition">🔐 Login</button>
-      </div>
-    </div>
-
-    <!-- Status Message Box -->
-    <div id="slt-msg" class="hidden mx-6 mt-4 px-4 py-2.5 rounded-xl text-sm font-semibold"></div>
-
-    <!-- VIEW 1: LOBBY -->
-    <div id="slt-view-lobby" class="p-6 space-y-5">
-      <div class="grid sm:grid-cols-3 gap-3 text-center">
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
-          <div class="text-xs text-slate-500 dark:text-slate-400">कुल प्रश्न</div>
-          <div id="slt-lobby-qcount" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">0</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
-          <div class="text-xs text-slate-500 dark:text-slate-400">समय सीमा</div>
-          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">15 मिनट</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
-          <div class="text-xs text-slate-500 dark:text-slate-400">निगेटिव मार्किंग</div>
-          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">कोई नहीं</div>
-        </div>
-      </div>
-
-      <div class="flex flex-col sm:flex-row gap-3">
-        <input id="slt-student-name" type="text" placeholder="अपना पूरा नाम लिखें (जैसे: राहुल शर्मा)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        <input id="slt-student-city" type="text" placeholder="शहर/ज़िला (जैसे: कोटा)" class="sm:w-48 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-      </div>
-
-      <button type="button" onclick="sltStartTest()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-base shadow-lg transition">
-        🚀 लाइव टेस्ट शुरू करें
-      </button>
-    </div>
-
-    <!-- VIEW 2: TEST SCREEN -->
-    <div id="slt-view-test" class="hidden p-6 space-y-5">
-      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-        <span id="slt-q-progress" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">प्रश्न 1 / 1</span>
-        <span id="slt-timer" class="px-3 py-1 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 font-bold text-sm">⏱️ 15:00</span>
-      </div>
-
-      <div id="slt-q-text" class="text-base sm:text-lg font-bold leading-relaxed"></div>
-      <div id="slt-q-options" class="space-y-2.5"></div>
-
-      <div class="flex items-center justify-between pt-3">
-        <button type="button" onclick="sltPrevQ()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold">← पिछला</button>
-        <div class="flex gap-2">
-          <button type="button" id="slt-btn-next" onclick="sltNextQ()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">अगला →</button>
-          <button type="button" onclick="sltSubmitTest()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">Submit टेस्ट</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- VIEW 3: RESULT -->
-    <div id="slt-view-result" class="hidden p-6 text-center space-y-4">
-      <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">🎉 टेस्ट सफलतापूर्वक जमा हुआ!</div>
-      <h3 id="slt-res-name" class="text-2xl font-extrabold"></h3>
-      <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
-          <div id="slt-res-score" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0/0</div>
-          <div class="text-xs text-slate-500 mt-0.5">स्कोर</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
-          <div id="slt-res-acc" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
-          <div class="text-xs text-slate-500 mt-0.5">सटीकता</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
-          <div id="slt-res-time" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">0:00</div>
-          <div class="text-xs text-slate-500 mt-0.5">समय</div>
-        </div>
-      </div>
-      <button type="button" onclick="sltSwitchTab('leaderboard')" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">🏆 लाइव लीडरबोर्ड देखें</button>
-    </div>
-
-    <!-- VIEW 4: LEADERBOARD -->
-    <div id="slt-view-leaderboard" class="hidden p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold">🏆 लाइव लीडरबोर्ड (Top 20)</h3>
-        <button type="button" onclick="sltLoadLeaderboard()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">🔄 Refresh</button>
-      </div>
-      <div id="slt-leaderboard-list" class="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-        <div class="p-4 text-center text-sm text-slate-500">लोड हो रहा है...</div>
-      </div>
-    </div>
-
-    <!-- VIEW 5: ADMIN PANEL (Only visible to jatin123suman@gmail.com) -->
-    <div id="slt-view-admin" class="hidden p-6 space-y-4">
-      <div id="slt-admin-panel" class="hidden space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-          <h3 class="text-lg font-extrabold">⚙️ Admin: नया Sunday Test Publish करें</h3>
-          <button type="button" onclick="sltGoogleAuth()" class="text-xs text-red-600 font-bold hover:underline">Logout</button>
-        </div>
-
-        <input id="slt-adm-title" type="text" placeholder="टेस्ट का नाम (जैसे: रविवार महा-टेस्ट #05)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 space-y-3">
-          <div class="text-xs font-bold uppercase text-slate-500">नया सवाल जोड़ें</div>
-          <input id="slt-adm-q" type="text" placeholder="प्रश्न लिखें..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-          <div class="grid sm:grid-cols-2 gap-2">
-            <input id="slt-adm-o0" type="text" placeholder="ऑप्शन A" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-            <input id="slt-adm-o1" type="text" placeholder="ऑप्शन B" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-            <input id="slt-adm-o2" type="text" placeholder="ऑप्शन C" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-            <input id="slt-adm-o3" type="text" placeholder="ऑप्शन D" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <label class="text-xs font-semibold">सही उत्तर:</label>
-            <select id="slt-adm-ans" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm">
-              <option value="0">ऑप्शन A</option>
-              <option value="1">ऑप्शन B</option>
-              <option value="2">ऑप्शन C</option>
-              <option value="3">ऑप्शन D</option>
-            </select>
-            <button type="button" onclick="sltAdminAddQuestion()" class="ml-auto px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">+ सवाल जोड़ें</button>
-          </div>
-        </div>
-
-        <div id="slt-adm-draft-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
-
-        <button type="button" onclick="sltAdminPublish()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow">
-          🚀 लाइव टेस्ट Publish करें (Firebase पर सेव होगा)
-        </button>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<script>
 (function () {
   const ADMIN_EMAILS = ["jatin123suman@gmail.com"];
   let currentUser = null;
