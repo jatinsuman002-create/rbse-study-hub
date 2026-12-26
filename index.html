@@ -893,7 +893,13 @@
         <div id="myUploadedList" style="display:flex; flex-direction:column; gap:6px; max-height:160px; overflow-y:auto;"></div>
       </div>
 
-      
+      <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+        <button type="button" class="btn" style="background:#dcfce7; color:#166534; flex:1;" id="btnExportBackup">⬇ Export Backup</button>
+        <label class="btn" style="background:#fef3c7; color:#92400e; flex:1; cursor:pointer;">
+          ⬆ Import Backup
+          <input type="file" id="importBackupInput" accept="application/json" style="display:none;" />
+        </label>
+      </div>
 
       <div style="background:var(--notes-soft); border:1.5px solid #c7d2fe; border-radius:14px; padding:12px; margin-bottom:14px;">
         <div style="font-size:0.82rem; font-weight:800; color:var(--notes); margin-bottom:8px;">🔐 Real Account (Google Login / Logout)</div>
