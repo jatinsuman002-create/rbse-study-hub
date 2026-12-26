@@ -1846,5 +1846,487 @@
       }
     });
   </script>
+  <!-- ==================== SUNDAY LIVE TEST (START) ==================== -->
+<section id="sunday-live-test-app" class="max-w-4xl mx-auto my-8 px-4">
+  <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
+
+    <!-- Header Banner -->
+    <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold mb-2">
+          <span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
+          Physics Suman Studio • Sunday Live Test
+        </div>
+        <h2 id="slt-header-title" class="text-xl sm:text-2xl font-extrabold">रविवार लाइव फिज़िक्स टेस्ट</h2>
+        <p class="text-indigo-100 text-xs sm:text-sm mt-1">All-Rajasthan Rank • तुरंत कॉपी चेक • लाइव लीडरबोर्ड</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="sltSwitchTab('lobby')" class="px-3.5 py-2 rounded-xl bg-white text-indigo-700 font-bold text-xs sm:text-sm shadow hover:bg-indigo-50 transition">📝 लाइव टेस्ट</button>
+        <button type="button" onclick="sltSwitchTab('leaderboard')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition">🏆 लीडरबोर्ड</button>
+        <button type="button" id="slt-btn-tab-admin" onclick="sltSwitchTab('admin')" class="hidden px-3.5 py-2 rounded-xl bg-slate-900/50 hover:bg-slate-900/70 text-white font-semibold text-xs sm:text-sm transition">⚙️ Admin</button>
+        <button type="button" id="slt-btn-google-login" onclick="sltGoogleAuth()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow transition">🔐 Login</button>
+      </div>
+    </div>
+
+    <!-- Status Message Box -->
+    <div id="slt-msg" class="hidden mx-6 mt-4 px-4 py-2.5 rounded-xl text-sm font-semibold"></div>
+
+    <!-- VIEW 1: LOBBY -->
+    <div id="slt-view-lobby" class="p-6 space-y-5">
+      <div class="grid sm:grid-cols-3 gap-3 text-center">
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <div class="text-xs text-slate-500 dark:text-slate-400">कुल प्रश्न</div>
+          <div id="slt-lobby-qcount" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <div class="text-xs text-slate-500 dark:text-slate-400">समय सीमा</div>
+          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">15 मिनट</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <div class="text-xs text-slate-500 dark:text-slate-400">निगेटिव मार्किंग</div>
+          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">कोई नहीं</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="slt-student-name" type="text" placeholder="अपना पूरा नाम लिखें (जैसे: राहुल शर्मा)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <input id="slt-student-city" type="text" placeholder="शहर/ज़िला (जैसे: कोटा)" class="sm:w-48 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+
+      <button type="button" onclick="sltStartTest()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-base shadow-lg transition">
+        🚀 लाइव टेस्ट शुरू करें
+      </button>
+    </div>
+
+    <!-- VIEW 2: TEST SCREEN -->
+    <div id="slt-view-test" class="hidden p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <span id="slt-q-progress" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">प्रश्न 1 / 1</span>
+        <span id="slt-timer" class="px-3 py-1 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 font-bold text-sm">⏱️ 15:00</span>
+      </div>
+
+      <div id="slt-q-text" class="text-base sm:text-lg font-bold leading-relaxed"></div>
+      <div id="slt-q-options" class="space-y-2.5"></div>
+
+      <div class="flex items-center justify-between pt-3">
+        <button type="button" onclick="sltPrevQ()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold">← पिछला</button>
+        <div class="flex gap-2">
+          <button type="button" id="slt-btn-next" onclick="sltNextQ()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">अगला →</button>
+          <button type="button" onclick="sltSubmitTest()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">Submit टेस्ट</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: RESULT -->
+    <div id="slt-view-result" class="hidden p-6 text-center space-y-4">
+      <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">🎉 टेस्ट सफलतापूर्वक जमा हुआ!</div>
+      <h3 id="slt-res-name" class="text-2xl font-extrabold"></h3>
+      <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <div id="slt-res-score" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0/0</div>
+          <div class="text-xs text-slate-500 mt-0.5">स्कोर</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <div id="slt-res-acc" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+          <div class="text-xs text-slate-500 mt-0.5">सटीकता</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <div id="slt-res-time" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">0:00</div>
+          <div class="text-xs text-slate-500 mt-0.5">समय</div>
+        </div>
+      </div>
+      <button type="button" onclick="sltSwitchTab('leaderboard')" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">🏆 लाइव लीडरबोर्ड देखें</button>
+    </div>
+
+    <!-- VIEW 4: LEADERBOARD -->
+    <div id="slt-view-leaderboard" class="hidden p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">🏆 लाइव लीडरबोर्ड (Top 20)</h3>
+        <button type="button" onclick="sltLoadLeaderboard()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">🔄 Refresh</button>
+      </div>
+      <div id="slt-leaderboard-list" class="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+        <div class="p-4 text-center text-sm text-slate-500">लोड हो रहा है...</div>
+      </div>
+    </div>
+
+    <!-- VIEW 5: ADMIN PANEL (Only visible to jatin123suman@gmail.com) -->
+    <div id="slt-view-admin" class="hidden p-6 space-y-4">
+      <div id="slt-admin-panel" class="hidden space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+          <h3 class="text-lg font-extrabold">⚙️ Admin: नया Sunday Test Publish करें</h3>
+          <button type="button" onclick="sltGoogleAuth()" class="text-xs text-red-600 font-bold hover:underline">Logout</button>
+        </div>
+
+        <input id="slt-adm-title" type="text" placeholder="टेस्ट का नाम (जैसे: रविवार महा-टेस्ट #05)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+
+        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 space-y-3">
+          <div class="text-xs font-bold uppercase text-slate-500">नया सवाल जोड़ें</div>
+          <input id="slt-adm-q" type="text" placeholder="प्रश्न लिखें..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input id="slt-adm-o0" type="text" placeholder="ऑप्शन A" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+            <input id="slt-adm-o1" type="text" placeholder="ऑप्शन B" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+            <input id="slt-adm-o2" type="text" placeholder="ऑप्शन C" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+            <input id="slt-adm-o3" type="text" placeholder="ऑप्शन D" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="text-xs font-semibold">सही उत्तर:</label>
+            <select id="slt-adm-ans" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm">
+              <option value="0">ऑप्शन A</option>
+              <option value="1">ऑप्शन B</option>
+              <option value="2">ऑप्शन C</option>
+              <option value="3">ऑप्शन D</option>
+            </select>
+            <button type="button" onclick="sltAdminAddQuestion()" class="ml-auto px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">+ सवाल जोड़ें</button>
+          </div>
+        </div>
+
+        <div id="slt-adm-draft-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+
+        <button type="button" onclick="sltAdminPublish()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow">
+          🚀 लाइव टेस्ट Publish करें (Firebase पर सेव होगा)
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  const ADMIN_EMAILS = ["jatin123suman@gmail.com"];
+  let currentUser = null;
+  let activeTest = {
+    title: "रविवार लाइव फिज़िक्स टेस्ट #01",
+    questions: [
+      {
+        q: "निर्वात की विद्युतशीलता (ε₀) का SI मात्रक क्या होता है?",
+        opts: ["N·m²/C²", "C²/(N·m²)", "N/C", "V/m"],
+        ans: 1
+      },
+      {
+        q: "विद्युत धारा (I) का SI मात्रक क्या है?",
+        opts: ["वोल्ट (V)", "ओम (Ω)", "एम्पियर (A)", "कूलॉम (C)"],
+        ans: 2
+      }
+    ]
+  };
+
+  let draftQuestions = [];
+  let userAnswers = {};
+  let currentIdx = 0;
+  let timerInt = null;
+  let secondsLeft = 15 * 60;
+  let startedAt = 0;
+
+  function showMsg(text, type) {
+    const el = document.getElementById("slt-msg");
+    if (!el) return;
+    el.textContent = text;
+    el.className = "mx-6 mt-4 px-4 py-2.5 rounded-xl text-sm font-semibold " + (
+      type === "error" ? "bg-red-500/15 text-red-600 dark:text-red-400" :
+      type === "success" ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" :
+      "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"
+    );
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.add("hidden"), 4500);
+  }
+
+  function isAdminUser(user) {
+    return !!(user && user.email && ADMIN_EMAILS.map(e => e.toLowerCase()).includes(user.email.toLowerCase()));
+  }
+
+  function updateAuthUI(user) {
+    currentUser = user || null;
+    const admin = isAdminUser(currentUser);
+    const adminBtn = document.getElementById("slt-btn-tab-admin");
+    const adminPanel = document.getElementById("slt-admin-panel");
+    const loginBtn = document.getElementById("slt-btn-google-login");
+
+    if (adminBtn) adminBtn.classList.toggle("hidden", !admin);
+    if (adminPanel) adminPanel.classList.toggle("hidden", !admin);
+    if (loginBtn) {
+      loginBtn.textContent = (currentUser && currentUser.email) ? "🚪 Logout" : "🔐 Login";
+      loginBtn.title = (currentUser && currentUser.email) ? currentUser.email : "Google Login";
+    }
+    if (admin) {
+      draftQuestions = [...activeTest.questions];
+      const titleInput = document.getElementById("slt-adm-title");
+      if (titleInput) titleInput.value = activeTest.title;
+      renderDraftList();
+    }
+  }
+
+  window.sltGoogleAuth = async function () {
+    const fb = window.pssFirebase;
+    if (!fb || !fb.auth) {
+      showMsg("Firebase अभी लोड नहीं हुआ है। कृपया पेज रिफ्रेश करें।", "error");
+      return;
+    }
+    try {
+      if (fb.auth.currentUser && fb.auth.currentUser.email) {
+        await fb.signOut(fb.auth);
+        window.sltSwitchTab("lobby");
+        showMsg("सफलतापूर्वक Logout हो गए।", "info");
+      } else {
+        const res = await fb.signInWithPopup(fb.auth, fb.provider);
+        showMsg(isAdminUser(res.user) ? "स्वागत है Admin! अब ऊपर ⚙️ Admin बटन दिखेगा।" : "लॉग-इन सफल रहा!", "success");
+      }
+    } catch (e) {
+      console.error(e);
+      showMsg("लॉग-इन पूरा नहीं हो सका।", "error");
+    }
+  };
+
+  window.sltSwitchTab = function (tab) {
+    if (tab === "admin" && !isAdminUser(currentUser)) {
+      showMsg("यह सेक्शन सिर्फ़ Admin के लिए है।", "error");
+      return;
+    }
+    ["lobby", "test", "result", "leaderboard", "admin"].forEach(v => {
+      const el = document.getElementById("slt-view-" + v);
+      if (el) el.classList.toggle("hidden", v !== tab);
+    });
+    if (tab === "leaderboard") window.sltLoadLeaderboard();
+  };
+
+  function updateLobbyUI() {
+    const t = document.getElementById("slt-header-title");
+    const c = document.getElementById("slt-lobby-qcount");
+    if (t) t.textContent = activeTest.title;
+    if (c) c.textContent = activeTest.questions.length;
+  }
+
+  async function loadActiveTest() {
+    const fb = window.pssFirebase;
+    if (!fb || !fb.db) { updateLobbyUI(); return; }
+    try {
+      const snap = await fb.getDoc(fb.doc(fb.db, "sunday_tests", "current"));
+      if (snap.exists()) {
+        const data = snap.data();
+        if (Array.isArray(data.questions) && data.questions.length > 0) {
+          activeTest = { title: data.title || activeTest.title, questions: data.questions };
+        }
+      }
+    } catch (e) {
+      console.warn("Test load fallback:", e);
+    }
+    updateLobbyUI();
+  }
+
+  window.sltStartTest = function () {
+    const name = document.getElementById("slt-student-name").value.trim();
+    if (!name) {
+      showMsg("कृपया पहले अपना नाम लिखें।", "error");
+      return;
+    }
+    if (!activeTest.questions.length) {
+      showMsg("अभी कोई सवाल उपलब्ध नहीं है।", "error");
+      return;
+    }
+    userAnswers = {};
+    currentIdx = 0;
+    secondsLeft = 15 * 60;
+    startedAt = Date.now();
+    window.sltSwitchTab("test");
+    renderQuestion();
+    clearInterval(timerInt);
+    timerInt = setInterval(() => {
+      secondsLeft--;
+      const m = String(Math.floor(Math.max(0, secondsLeft) / 60)).padStart(2, "0");
+      const s = String(Math.max(0, secondsLeft) % 60).padStart(2, "0");
+      const tEl = document.getElementById("slt-timer");
+      if (tEl) tEl.textContent = `⏱️ ${m}:${s}`;
+      if (secondsLeft <= 0) {
+        clearInterval(timerInt);
+        window.sltSubmitTest();
+      }
+    }, 1000);
+  };
+
+  function renderQuestion() {
+    const item = activeTest.questions[currentIdx];
+    document.getElementById("slt-q-progress").textContent = `प्रश्न ${currentIdx + 1} / ${activeTest.questions.length}`;
+    document.getElementById("slt-q-text").textContent = `${currentIdx + 1}. ${item.q}`;
+    const box = document.getElementById("slt-q-options");
+    box.innerHTML = item.opts.map((opt, i) => {
+      const active = userAnswers[currentIdx] === i;
+      return `<button type="button" onclick="sltSelectAns(${i})" class="w-full text-left px-4 py-3 rounded-xl border transition text-sm font-medium ${
+        active
+          ? "border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold"
+          : "border-slate-300 dark:border-slate-700 hover:border-indigo-400"
+      }">${String.fromCharCode(65 + i)}. ${opt}</button>`;
+    }).join("");
+  }
+
+  window.sltSelectAns = function (i) {
+    userAnswers[currentIdx] = i;
+    renderQuestion();
+  };
+  window.sltPrevQ = function () {
+    if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+  };
+  window.sltNextQ = function () {
+    if (currentIdx < activeTest.questions.length - 1) { currentIdx++; renderQuestion(); }
+  };
+
+  window.sltSubmitTest = async function () {
+    clearInterval(timerInt);
+    const total = activeTest.questions.length;
+    let score = 0;
+    activeTest.questions.forEach((q, idx) => {
+      if (userAnswers[idx] === q.ans) score++;
+    });
+    const timeSec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+    const acc = Math.round((score / total) * 100);
+    const name = document.getElementById("slt-student-name").value.trim() || "छात्र";
+    const city = document.getElementById("slt-student-city").value.trim() || "राजस्थान";
+
+    document.getElementById("slt-res-name").textContent = `${name} (${city})`;
+    document.getElementById("slt-res-score").textContent = `${score}/${total}`;
+    document.getElementById("slt-res-acc").textContent = `${acc}%`;
+    document.getElementById("slt-res-time").textContent = `${Math.floor(timeSec / 60)}:${String(timeSec % 60).padStart(2, "0")}`;
+    window.sltSwitchTab("result");
+
+    const fb = window.pssFirebase;
+    if (fb && fb.db && fb.auth) {
+      try {
+        if (!fb.auth.currentUser && fb.signInAnonymously) {
+          await fb.signInAnonymously(fb.auth);
+        }
+        await fb.addDoc(fb.collection(fb.db, "sunday_results"), {
+          name, city, score, total, timeSec,
+          testTitle: activeTest.title,
+          createdAt: fb.serverTimestamp ? fb.serverTimestamp() : Date.now()
+        });
+        showMsg("आपका रिज़ल्ट लीडरबोर्ड में सेव हो गया!", "success");
+      } catch (e) {
+        console.warn("Result save error:", e);
+      }
+    }
+  };
+
+  window.sltLoadLeaderboard = async function () {
+    const list = document.getElementById("slt-leaderboard-list");
+    if (!list) return;
+    list.innerHTML = `<div class="p-4 text-center text-sm text-slate-500">लोड हो रहा है...</div>`;
+    const fb = window.pssFirebase;
+    if (!fb || !fb.db) {
+      list.innerHTML = `<div class="p-4 text-center text-sm text-slate-500">Firebase कनेक्ट नहीं है।</div>`;
+      return;
+    }
+    try {
+      const snap = await fb.getDocs(fb.collection(fb.db, "sunday_results"));
+      const rows = [];
+      snap.forEach(d => rows.push(d.data()));
+      rows.sort((a, b) => (b.score - a.score) || ((a.timeSec || 9999) - (b.timeSec || 9999)));
+      const top = rows.slice(0, 20);
+      if (!top.length) {
+        list.innerHTML = `<div class="p-4 text-center text-sm text-slate-500">अभी कोई रिज़ल्ट नहीं आया है।</div>`;
+        return;
+      }
+      list.innerHTML = top.map((r, i) => `
+        <div class="flex items-center justify-between px-4 py-3 text-sm">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold ${
+              i === 0 ? "bg-amber-400 text-slate-950" :
+              i === 1 ? "bg-slate-300 text-slate-950" :
+              i === 2 ? "bg-amber-700 text-white" : "bg-slate-200 dark:bg-slate-800"
+            }">${i + 1}</span>
+            <div>
+              <div class="font-bold">${r.name || "छात्र"}</div>
+              <div class="text-xs text-slate-500">${r.city || "राजस्थान"} • ${Math.floor((r.timeSec || 0)/60)}:${String((r.timeSec || 0)%60).padStart(2,"0")}</div>
+            </div>
+          </div>
+          <div class="font-extrabold text-indigo-600 dark:text-indigo-400">${r.score}/${r.total}</div>
+        </div>
+      `).join("");
+    } catch (e) {
+      console.error(e);
+      list.innerHTML = `<div class="p-4 text-center text-sm text-red-500">लीडरबोर्ड लोड नहीं हो सका।</div>`;
+    }
+  };
+
+  function renderDraftList() {
+    const box = document.getElementById("slt-adm-draft-list");
+    if (!box) return;
+    box.innerHTML = draftQuestions.map((q, i) => `
+      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">
+        <span class="truncate"><strong>${i + 1}.</strong> ${q.q} (उत्तर: ${String.fromCharCode(65 + q.ans)})</span>
+        <button type="button" onclick="sltAdminRemoveQ(${i})" class="text-red-500 font-bold">हटाएँ</button>
+      </div>
+    `).join("");
+  }
+
+  window.sltAdminRemoveQ = function (i) {
+    if (!isAdminUser(currentUser)) return;
+    draftQuestions.splice(i, 1);
+    renderDraftList();
+  };
+
+  window.sltAdminAddQuestion = function () {
+    if (!isAdminUser(currentUser)) return;
+    const q = document.getElementById("slt-adm-q").value.trim();
+    const opts = [
+      document.getElementById("slt-adm-o0").value.trim(),
+      document.getElementById("slt-adm-o1").value.trim(),
+      document.getElementById("slt-adm-o2").value.trim(),
+      document.getElementById("slt-adm-o3").value.trim()
+    ];
+    const ans = Number(document.getElementById("slt-adm-ans").value);
+    if (!q || opts.some(o => !o)) {
+      showMsg("प्रश्न और चारों ऑप्शन भरना ज़रूरी है।", "error");
+      return;
+    }
+    draftQuestions.push({ q, opts, ans });
+    ["slt-adm-q", "slt-adm-o0", "slt-adm-o1", "slt-adm-o2", "slt-adm-o3"].forEach(id => {
+      document.getElementById(id).value = "";
+    });
+    renderDraftList();
+    showMsg("सवाल लिस्ट में जुड़ गया! अब Publish दबाएँ।", "success");
+  };
+
+  window.sltAdminPublish = async function () {
+    if (!isAdminUser(currentUser)) {
+      showMsg("सिर्फ़ Admin ही नया टेस्ट Publish कर सकता है।", "error");
+      return;
+    }
+    const title = document.getElementById("slt-adm-title").value.trim() || "रविवार लाइव फिज़िक्स टेस्ट";
+    if (!draftQuestions.length) {
+      showMsg("कम से कम 1 सवाल जोड़ें।", "error");
+      return;
+    }
+    const fb = window.pssFirebase;
+    if (!fb || !fb.db) {
+      showMsg("Firebase कनेक्ट नहीं है।", "error");
+      return;
+    }
+    try {
+      await fb.setDoc(fb.doc(fb.db, "sunday_tests", "current"), {
+        title,
+        questions: draftQuestions,
+        updatedAt: fb.serverTimestamp ? fb.serverTimestamp() : Date.now()
+      });
+      activeTest = { title, questions: [...draftQuestions] };
+      updateLobbyUI();
+      showMsg("नया Sunday Test सफलतापूर्वक Publish हो गया!", "success");
+    } catch (e) {
+      console.error(e);
+      showMsg("Publish नहीं हो सका — Firestore Rules और Gmail चेक करें।", "error");
+    }
+  };
+
+  function init() {
+    loadActiveTest();
+    const fb = window.pssFirebase;
+    if (fb && fb.auth && fb.onAuthStateChanged) {
+      fb.onAuthStateChanged(fb.auth, updateAuthUI);
+    }
+  }
+  if (window.pssFirebase) init();
+  else window.addEventListener("pss-firebase-ready", init);
+})();
+</script>
+<!-- ==================== SUNDAY LIVE TEST (END) ==================== -->
+
 </body>
 </html>
