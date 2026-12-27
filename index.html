@@ -616,187 +616,105 @@
     }
 
     
-  /* ==================== SUNDAY LIVE TEST — SCOPED CSS ==================== */
-  #sunday-live-test-app {
-    max-width: 56rem;
-    margin: 2rem auto;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    box-sizing: border-box;
-  }
 
-  #sunday-live-test-app *,
-  #sunday-live-test-app *::before,
-  #sunday-live-test-app *::after {
-    box-sizing: border-box;
-  }
+    .rsh-min-footer {
+  margin-top: 40px;
+  padding: 22px 16px;
+  text-align: center;
+  background: var(--card-bg, #ffffff);
+  color: var(--text-color, #1e293b);
+  border-top: 1px solid rgba(99, 102, 241, 0.25);
+  box-shadow: 0 -4px 20px rgba(79, 70, 229, 0.06);
+  font-family: system-ui, -apple-system, sans-serif;
+}
 
-  /* Display & Visibility */
-  #sunday-live-test-app .hidden { display: none !important; }
-  #sunday-live-test-app .flex { display: flex; }
-  #sunday-live-test-app .inline-flex { display: inline-flex; }
-  #sunday-live-test-app .inline-block { display: inline-block; }
-  #sunday-live-test-app .grid { display: grid; }
-  #sunday-live-test-app .flex-col { flex-direction: column; }
-  #sunday-live-test-app .flex-wrap { flex-wrap: wrap; }
-  #sunday-live-test-app .flex-1 { flex: 1 1 0%; }
-  #sunday-live-test-app .items-center { align-items: center; }
-  #sunday-live-test-app .justify-between { justify-content: space-between; }
-  #sunday-live-test-app .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rsh-min-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width:1000px;
+  margin: 0 auto 12px;
+}
 
-  /* Spacing & Gaps */
-  #sunday-live-test-app .gap-2 { gap: 0.5rem; }
-  #sunday-live-test-app .gap-3 { gap: 0.75rem; }
-  #sunday-live-test-app .gap-4 { gap: 1rem; }
-  #sunday-live-test-app .space-y-2 > :not(:first-child) { margin-top: 0.5rem; }
-  #sunday-live-test-app .space-y-2\.5 > :not(:first-child) { margin-top: 0.625rem; }
-  #sunday-live-test-app .space-y-3 > :not(:first-child) { margin-top: 0.75rem; }
-  #sunday-live-test-app .space-y-4 > :not(:first-child) { margin-top: 1rem; }
-  #sunday-live-test-app .space-y-5 > :not(:first-child) { margin-top: 1.25rem; }
+.rsh-min-links a {
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-color, #334155);
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
 
-  #sunday-live-test-app .p-4 { padding: 1rem; }
-  #sunday-live-test-app .p-6 { padding: 1.5rem; }
-  #sunday-live-test-app .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-  #sunday-live-test-app .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
-  #sunday-live-test-app .px-4 { padding-left: 1rem; padding-right: 1rem; }
-  #sunday-live-test-app .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-  #sunday-live-test-app .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-  #sunday-live-test-app .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-  #sunday-live-test-app .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-  #sunday-live-test-app .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-  #sunday-live-test-app .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-  #sunday-live-test-app .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-  #sunday-live-test-app .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
-  #sunday-live-test-app .pb-3 { padding-bottom: 0.75rem; }
-  #sunday-live-test-app .pt-3 { padding-top: 0.75rem; }
-  #sunday-live-test-app .mx-6 { margin-left: 1.5rem; margin-right: 1.5rem; }
-  #sunday-live-test-app .mx-auto { margin-left: auto; margin-right: auto; }
-  #sunday-live-test-app .ml-auto { margin-left: auto; }
-  #sunday-live-test-app .mt-0\.5 { margin-top: 0.125rem; }
-  #sunday-live-test-app .mt-1 { margin-top: 0.25rem; }
-  #sunday-live-test-app .mt-4 { margin-top: 1rem; }
-  #sunday-live-test-app .mb-2 { margin-bottom: 0.5rem; }
+.rsh-min-links a:hover {
+  background: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+}
 
-  /* Sizing */
-  #sunday-live-test-app .w-2 { width: 0.5rem; }
-  #sunday-live-test-app .h-2 { height: 0.5rem; }
-  #sunday-live-test-app .w-full { width: 100%; }
-  #sunday-live-test-app .max-w-md { max-width: 28rem; }
-  #sunday-live-test-app .max-h-60 { max-height: 15rem; }
-  #sunday-live-test-app .overflow-hidden { overflow: hidden; }
-  #sunday-live-test-app .overflow-y-auto { overflow-y: auto; }
+.rsh-min-copy {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
 
-  /* Typography */
-  #sunday-live-test-app .text-xs { font-size: 0.75rem; line-height: 1rem; }
-  #sunday-live-test-app .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-  #sunday-live-test-app .text-base { font-size: 1rem; line-height: 1.5rem; }
-  #sunday-live-test-app .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-  #sunday-live-test-app .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-  #sunday-live-test-app .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-  #sunday-live-test-app .font-semibold { font-weight: 600; }
-  #sunday-live-test-app .font-bold { font-weight: 700; }
-  #sunday-live-test-app .font-extrabold { font-weight: 800; }
-  #sunday-live-test-app .uppercase { text-transform: uppercase; }
-  #sunday-live-test-app .text-center { text-align: center; }
-  #sunday-live-test-app .leading-relaxed { line-height: 1.625; }
-
-  /* Borders & Radius */
-  #sunday-live-test-app .rounded-lg { border-radius: 0.5rem; }
-  #sunday-live-test-app .rounded-xl { border-radius: 0.75rem; }
-  #sunday-live-test-app .rounded-2xl { border-radius: 1rem; }
-  #sunday-live-test-app .rounded-full { border-radius: 9999px; }
-  #sunday-live-test-app .border { border: 1px solid #e2e8f0; }
-  #sunday-live-test-app .border-b { border-bottom: 1px solid #e2e8f0; }
-  #sunday-live-test-app .border-slate-200 { border-color: #e2e8f0; }
-  #sunday-live-test-app .border-slate-300 { border-color: #cbd5e1; }
-  #sunday-live-test-app .divide-y > :not(:first-child) { border-top: 1px solid #e2e8f0; }
-
-  /* Shadows & Buttons */
-  #sunday-live-test-app .shadow { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12); }
-  #sunday-live-test-app .shadow-lg { box-shadow: 0 10px 20px rgba(79, 70, 229, 0.25); }
-  #sunday-live-test-app .shadow-xl { box-shadow: 0 20px 35px rgba(15, 23, 42, 0.12); }
-  #sunday-live-test-app button { cursor: pointer; border: none; }
-  #sunday-live-test-app .transition { transition: all 0.2s ease; }
-
-  /* Backgrounds & Colors (Light Mode Default) */
-  #sunday-live-test-app .bg-white { background-color: #ffffff; }
-  #sunday-live-test-app .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
-  #sunday-live-test-app .bg-slate-100 { background-color: #f1f5f9; }
-  #sunday-live-test-app .bg-slate-200 { background-color: #e2e8f0; }
-  #sunday-live-test-app .bg-slate-900\/50 { background-color: rgba(15, 23, 42, 0.5); }
-  #sunday-live-test-app .bg-red-400 { background-color: #f87171; }
-  #sunday-live-test-app .bg-red-500\/15 { background-color: rgba(239, 68, 68, 0.15); }
-  #sunday-live-test-app .bg-amber-400 { background-color: #fbbf24; }
-  #sunday-live-test-app .bg-indigo-600 { background-color: #4f46e5; }
-  #sunday-live-test-app .bg-emerald-600 { background-color: #059669; }
-  #sunday-live-test-app .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.15); }
-  #sunday-live-test-app .bg-gradient-to-r {
-    background-image: linear-gradient(to right, #4f46e5, #9333ea, #c026d3);
-  }
-
-  #sunday-live-test-app .text-white { color: #ffffff; }
-  #sunday-live-test-app .text-slate-950 { color: #020617; }
-  #sunday-live-test-app .text-slate-900 { color: #0f172a; }
-  #sunday-live-test-app .text-slate-500 { color: #64748b; }
-  #sunday-live-test-app .text-indigo-100 { color: #e0e7ff; }
-  #sunday-live-test-app .text-indigo-600 { color: #4f46e5; }
-  #sunday-live-test-app .text-indigo-700 { color: #4338ca; }
-  #sunday-live-test-app .text-emerald-600 { color: #059669; }
-  #sunday-live-test-app .text-amber-600 { color: #d97706; }
-  #sunday-live-test-app .text-red-600 { color: #dc2626; }
-
-  /* Hover & Focus States */
-  #sunday-live-test-app .hover\:bg-indigo-50:hover { background-color: #eef2ff; }
-  #sunday-live-test-app .hover\:bg-white\/25:hover { background-color: rgba(255, 255, 255, 0.25); }
-  #sunday-live-test-app .hover\:bg-slate-900\/70:hover { background-color: rgba(15, 23, 42, 0.7); }
-  #sunday-live-test-app .hover\:bg-amber-300:hover { background-color: #fcd34d; }
-  #sunday-live-test-app .hover\:bg-indigo-500:hover { background-color: #6366f1; }
-  #sunday-live-test-app .hover\:bg-emerald-500:hover { background-color: #10b981; }
-  #sunday-live-test-app .hover\:underline:hover { text-decoration: underline; }
-  #sunday-live-test-app input:focus,
-  #sunday-live-test-app select:focus {
-    outline: none;
-    border-color: #4f46e5;
-    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.25);
-  }
-
-  /* Pulse Animation for Live Dot */
-  @keyframes slt-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-  #sunday-live-test-app .animate-pulse {
-    animation: slt-pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  /* Responsive (sm: 640px+) */
-  @media (min-width: 640px) {
-    #sunday-live-test-app .sm\:flex-row { flex-direction: row; }
-    #sunday-live-test-app .sm\:items-center { align-items: center; }
-    #sunday-live-test-app .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    #sunday-live-test-app .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    #sunday-live-test-app .sm\:w-48 { width: 12rem; }
-    #sunday-live-test-app .sm\:text-sm { font-size: 0.875rem; }
-    #sunday-live-test-app .sm\:text-lg { font-size: 1.125rem; }
-    #sunday-live-test-app .sm\:text-2xl { font-size: 1.5rem; }
-  }
-
-  /* Dark Mode Support (Matches html.dark toggle) */
-  html.dark #sunday-live-test-app .dark\:bg-slate-900 { background-color: #0f172a; }
-  html.dark #sunday-live-test-app .dark\:bg-slate-950 { background-color: #020617; }
-  html.dark #sunday-live-test-app .dark\:bg-slate-800 { background-color: #1e293b; }
-  html.dark #sunday-live-test-app .dark\:bg-slate-800\/70 { background-color: rgba(30, 41, 59, 0.7); }
-  html.dark #sunday-live-test-app .dark\:bg-slate-800\/60 { background-color: rgba(30, 41, 59, 0.6); }
-  html.dark #sunday-live-test-app .dark\:border-slate-800 { border-color: #1e293b; }
-  html.dark #sunday-live-test-app .dark\:border-slate-700 { border-color: #334155; }
-  html.dark #sunday-live-test-app .dark\:divide-slate-800 > :not(:first-child) { border-top-color: #1e293b; }
-  html.dark #sunday-live-test-app .dark\:text-slate-100 { color: #f1f5f9; }
-  html.dark #sunday-live-test-app .dark\:text-slate-400 { color: #94a3b8; }
-  html.dark #sunday-live-test-app .dark\:text-indigo-400 { color: #818cf8; }
-  html.dark #sunday-live-test-app .dark\:text-emerald-400 { color: #34d399; }
-  html.dark #sunday-live-test-app .dark\:text-amber-400 { color: #fbbf24; }
-  html.dark #sunday-live-test-app .dark\:text-red-400 { color: #f87171; }
+/* Modal */
+.rsh-modal[hidden] { display: none; }
+.rsh-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.rsh-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(2px);
+}
+.rsh-modal-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg, #ffffff);
+  color: var(--text-color, #1e293b);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+.rsh-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+.rsh-modal-head h3 { margin: 0; font-size: 1.05rem; }
+#rsh-modal-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.rsh-modal-content {
+  padding: 16px 18px;
+  overflow-y: auto;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  text-align: left;
+}
 
   </style>
 </head>
@@ -1109,151 +1027,30 @@
 
   <!-- TOAST -->
   <div id="toast" class="toast hidden">Saved!</div>
-  <!-- ==================== SUNDAY LIVE TEST (START) ==================== -->
-<section id="sunday-live-test-app" class="max-w-4xl mx-auto my-8 px-4">
-  <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">
-
-    <!-- Header Banner -->
-    <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold mb-2">
-          <span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
-          Physics Suman Studio • Sunday Live Test
-        </div>
-        <h2 id="slt-header-title" class="text-xl sm:text-2xl font-extrabold">रविवार लाइव फिज़िक्स टेस्ट</h2>
-        <p class="text-indigo-100 text-xs sm:text-sm mt-1">All-Rajasthan Rank • तुरंत कॉपी चेक • लाइव लीडरबोर्ड</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="sltSwitchTab('lobby')" class="px-3.5 py-2 rounded-xl bg-white text-indigo-700 font-bold text-xs sm:text-sm shadow hover:bg-indigo-50 transition">📝 लाइव टेस्ट</button>
-        <button type="button" onclick="sltSwitchTab('leaderboard')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm transition">🏆 लीडरबोर्ड</button>
-        <button type="button" id="slt-btn-tab-admin" onclick="sltSwitchTab('admin')" class="hidden px-3.5 py-2 rounded-xl bg-slate-900/50 hover:bg-slate-900/70 text-white font-semibold text-xs sm:text-sm transition">⚙️ Admin</button>
-        <button type="button" id="slt-btn-google-login" onclick="sltGoogleAuth()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm shadow transition">🔐 Login</button>
-      </div>
-    </div>
-
-    <!-- Status Message Box -->
-    <div id="slt-msg" class="hidden mx-6 mt-4 px-4 py-2.5 rounded-xl text-sm font-semibold"></div>
-
-    <!-- VIEW 1: LOBBY -->
-    <div id="slt-view-lobby" class="p-6 space-y-5">
-      <div class="grid sm:grid-cols-3 gap-3 text-center">
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
-          <div class="text-xs text-slate-500 dark:text-slate-400">कुल प्रश्न</div>
-          <div id="slt-lobby-qcount" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">0</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
-          <div class="text-xs text-slate-500 dark:text-slate-400">समय सीमा</div>
-          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">15 मिनट</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70">
-          <div class="text-xs text-slate-500 dark:text-slate-400">निगेटिव मार्किंग</div>
-          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">कोई नहीं</div>
-        </div>
-      </div>
-
-      <div class="flex flex-col sm:flex-row gap-3">
-        <input id="slt-student-name" type="text" placeholder="अपना पूरा नाम लिखें (जैसे: राहुल शर्मा)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        <input id="slt-student-city" type="text" placeholder="शहर/ज़िला (जैसे: कोटा)" class="sm:w-48 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-      </div>
-
-      <button type="button" onclick="sltStartTest()" class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-base shadow-lg transition">
-        🚀 लाइव टेस्ट शुरू करें
-      </button>
-    </div>
-
-    <!-- VIEW 2: TEST SCREEN -->
-    <div id="slt-view-test" class="hidden p-6 space-y-5">
-      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-        <span id="slt-q-progress" class="text-sm font-bold text-indigo-600 dark:text-indigo-400">प्रश्न 1 / 1</span>
-        <span id="slt-timer" class="px-3 py-1 rounded-lg bg-red-500/15 text-red-600 dark:text-red-400 font-bold text-sm">⏱️ 15:00</span>
-      </div>
-
-      <div id="slt-q-text" class="text-base sm:text-lg font-bold leading-relaxed"></div>
-      <div id="slt-q-options" class="space-y-2.5"></div>
-
-      <div class="flex items-center justify-between pt-3">
-        <button type="button" onclick="sltPrevQ()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold">← पिछला</button>
-        <div class="flex gap-2">
-          <button type="button" id="slt-btn-next" onclick="sltNextQ()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">अगला →</button>
-          <button type="button" onclick="sltSubmitTest()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">Submit टेस्ट</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- VIEW 3: RESULT -->
-    <div id="slt-view-result" class="hidden p-6 text-center space-y-4">
-      <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold">🎉 टेस्ट सफलतापूर्वक जमा हुआ!</div>
-      <h3 id="slt-res-name" class="text-2xl font-extrabold"></h3>
-      <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
-          <div id="slt-res-score" class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">0/0</div>
-          <div class="text-xs text-slate-500 mt-0.5">स्कोर</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
-          <div id="slt-res-acc" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
-          <div class="text-xs text-slate-500 mt-0.5">सटीकता</div>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800">
-          <div id="slt-res-time" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">0:00</div>
-          <div class="text-xs text-slate-500 mt-0.5">समय</div>
-        </div>
-      </div>
-      <button type="button" onclick="sltSwitchTab('leaderboard')" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">🏆 लाइव लीडरबोर्ड देखें</button>
-    </div>
-
-    <!-- VIEW 4: LEADERBOARD -->
-    <div id="slt-view-leaderboard" class="hidden p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold">🏆 लाइव लीडरबोर्ड (Top 20)</h3>
-        <button type="button" onclick="sltLoadLeaderboard()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">🔄 Refresh</button>
-      </div>
-      <div id="slt-leaderboard-list" class="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-        <div class="p-4 text-center text-sm text-slate-500">लोड हो रहा है...</div>
-      </div>
-    </div>
-
-    <!-- VIEW 5: ADMIN PANEL (Only visible to jatin123suman@gmail.com) -->
-    <div id="slt-view-admin" class="hidden p-6 space-y-4">
-      <div id="slt-admin-panel" class="hidden space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-          <h3 class="text-lg font-extrabold">⚙️ Admin: नया Sunday Test Publish करें</h3>
-          <button type="button" onclick="sltGoogleAuth()" class="text-xs text-red-600 font-bold hover:underline">Logout</button>
-        </div>
-
-        <input id="slt-adm-title" type="text" placeholder="टेस्ट का नाम (जैसे: रविवार महा-टेस्ट #05)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-
-        <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 space-y-3">
-          <div class="text-xs font-bold uppercase text-slate-500">नया सवाल जोड़ें</div>
-          <input id="slt-adm-q" type="text" placeholder="प्रश्न लिखें..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-          <div class="grid sm:grid-cols-2 gap-2">
-            <input id="slt-adm-o0" type="text" placeholder="ऑप्शन A" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-            <input id="slt-adm-o1" type="text" placeholder="ऑप्शन B" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-            <input id="slt-adm-o2" type="text" placeholder="ऑप्शन C" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-            <input id="slt-adm-o3" type="text" placeholder="ऑप्शन D" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm" />
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <label class="text-xs font-semibold">सही उत्तर:</label>
-            <select id="slt-adm-ans" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-sm">
-              <option value="0">ऑप्शन A</option>
-              <option value="1">ऑप्शन B</option>
-              <option value="2">ऑप्शन C</option>
-              <option value="3">ऑप्शन D</option>
-            </select>
-            <button type="button" onclick="sltAdminAddQuestion()" class="ml-auto px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">+ सवाल जोड़ें</button>
-          </div>
-        </div>
-
-        <div id="slt-adm-draft-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
-
-        <button type="button" onclick="sltAdminPublish()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow">
-          🚀 लाइव टेस्ट Publish करें (Firebase पर सेव होगा)
-        </button>
-      </div>
-    </div>
-
+<!-- Stylish Minimal Footer -->
+<footer class="rsh-min-footer">
+  <div class="rsh-min-links">
+    <a href="#about" data-rsh-page="about">About Us (हमारे बारे में)</a>
+    <a href="#privacy" data-rsh-page="privacy">Privacy Policy (गोपनीयता नीति)</a>
+    <a href="#contact" data-rsh-page="contact">Contact Us (संपर्क करें)</a>
+    <a href="#terms" data-rsh-page="terms">Terms &amp; Conditions (नियम व शर्तें)</a>
+    <a href="#disclaimer" data-rsh-page="disclaimer">Disclaimer (अस्वीकरण)</a>
   </div>
-</section>
+  <div class="rsh-min-copy">©
+RBSE Study Hub & Notes Studio</div>
+</footer>
 
+<!-- Popup Modal -->
+<div id="rsh-page-modal" class="rsh-modal" hidden>
+  <div class="rsh-modal-backdrop" data-rsh-close="true"></div>
+  <div class="rsh-modal-box">
+    <div class="rsh-modal-head">
+      <h3 id="rsh-modal-heading">Page</h3>
+      <button type="button" id="rsh-modal-close">✕</button>
+    </div>
+    <div id="rsh-modal-content" class="rsh-modal-content"></div>
+  </div>
+</div>
 
   <script>
     /* =====================================================
@@ -1333,7 +1130,21 @@
 
     const SEED_NOTES = [
       {
-        id: "n1",
+        id: "j1",
+        chapter: "Electrostatics",
+        title: "Gauss's Law & Electric Flux (गॉस का नियम)",
+        content: "• विद्युत फ्लक्स: Φ = E · A cos θ\n• किसी बंद पृष्ठ से गुजरने वाला कुल विद्युत फ्लक्स, अंदर स्थित कुल आवेश q का 1/ε₀ गुना होता है।\n• सूत्र: Φ = ∮ E · dA = q_in / ε₀\n• ε₀ = 8.85 × 10⁻¹² C²/N·m²",
+        bookmarked: true,
+        author: "Admin Notes"
+      },{
+        id: "j1",
+        chapter: "Electrostatics",
+        title: "Gauss's Law & Electric Flux (गॉस का नियम)",
+        content: "• विद्युत फ्लक्स: Φ = E · A cos θ\n• किसी बंद पृष्ठ से गुजरने वाला कुल विद्युत फ्लक्स, अंदर स्थित कुल आवेश q का 1/ε₀ गुना होता है।\n• सूत्र: Φ = ∮ E · dA = q_in / ε₀\n• ε₀ = 8.85 × 10⁻¹² C²/N·m²",
+        bookmarked: true,
+        author: "Admin Notes"
+      },{
+        id: "j1",
         chapter: "Electrostatics",
         title: "Gauss's Law & Electric Flux (गॉस का नियम)",
         content: "• विद्युत फ्लक्स: Φ = E · A cos θ\n• किसी बंद पृष्ठ से गुजरने वाला कुल विद्युत फ्लक्स, अंदर स्थित कुल आवेश q का 1/ε₀ गुना होता है।\n• सूत्र: Φ = ∮ E · dA = q_in / ε₀\n• ε₀ = 8.85 × 10⁻¹² C²/N·m²",
@@ -1341,7 +1152,15 @@
         author: "Admin Notes"
       },
       {
-        id: "n2",
+        id: "j1",
+        chapter: "Electrostatics",
+        title: "Gauss's Law & Electric Flux (गॉस का नियम)",
+        content: "• विद्युत फ्लक्स: Φ = E · A cos θ\n• किसी बंद पृष्ठ से गुजरने वाला कुल विद्युत फ्लक्स, अंदर स्थित कुल आवेश q का 1/ε₀ गुना होता है।\n• सूत्र: Φ = ∮ E · dA = q_in / ε₀\n• ε₀ = 8.85 × 10⁻¹² C²/N·m²",
+        bookmarked: true,
+        author: "Admin Notes"
+      },
+      {
+        id: "h2",
         chapter: "Current Electricity",
         title: "Ohm's Law & Drift Velocity (ओम का नियम)",
         content: "• नियत ताप पर V ∝ I  ⇒  V = I · R\n• प्रतिरोध R = ρ (L / A), जहाँ ρ विशिष्ट प्रतिरोध है।\n• अपवाह वेग व धारा संबंध: I = n · e · A · v_d\n• SI मात्रक: प्रतिरोध = Ohm (Ω), चालकता = S/m",
@@ -1357,13 +1176,93 @@
         author: "Admin Notes"
       },
       {
-        id: "n4",
+        id: "j8",
         chapter: "Modern Physics",
         title: "Einstein Photoelectric Equation",
         content: "• K_max = hν - φ₀ (जहाँ φ₀ = hν₀ कार्य फलन है)\n• h = 6.626 × 10⁻³⁴ J·s (प्लांक नियतांक)\n• डी-ब्रॉग्ली तरंगदैर्ध्य: λ = h / p = h / (mv)\n• इलेक्ट्रॉन के लिए: λ (Å) ≈ 12.27 / √V",
-        bookmarked: true,
+        bookmarked: false,
         author: "Admin Notes"
-      }
+      },
+         {
+    id: "n4",
+    chapter: "Electrostatics",
+    title: "Coulomb's Law & Electric Field (कूलॉम का नियम)",
+    content: "• दो बिंदु आवेशों के मध्य बल: F = (1 / 4πε₀) · (q₁q₂ / r²)\n• विद्युत क्षेत्र की तीव्रता: E = F / q₀ = kq / r²\n• k = 1 / 4πε₀ = 9 × 10⁹ N·m²/C²\n• SI मात्रक: E = N/C या V/m",
+    bookmarked: false,
+    author: "Admin Notes"
+  },
+  {
+    id: "n5",
+    chapter: "Capacitance",
+    title: "Parallel Plate Capacitor (समांतर प्लेट संधारित्र)",
+    content: "• धारिता: C = Q / V, SI मात्रक = Farad (F)\n• समांतर प्लेट संधारित्र: C = ε₀A / d\n• परावैद्युत (K) रखने पर: C' = K · C = Kε₀A / d\n• संधारित्र में संचित ऊर्जा: U = ½ CV² = Q² / 2C",
+    bookmarked: false,
+    author: "Admin Notes"
+  },
+  {
+    id: "n6",
+    chapter: "Current Electricity",
+    title: "Kirchhoff's Laws (किरचॉफ के नियम)",
+    content: "• KCL (संधि नियम): ΣI = 0 (आवेश संरक्षण पर आधारित)\n• KVL (लूप नियम): ΣV = 0 या ΣIR = ΣE (ऊर्जा संरक्षण पर आधारित)\n• व्हीटस्टोन सेतु संतुलन शर्त: P / Q = R / S\n• संतुलन अवस्था में गैल्वेनोमीटर से धारा I_g = 0 होती है।",
+    bookmarked: false,
+    author: "Admin Notes"
+  },
+  {
+    id: "n7",
+    chapter: "Moving Charges",
+    title: "Biot-Savart Law (बायो-सावर्ट का नियम)",
+    content: "• चुंबकीय क्षेत्र: dB = (μ₀ / 4π) · (I dl sinθ / r²)\n• वृत्ताकार कुंडली के केंद्र पर: B = μ₀NI / (2R)\n• परिनालिका के भीतर चुंबकीय क्षेत्र: B = μ₀nI\n• लॉरेंज बल: F = q(v × B) = qvB sinθ",
+    bookmarked: false,
+    author: "Admin Notes"
+  },
+  {
+    id: "n8",
+    chapter: "EMI",
+    title: "Faraday's & Lenz's Law (फैराडे व लेंज़ का नियम)",
+    content: "• प्रेरित विद्युत वाहक बल: e = -N (dΦ / dt)\n• लेंज़ का नियम: प्रेरित धारा उस कारण का विरोध करती है जिससे उत्पन्न होती है।\n• यह नियम ऊर्जा संरक्षण के सिद्धांत पर आधारित है।\n• स्वप्रेरकत्व: Φ = LI, e = -L (dI / dt)",
+    bookmarked: false,
+    author: "Admin Notes"
+  },
+  {
+    id: "n9",
+    chapter: "AC Circuits",
+    title: "Series LCR Resonance (LCR अनुनाद परिपथ)",
+    content: "• प्रतिबाधा: Z = √[ R² + (X_L - X_C)² ]\n• X_L = ωL, X_C = 1 / (ωC)\n• अनुनाद पर: X_L = X_C ⇒ Z_min = R (धारा अधिकतम)\n• अनुनादी आवृत्ति: f₀ = 1 / (2π√LC)",
+    bookmarked: false,
+    author: "Admin Notes"
+  },
+  {
+    id: "n10",
+    chapter: "Wave Optics",
+    title: "Young's Double Slit (व्यतिकरण एवं फ्रिंज चौड़ाई)",
+    content: "• संपोषी व्यतिकरण (उच्चिष्ठ): Δx = nλ\n• विनाशी व्यतिकरण (निम्निष्ठ): Δx = (2n - 1)λ / 2\n• फ्रिंज चौड़ाई: β = λD / d\n• तीव्रता अनुपात: I_max / I_min = (√I₁ + √I₂)² / (√I₁ - √I₂)²",
+    bookmarked: false,
+    author: "Admin Notes"
+  },
+  {
+    id: "n11",
+    chapter: "Dual Nature",
+    title: "Einstein's Photoelectric Eq. (प्रकाश विद्युत प्रभाव)",
+    content: "• आइंस्टीन समीकरण: K_max = hν - φ₀ = h(ν - ν₀)\n• कार्यफलन: φ₀ = hν₀ = hc / λ₀\n• डी-ब्रॉग्ली तरंगदैर्घ्य: λ = h / p = h / (mv)\n• प्लांक नियतांक: h = 6.626 × 10⁻³⁴ J·s",
+    bookmarked: false,
+    author: "Admin Notes"
+  },
+  {
+    id: "n12",
+    chapter: "Nuclei",
+    title: "Mass Defect & Binding Energy (बंधन ऊर्जा)",
+    content: "• नाभिकीय त्रिज्या: R = R₀ · A^(1/3) (R₀ ≈ 1.2 fm)\n• द्रव्यमान क्षति: Δm = [Zm_p + (A - Z)m_n] - M\n• बंधन ऊर्जा: E_b = Δm × 931.5 MeV\n• नाभिकीय घनत्व सभी नाभिकों के लिए समान (~2.3 × 10¹⁷ kg/m³) होता है।",
+    bookmarked: false,
+    author: "Admin Notes"
+  },
+  {
+    id: "n13",
+    chapter: "Semiconductors",
+    title: "p-n Junction Diode & Rectifier (संधि डायोड)",
+    content: "• अग्र अभिनति (Forward Bias): कम प्रतिरोध, धारा प्रवाहित होती है।\n• पश्च अभिनति (Reverse Bias): उच्च प्रतिरोध, अवक्षय परत चौड़ी होती है।\n• अर्धतरंग दिष्टकारी: केवल आधे चक्र में आउटपुट DC देता है।\n• पूर्णतरंग दिष्टकारी: दोनों अर्धचक्रों को DC में बदलता है।",
+    bookmarked: true,
+    author: "Admin Notes"
+  }
     ];
 
     const SEED_FLASHCARDS = [
@@ -2178,341 +2077,55 @@
       }
     });
 
+
 (function () {
-  const ADMIN_EMAILS = ["jatin123suman@gmail.com"];
-  let currentUser = null;
-  let activeTest = {
-    title: "रविवार लाइव फिज़िक्स टेस्ट #01",
-    questions: [
-      {
-        q: "निर्वात की विद्युतशीलता (ε₀) का SI मात्रक क्या होता है?",
-        opts: ["N·m²/C²", "C²/(N·m²)", "N/C", "V/m"],
-        ans: 1
-      },
-      {
-        q: "विद्युत धारा (I) का SI मात्रक क्या है?",
-        opts: ["वोल्ट (V)", "ओम (Ω)", "एम्पियर (A)", "कूलॉम (C)"],
-        ans: 2
-      }
-    ]
-  };
-
-  let draftQuestions = [];
-  let userAnswers = {};
-  let currentIdx = 0;
-  let timerInt = null;
-  let secondsLeft = 15 * 60;
-  let startedAt = 0;
-
-  function showMsg(text, type) {
-    const el = document.getElementById("slt-msg");
-    if (!el) return;
-    el.textContent = text;
-    el.className = "mx-6 mt-4 px-4 py-2.5 rounded-xl text-sm font-semibold " + (
-      type === "error" ? "bg-red-500/15 text-red-600 dark:text-red-400" :
-      type === "success" ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" :
-      "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400"
-    );
-    clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.add("hidden"), 4500);
-  }
-
-  function isAdminUser(user) {
-    return !!(user && user.email && ADMIN_EMAILS.map(e => e.toLowerCase()).includes(user.email.toLowerCase()));
-  }
-
-  function updateAuthUI(user) {
-    currentUser = user || null;
-    const admin = isAdminUser(currentUser);
-    const adminBtn = document.getElementById("slt-btn-tab-admin");
-    const adminPanel = document.getElementById("slt-admin-panel");
-    const loginBtn = document.getElementById("slt-btn-google-login");
-
-    if (adminBtn) adminBtn.classList.toggle("hidden", !admin);
-    if (adminPanel) adminPanel.classList.toggle("hidden", !admin);
-    if (loginBtn) {
-      loginBtn.textContent = (currentUser && currentUser.email) ? "🚪 Logout" : "🔐 Login";
-      loginBtn.title = (currentUser && currentUser.email) ? currentUser.email : "Google Login";
-    }
-    if (admin) {
-      draftQuestions = [...activeTest.questions];
-      const titleInput = document.getElementById("slt-adm-title");
-      if (titleInput) titleInput.value = activeTest.title;
-      renderDraftList();
-    }
-  }
-
-  window.sltGoogleAuth = async function () {
-    const fb = window.pssFirebase;
-    if (!fb || !fb.auth) {
-      showMsg("Firebase अभी लोड नहीं हुआ है। कृपया पेज रिफ्रेश करें।", "error");
-      return;
-    }
-    try {
-      if (fb.auth.currentUser && fb.auth.currentUser.email) {
-        await fb.signOut(fb.auth);
-        window.sltSwitchTab("lobby");
-        showMsg("सफलतापूर्वक Logout हो गए।", "info");
-      } else {
-        const res = await fb.signInWithPopup(fb.auth, fb.provider);
-        showMsg(isAdminUser(res.user) ? "स्वागत है Admin! अब ऊपर ⚙️ Admin बटन दिखेगा।" : "लॉग-इन सफल रहा!", "success");
-      }
-    } catch (e) {
-      console.error(e);
-      showMsg("लॉग-इन पूरा नहीं हो सका।", "error");
+  const RSH_PAGES = {
+    about: {
+      title: "About Us (हमारे बारे में)",
+      html: `<p><strong>RBSE Study Hub</strong> कक्षा 12 भौतिक विज्ञान (Physics) के विद्यार्थियों के लिए बनाया गया एक सरल अध्ययन मंच है। यहाँ आपको नोट्स, डेरिवेशन, Key Cards और pratice Test मिलते हैं।</p>`
+    },
+    privacy: {
+      title: "Privacy Policy (गोपनीयता नीति)",
+      html: `<p>आपके बुकमार्क और सेटिंग्स (Dark/Handwriting Mode) आपके ब्राउज़र के <code>localStorage</code> में सेव रहते हैं। </p>`
+    },
+    contact: {
+      title: "Contact Us (संपर्क करें)",
+      html: `<p>किसी भी सुझाव, नोट्स सुधार या सहायता के लिए हमारे GitHub Repository (<code>jatinsuman002-create/rbse-study-hub</code>) के Issues सेक्शन में संपर्क करें।</p>`
+    },
+    terms: {
+      title: "Terms & Conditions (नियम व शर्तें)",
+      html: `<p>यहाँ उपलब्ध सभी नोट्स और PDF केवल व्यक्तिगत अध्ययन और परीक्षा रिवीज़न के लिए हैं। बिना अनुमति व्यावसायिक पुनर्वितरण वर्जित है।</p>`
+    },
+    disclaimer: {
+      title: "Disclaimer (अस्वीकरण)",
+      html: `<p>यह वेबसाइट आधिकारिक <strong>RBSE, अजमेर</strong> की सरकारी वेबसाइट नहीं है। परीक्षा से पहले नवीनतम पाठ्यक्रम और आधिकारिक पाठ्यपुस्तक से मिलान अवश्य करें।</p>`
     }
   };
 
-  window.sltSwitchTab = function (tab) {
-    if (tab === "admin" && !isAdminUser(currentUser)) {
-      showMsg("यह सेक्शन सिर्फ़ Admin के लिए है।", "error");
-      return;
-    }
-    ["lobby", "test", "result", "leaderboard", "admin"].forEach(v => {
-      const el = document.getElementById("slt-view-" + v);
-      if (el) el.classList.toggle("hidden", v !== tab);
+  const modal = document.getElementById("rsh-page-modal");
+  const heading = document.getElementById("rsh-modal-heading");
+  const content = document.getElementById("rsh-modal-content");
+  const closeBtn = document.getElementById("rsh-modal-close");
+
+  document.querySelectorAll("[data-rsh-page]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      const data = RSH_PAGES[el.getAttribute("data-rsh-page")];
+      if (!data) return;
+      heading.textContent = data.title;
+      content.innerHTML = data.html;
+      modal.hidden = false;
     });
-    if (tab === "leaderboard") window.sltLoadLeaderboard();
-  };
+  });
 
-  function updateLobbyUI() {
-    const t = document.getElementById("slt-header-title");
-    const c = document.getElementById("slt-lobby-qcount");
-    if (t) t.textContent = activeTest.title;
-    if (c) c.textContent = activeTest.questions.length;
-  }
-
-  async function loadActiveTest() {
-    const fb = window.pssFirebase;
-    if (!fb || !fb.db) { updateLobbyUI(); return; }
-    try {
-      const snap = await fb.getDoc(fb.doc(fb.db, "sunday_tests", "current"));
-      if (snap.exists()) {
-        const data = snap.data();
-        if (Array.isArray(data.questions) && data.questions.length > 0) {
-          activeTest = { title: data.title || activeTest.title, questions: data.questions };
-        }
-      }
-    } catch (e) {
-      console.warn("Test load fallback:", e);
-    }
-    updateLobbyUI();
-  }
-
-  window.sltStartTest = function () {
-    const name = document.getElementById("slt-student-name").value.trim();
-    if (!name) {
-      showMsg("कृपया पहले अपना नाम लिखें।", "error");
-      return;
-    }
-    if (!activeTest.questions.length) {
-      showMsg("अभी कोई सवाल उपलब्ध नहीं है।", "error");
-      return;
-    }
-    userAnswers = {};
-    currentIdx = 0;
-    secondsLeft = 15 * 60;
-    startedAt = Date.now();
-    window.sltSwitchTab("test");
-    renderQuestion();
-    clearInterval(timerInt);
-    timerInt = setInterval(() => {
-      secondsLeft--;
-      const m = String(Math.floor(Math.max(0, secondsLeft) / 60)).padStart(2, "0");
-      const s = String(Math.max(0, secondsLeft) % 60).padStart(2, "0");
-      const tEl = document.getElementById("slt-timer");
-      if (tEl) tEl.textContent = `⏱️ ${m}:${s}`;
-      if (secondsLeft <= 0) {
-        clearInterval(timerInt);
-        window.sltSubmitTest();
-      }
-    }, 1000);
-  };
-
-  function renderQuestion() {
-    const item = activeTest.questions[currentIdx];
-    document.getElementById("slt-q-progress").textContent = `प्रश्न ${currentIdx + 1} / ${activeTest.questions.length}`;
-    document.getElementById("slt-q-text").textContent = `${currentIdx + 1}. ${item.q}`;
-    const box = document.getElementById("slt-q-options");
-    box.innerHTML = item.opts.map((opt, i) => {
-      const active = userAnswers[currentIdx] === i;
-      return `<button type="button" onclick="sltSelectAns(${i})" class="w-full text-left px-4 py-3 rounded-xl border transition text-sm font-medium ${
-        active
-          ? "border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold"
-          : "border-slate-300 dark:border-slate-700 hover:border-indigo-400"
-      }">${String.fromCharCode(65 + i)}. ${opt}</button>`;
-    }).join("");
-  }
-
-  window.sltSelectAns = function (i) {
-    userAnswers[currentIdx] = i;
-    renderQuestion();
-  };
-  window.sltPrevQ = function () {
-    if (currentIdx > 0) { currentIdx--; renderQuestion(); }
-  };
-  window.sltNextQ = function () {
-    if (currentIdx < activeTest.questions.length - 1) { currentIdx++; renderQuestion(); }
-  };
-
-  window.sltSubmitTest = async function () {
-    clearInterval(timerInt);
-    const total = activeTest.questions.length;
-    let score = 0;
-    activeTest.questions.forEach((q, idx) => {
-      if (userAnswers[idx] === q.ans) score++;
-    });
-    const timeSec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
-    const acc = Math.round((score / total) * 100);
-    const name = document.getElementById("slt-student-name").value.trim() || "छात्र";
-    const city = document.getElementById("slt-student-city").value.trim() || "राजस्थान";
-
-    document.getElementById("slt-res-name").textContent = `${name} (${city})`;
-    document.getElementById("slt-res-score").textContent = `${score}/${total}`;
-    document.getElementById("slt-res-acc").textContent = `${acc}%`;
-    document.getElementById("slt-res-time").textContent = `${Math.floor(timeSec / 60)}:${String(timeSec % 60).padStart(2, "0")}`;
-    window.sltSwitchTab("result");
-
-    const fb = window.pssFirebase;
-    if (fb && fb.db && fb.auth) {
-      try {
-        if (!fb.auth.currentUser && fb.signInAnonymously) {
-          await fb.signInAnonymously(fb.auth);
-        }
-        await fb.addDoc(fb.collection(fb.db, "sunday_results"), {
-          name, city, score, total, timeSec,
-          testTitle: activeTest.title,
-          createdAt: fb.serverTimestamp ? fb.serverTimestamp() : Date.now()
-        });
-        showMsg("आपका रिज़ल्ट लीडरबोर्ड में सेव हो गया!", "success");
-      } catch (e) {
-        console.warn("Result save error:", e);
-      }
-    }
-  };
-
-  window.sltLoadLeaderboard = async function () {
-    const list = document.getElementById("slt-leaderboard-list");
-    if (!list) return;
-    list.innerHTML = `<div class="p-4 text-center text-sm text-slate-500">लोड हो रहा है...</div>`;
-    const fb = window.pssFirebase;
-    if (!fb || !fb.db) {
-      list.innerHTML = `<div class="p-4 text-center text-sm text-slate-500">Firebase कनेक्ट नहीं है।</div>`;
-      return;
-    }
-    try {
-      const snap = await fb.getDocs(fb.collection(fb.db, "sunday_results"));
-      const rows = [];
-      snap.forEach(d => rows.push(d.data()));
-      rows.sort((a, b) => (b.score - a.score) || ((a.timeSec || 9999) - (b.timeSec || 9999)));
-      const top = rows.slice(0, 20);
-      if (!top.length) {
-        list.innerHTML = `<div class="p-4 text-center text-sm text-slate-500">अभी कोई रिज़ल्ट नहीं आया है।</div>`;
-        return;
-      }
-      list.innerHTML = top.map((r, i) => `
-        <div class="flex items-center justify-between px-4 py-3 text-sm">
-          <div class="flex items-center gap-3">
-            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold ${
-              i === 0 ? "bg-amber-400 text-slate-950" :
-              i === 1 ? "bg-slate-300 text-slate-950" :
-              i === 2 ? "bg-amber-700 text-white" : "bg-slate-200 dark:bg-slate-800"
-            }">${i + 1}</span>
-            <div>
-              <div class="font-bold">${r.name || "छात्र"}</div>
-              <div class="text-xs text-slate-500">${r.city || "राजस्थान"} • ${Math.floor((r.timeSec || 0)/60)}:${String((r.timeSec || 0)%60).padStart(2,"0")}</div>
-            </div>
-          </div>
-          <div class="font-extrabold text-indigo-600 dark:text-indigo-400">${r.score}/${r.total}</div>
-        </div>
-      `).join("");
-    } catch (e) {
-      console.error(e);
-      list.innerHTML = `<div class="p-4 text-center text-sm text-red-500">लीडरबोर्ड लोड नहीं हो सका।</div>`;
-    }
-  };
-
-  function renderDraftList() {
-    const box = document.getElementById("slt-adm-draft-list");
-    if (!box) return;
-    box.innerHTML = draftQuestions.map((q, i) => `
-      <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">
-        <span class="truncate"><strong>${i + 1}.</strong> ${q.q} (उत्तर: ${String.fromCharCode(65 + q.ans)})</span>
-        <button type="button" onclick="sltAdminRemoveQ(${i})" class="text-red-500 font-bold">हटाएँ</button>
-      </div>
-    `).join("");
-  }
-
-  window.sltAdminRemoveQ = function (i) {
-    if (!isAdminUser(currentUser)) return;
-    draftQuestions.splice(i, 1);
-    renderDraftList();
-  };
-
-  window.sltAdminAddQuestion = function () {
-    if (!isAdminUser(currentUser)) return;
-    const q = document.getElementById("slt-adm-q").value.trim();
-    const opts = [
-      document.getElementById("slt-adm-o0").value.trim(),
-      document.getElementById("slt-adm-o1").value.trim(),
-      document.getElementById("slt-adm-o2").value.trim(),
-      document.getElementById("slt-adm-o3").value.trim()
-    ];
-    const ans = Number(document.getElementById("slt-adm-ans").value);
-    if (!q || opts.some(o => !o)) {
-      showMsg("प्रश्न और चारों ऑप्शन भरना ज़रूरी है।", "error");
-      return;
-    }
-    draftQuestions.push({ q, opts, ans });
-    ["slt-adm-q", "slt-adm-o0", "slt-adm-o1", "slt-adm-o2", "slt-adm-o3"].forEach(id => {
-      document.getElementById(id).value = "";
-    });
-    renderDraftList();
-    showMsg("सवाल लिस्ट में जुड़ गया! अब Publish दबाएँ।", "success");
-  };
-
-  window.sltAdminPublish = async function () {
-    if (!isAdminUser(currentUser)) {
-      showMsg("सिर्फ़ Admin ही नया टेस्ट Publish कर सकता है।", "error");
-      return;
-    }
-    const title = document.getElementById("slt-adm-title").value.trim() || "रविवार लाइव फिज़िक्स टेस्ट";
-    if (!draftQuestions.length) {
-      showMsg("कम से कम 1 सवाल जोड़ें।", "error");
-      return;
-    }
-    const fb = window.pssFirebase;
-    if (!fb || !fb.db) {
-      showMsg("Firebase कनेक्ट नहीं है।", "error");
-      return;
-    }
-    try {
-      await fb.setDoc(fb.doc(fb.db, "sunday_tests", "current"), {
-        title,
-        questions: draftQuestions,
-        updatedAt: fb.serverTimestamp ? fb.serverTimestamp() : Date.now()
-      });
-      activeTest = { title, questions: [...draftQuestions] };
-      updateLobbyUI();
-      showMsg("नया Sunday Test सफलतापूर्वक Publish हो गया!", "success");
-    } catch (e) {
-      console.error(e);
-      showMsg("Publish नहीं हो सका — Firestore Rules और Gmail चेक करें।", "error");
-    }
-  };
-
-  function init() {
-    loadActiveTest();
-    const fb = window.pssFirebase;
-    if (fb && fb.auth && fb.onAuthStateChanged) {
-      fb.onAuthStateChanged(fb.auth, updateAuthUI);
-    }
-  }
-  if (window.pssFirebase) init();
-  else window.addEventListener("pss-firebase-ready", init);
+  const close = () => { modal.hidden = true; };
+  if (closeBtn) closeBtn.addEventListener("click", close);
+  if (modal) modal.addEventListener("click", (e) => {
+    if (e.target.dataset.rshClose === "true") close();
+  });
 })();
 </script>
-<!-- ==================== SUNDAY LIVE TEST (END) ==================== -->
+
 
 </body>
 </html>
