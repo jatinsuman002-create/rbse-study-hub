@@ -2130,6 +2130,127 @@ RBSE Study Hub & Notes Studio</div>
     if (e.target.dataset.rshClose === "true") close();
   });
 })();
+
+    const ADMIN_KEY = "jatin2026"; // apna secret code badal lena
+const params = new URLSearchParams(location.search);
+
+if (params.get("admin") === ADMIN_KEY) {
+  sessionStorage.setItem("rsh_admin_ok", "1");
+  // URL se secret key hata do taaki screenshot/share mein leak na ho
+  history.replaceState(null, "", location.pathname + location.hash);
+}
+
+const isAdmin = sessionStorage.getItem("rsh_admin_ok") === "1";
+if (!isAdmin) return; // Students ke liye yahin ruk jayega — button banega hi nahi
+    (function setupContentStudio() {
+  const STORAGE_KEY = "rsh_custom_content_v1";
+
+  let studioData = { flashcards: [], quiz: [], pyqs: [] };
+
+  async function loadStudioContent() {
+    try {
+      const res = await fetch("./content.json?v=" + Date.now());
+      if (res.ok) studioData = await res.json();
+    } catch (_) {}
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const local = JSON.parse(saved);
+        studioData.flashcards = [...(studioData.flashcards || []), ...(local.flashcards || [])];
+        studioData.quiz = [...(studioData.quiz || []), ...(local.quiz || [])];
+        studioData.pyqs = [...(studioData.pyqs || []), ...(local.pyqs || [])];
+      } catch (_) {}
+    }
+
+    // Agar tumhare purane code mein ye variables hain toh unse merge kar lo:
+    if (Array.isArray(window.FLASHCARDS)) window.FLASHCARDS.push(...studioData.flashcards);
+    if (Array.isArray(window.QUIZ_QUESTIONS)) window.QUIZ_QUESTIONS.push(...studioData.quiz);
+    if (Array.isArray(window.PYQ_QUESTIONS)) window.PYQ_QUESTIONS.push(...studioData.pyqs);
+
+    if (typeof window.renderFlashcards === "function") window.renderFlashcards();
+    if (typeof window.renderQuiz === "function") window.renderQuiz();
+    if (typeof window.renderPyqs === "function") window.renderPyqs();
+  }
+
+  function injectStudioUI() {
+    const btn = document.createElement("button");
+    btn.textContent = "+ Add Study Item";
+    btn.style.cssText =
+      "position:fixed;right:16px;bottom:16px;z-index:99999;padding:10px 14px;border:none;border-radius:999px;background:#4f46e5;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)";
+    document.body.appendChild(btn);
+
+    const panel = document.createElement("div");
+    panel.hidden = true;
+    panel.style.cssText =
+      "position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.65);display:flex;align-items:center;justify-content:center;padding:16px";
+    panel.innerHTML = `
+      <div style="width:100%;max-width:520px;background:#fff;color:#0f172a;border-radius:16px;padding:18px;display:grid;gap:10px;font-family:system-ui">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>Quick Content Builder</strong>
+          <button id="rsh-studio-close" style="border:none;background:none;font-size:18px;cursor:pointer">✕</button>
+        </div>
+        <select id="rsh-type" style="padding:8px;border-radius:8px;border:1px solid #cbd5e1">
+          <option value="flashcards">Flashcard</option>
+          <option value="quiz">Quiz Question</option>
+          <option value="pyqs">Paper Question (PYQ)</option>
+        </select>
+        <input id="rsh-chapter" placeholder="Chapter (e.g. Ch 14: Semiconductors)" style="padding:8px;border-radius:8px;border:1px solid #cbd5e1">
+        <input id="rsh-q" placeholder="Question / Front" style="padding:8px;border-radius:8px;border:1px solid #cbd5e1">
+        <input id="rsh-a" placeholder="Answer / Back (Quiz ke liye comma se 4 options)" style="padding:8px;border-radius:8px;border:1px solid #cbd5e1">
+        <input id="rsh-extra" placeholder="Quiz ke liye Correct Option Index (0-3) ya PYQ Year" style="padding:8px;border-radius:8px;border:1px solid #cbd5e1">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="rsh-save-item" style="flex:1;padding:10px;border:none;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer">Save Local</button>
+          <button id="rsh-export-json" style="padding:10px;border:none;border-radius:8px;background:#0f172a;color:#fff;font-weight:700;cursor:pointer">Export content.json</button>
+        </div>
+      </div>`;
+    document.body.appendChild(panel);
+
+    btn.onclick = () => (panel.hidden = false);
+    panel.querySelector("#rsh-studio-close").onclick = () => (panel.hidden = true);
+
+    panel.querySelector("#rsh-save-item").onclick = () => {
+      const type = panel.querySelector("#rsh-type").value;
+      const chapter = panel.querySelector("#rsh-chapter").value.trim() || "General";
+      const q = panel.querySelector("#rsh-q").value.trim();
+      const a = panel.querySelector("#rsh-a").value.trim();
+      const extra = panel.querySelector("#rsh-extra").value.trim();
+      if (!q || !a) return;
+
+      const local = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"flashcards":[],"quiz":[],"pyqs":[]}');
+      if (type === "flashcards") {
+        local.flashcards.push({ chapter, tag: "Custom", front: q, back: a });
+      } else if (type === "quiz") {
+        local.quiz.push({
+          chapter,
+          q,
+          options: a.split(",").map((s) => s.trim()),
+          answer: Number(extra) || 0
+        });
+      } else {
+        local.pyqs.push({ year: extra || "2026", chapter, q, marks: 2 });
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(local));
+      alert("Saved! Page reload karke check karo.");
+      location.reload();
+    };
+
+    panel.querySelector("#rsh-export-json").onclick = () => {
+      const blob = new Blob([JSON.stringify(studioData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "content.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    injectStudioUI();
+    loadStudioContent();
+  });
+})();
 </script>
 
 
